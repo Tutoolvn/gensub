@@ -1,0 +1,272 @@
+import logging
+import os
+import sys
+import subprocess
+import shutil
+import tempfile
+from abc import abstractmethod
+from typing import Any, Optional, List
+from pathlib import Path
+
+from PyQt6.QtCore import QObject, pyqtSignal, pyqtSlot
+from yt_dlp import YoutubeDL
+
+from buzz import whisper_audio
+from buzz.assets import APP_BASE_DIR
+from buzz.transcriber.transcriber import (
+    FileTranscriptionTask,
+    get_output_file_path,
+    Segment,
+    OutputFormat,
+)
+
+app_env = os.environ.copy()
+app_env['PATH'] = os.pathsep.join([os.path.join(APP_BASE_DIR, "_internal")] + [app_env['PATH']])
+
+
+def _downloaded_file_path(info: Any) -> Path:
+    """Return the actual file path reported by yt-dlp after downloading."""
+    candidates = []
+
+    if info is not None:
+        filepath = info.get("filepath")
+        if filepath:
+            candidates.append(filepath)
+
+        for download in info.get("requested_downloads") or []:
+            filepath = download.get("filepath")
+            if filepath:
+                candidates.append(filepath)
+
+    for candidate in candidates:
+        path = Path(candidate).resolve()
+        if path.is_file():
+            return path
+
+    reported_path = candidates[0] if candidates else "<no filepath reported>"
+    raise FileNotFoundError(f"yt-dlp output does not exist: {reported_path}")
+
+
+class FileTranscriber(QObject):
+    transcription_task: FileTranscriptionTask
+    progress = pyqtSignal(tuple)  # (current, total)
+    download_progress = pyqtSignal(float)
+    completed = pyqtSignal(list)  # List[Segment]
+    error = pyqtSignal(str)
+
+    def __init__(self, task: FileTranscriptionTask, parent: Optional["QObject"] = None):
+        super().__init__(parent)
+        self.transcription_task = task
+
+    @pyqtSlot()
+    def run(self):
+        if self.transcription_task.source == FileTranscriptionTask.Source.URL_IMPORT:
+            if not self._download_from_url():
+                return
+
+        try:
+            segments = self.transcribe()
+        except Exception as exc:
+            logging.exception("")
+            self.error.emit(str(exc))
+            return
+
+        for segment in segments:
+            segment.text = segment.text.strip()
+
+        self.completed.emit(segments)
+
+        for (
+            output_format
+        ) in self.transcription_task.file_transcription_options.output_formats:
+            default_path = get_output_file_path(
+                file_path=self.transcription_task.file_path,
+                output_format=output_format,
+                language=self.transcription_task.transcription_options.language,
+                output_directory=self.transcription_task.output_directory,
+                model=self.transcription_task.transcription_options.model,
+                task=self.transcription_task.transcription_options.task,
+                display_name=self.transcription_task.display_name,
+            )
+
+            write_output(
+                path=default_path, segments=segments, output_format=output_format
+            )
+
+        if self.transcription_task.source == FileTranscriptionTask.Source.FOLDER_WATCH:
+            self._handle_folder_watch()
+
+    def _download_from_url(self) -> bool:
+        cookiefile = os.getenv("BUZZ_DOWNLOAD_COOKIEFILE")
+
+        temp_dir = Path(tempfile.mkdtemp()).resolve()
+        # Never derive a working path from the media title. In particular,
+        # yt-dlp normalizes trailing dots and spaces differently on Windows.
+        download_template = str(temp_dir / "source.%(ext)s")
+        wav_file = temp_dir / "audio.wav"
+
+        options = {
+            "format": "bestaudio/best",
+            "progress_hooks": [self.on_download_progress],
+            "outtmpl": download_template,
+            "logger": logging.getLogger(),
+        }
+
+        if cookiefile:
+            options["cookiefile"] = cookiefile
+
+        try:
+            logging.debug(f"Downloading audio file from URL: {self.transcription_task.url}")
+            with YoutubeDL(options) as ydl:
+                info = ydl.extract_info(self.transcription_task.url, download=True)
+            downloaded_file = _downloaded_file_path(info)
+            title = info.get("title")
+            if title:
+                self.transcription_task.display_name = title
+        except Exception as exc:
+            message = getattr(exc, "msg", str(exc))
+            logging.debug(f"Error downloading audio: {message}")
+            self.error.emit(message)
+            return False
+
+        cmd = [
+            "ffmpeg",
+            "-nostdin",
+            "-threads", "0",
+            "-i", str(downloaded_file),
+            "-ac", "1",
+            "-ar", str(whisper_audio.SAMPLE_RATE),
+            "-acodec", "pcm_s16le",
+            "-loglevel", "panic",
+            str(wav_file)
+        ]
+
+        if sys.platform == "win32":
+            si = subprocess.STARTUPINFO()
+            si.dwFlags |= subprocess.STARTF_USESHOWWINDOW
+            si.wShowWindow = subprocess.SW_HIDE
+            result = subprocess.run(
+                cmd,
+                capture_output=True,
+                startupinfo=si,
+                env=app_env,
+                creationflags=subprocess.CREATE_NO_WINDOW
+            )
+        else:
+            result = subprocess.run(cmd, capture_output=True)
+
+        if result.returncode != 0:
+            error = result.stderr.decode("utf-8", errors="replace")
+            if not error:
+                error = f"ffmpeg exited with code {result.returncode}"
+            message = f"Error processing downloaded audio: {error}"
+            logging.warning(message)
+            self.error.emit(message)
+            return False
+
+        if not wav_file.is_file():
+            message = f"FFmpeg output does not exist: {wav_file}"
+            logging.warning(message)
+            self.error.emit(message)
+            return False
+
+        self.transcription_task.file_path = str(wav_file)
+        logging.debug(f"Downloaded audio to file: {self.transcription_task.file_path}")
+        return True
+
+    def _handle_folder_watch(self):
+        source_path = (
+            self.transcription_task.original_file_path
+            or self.transcription_task.file_path
+        )
+        if source_path and os.path.exists(source_path):
+            if self.transcription_task.delete_source_file:
+                os.remove(source_path)
+            else:
+                shutil.move(
+                    source_path,
+                    os.path.join(
+                        self.transcription_task.output_directory,
+                        os.path.basename(source_path),
+                    ),
+                )
+
+    def on_download_progress(self, data: dict):
+        if data["status"] == "downloading":
+            self.download_progress.emit(data["downloaded_bytes"] / data["total_bytes"])
+
+    @abstractmethod
+    def transcribe(self) -> List[Segment]:
+        ...
+
+    @abstractmethod
+    def stop(self):
+        ...
+
+
+def write_output(
+    path: str,
+    segments: List[Segment],
+    output_format: OutputFormat,
+    segment_key: str = 'text'
+):
+    logging.debug(
+        "Writing transcription output, path = %s, output format = %s, number of segments = %s",
+        path,
+        output_format,
+        len(segments),
+    )
+
+    with open(os.fsencode(path), "w", encoding="utf-8") as file:
+        def segment_content(segment):
+            content = getattr(segment, segment_key).strip()
+            speaker = getattr(segment, "speaker", "").strip()
+            return f"{speaker}: {content}" if speaker else content
+
+        if output_format == OutputFormat.TXT:
+            combined_text = ""
+            previous_end_time = None
+
+            paragraph_split_time = int(os.getenv("BUZZ_PARAGRAPH_SPLIT_TIME", "2000"))
+            
+            for segment in segments:
+                if previous_end_time is not None and (segment.start - previous_end_time) >= paragraph_split_time:
+                    combined_text += "\n\n"
+                combined_text += segment_content(segment) + " "
+                previous_end_time = segment.end
+
+            file.write(combined_text)
+
+        elif output_format == OutputFormat.VTT:
+            file.write("WEBVTT\n\n")
+            for segment in segments:
+                file.write(
+                    f"{to_timestamp(segment.start)} --> {to_timestamp(segment.end)}\n"
+                )
+                file.write(f"{segment_content(segment)}\n\n")
+
+        elif output_format == OutputFormat.SRT:
+            for i, segment in enumerate(segments):
+                file.write(f"{i + 1}\n")
+                file.write(
+                    f'{to_timestamp(segment.start, ms_separator=",")} --> {to_timestamp(segment.end, ms_separator=",")}\n'
+                )
+                file.write(f"{segment_content(segment)}\n\n")
+
+    logging.debug("Written transcription output")
+
+
+def to_timestamp(ms: float, ms_separator=".") -> str:
+    hr = int(ms / (1000 * 60 * 60))
+    ms -= hr * (1000 * 60 * 60)
+    min = int(ms / (1000 * 60))
+    ms -= min * (1000 * 60)
+    sec = int(ms / 1000)
+    ms = int(ms - sec * 1000)
+    return f"{hr:02d}:{min:02d}:{sec:02d}{ms_separator}{ms:03d}"
+
+# To detect when transcription source is a video
+VIDEO_EXTENSIONS = {".mp4", ".mov", ".mkv", ".avi", ".m4v", ".webm", ".ogm", ".wmv"}
+
+def is_video_file(path: str) -> bool:
+    return Path(path).suffix.lower() in VIDEO_EXTENSIONS
