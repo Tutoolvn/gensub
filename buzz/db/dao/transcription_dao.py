@@ -35,6 +35,8 @@ class TranscriptionDAO(DAO[Transcription]):
                 hugging_face_model_id,
                 word_level_timings,
                 extract_speech,
+                use_default_model,
+                use_default_language,
                 name,
                 notes
             ) VALUES (
@@ -53,6 +55,8 @@ class TranscriptionDAO(DAO[Transcription]):
                 :hugging_face_model_id,
                 :word_level_timings,
                 :extract_speech,
+                :use_default_model,
+                :use_default_language,
                 :name,
                 :notes
             )
@@ -100,6 +104,8 @@ class TranscriptionDAO(DAO[Transcription]):
             task.transcription_options.extract_speech
         )
         query.bindValue(":name", None)  # name is not available in FileTranscriptionTask
+        query.bindValue(":use_default_model", task.transcription_options.use_default_model)
+        query.bindValue(":use_default_language", task.transcription_options.use_default_language)
         query.bindValue(":notes", None)  # notes is not available in FileTranscriptionTask
         if not query.exec():
             raise Exception(query.lastError().text())
@@ -139,6 +145,8 @@ class TranscriptionDAO(DAO[Transcription]):
                 hugging_face_model_id,
                 word_level_timings,
                 extract_speech,
+                use_default_model,
+                use_default_language,
                 name,
                 notes
             ) VALUES (
@@ -157,6 +165,8 @@ class TranscriptionDAO(DAO[Transcription]):
                 :hugging_face_model_id,
                 :word_level_timings,
                 :extract_speech,
+                :use_default_model,
+                :use_default_language,
                 :name,
                 :notes
             )

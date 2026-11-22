@@ -1,0 +1,37 @@
+cmake_minimum_required(VERSION 3.18)
+project(buzz_ctranslate2_cpu LANGUAGES C CXX)
+
+set(CMAKE_CXX_STANDARD 17)
+set(PYBIND11_FINDPYTHON ON)
+find_package(Python REQUIRED COMPONENTS Interpreter Development.Module)
+find_package(pybind11 CONFIG REQUIRED)
+
+set(WITH_CUDA OFF CACHE BOOL "" FORCE)
+set(WITH_CUDNN OFF CACHE BOOL "" FORCE)
+set(CUDA_DYNAMIC_LOADING OFF CACHE BOOL "" FORCE)
+set(WITH_MKL OFF CACHE BOOL "" FORCE)
+set(WITH_RUY ON CACHE BOOL "" FORCE)
+set(OPENMP_RUNTIME NONE CACHE STRING "" FORCE)
+set(BUILD_CLI OFF CACHE BOOL "" FORCE)
+set(BUILD_SHARED_LIBS OFF CACHE BOOL "" FORCE)
+set(RUY_MINIMAL_BUILD ON CACHE BOOL "" FORCE)
+
+# Use the x64 architecture spelling accepted by both Ruy and its cpuinfo.
+if(CMAKE_SYSTEM_PROCESSOR MATCHES "^([Aa][Mm][Dd]64|[Xx]86_64)$")
+    set(CMAKE_SYSTEM_PROCESSOR x86_64)
+    if(MINGW AND CMAKE_CXX_COMPILER_ID MATCHES "Clang")
+        # Clang in GNU mode supports the intrinsics Ruy enables for recent GCC.
+        add_compile_definitions(RUY_FORCE_ENABLE_X86_ENHANCEMENTS)
+    endif()
+endif()
+file(TO_CMAKE_PATH "${CT2_SOURCE}" CT2_SOURCE)
+add_subdirectory("${CT2_SOURCE}" ctranslate2)
+file(GLOB binding_sources "${CT2_SOURCE}/python/cpp/*.cc")
+pybind11_add_module(_ext NO_EXTRAS ${binding_sources})
+target_link_libraries(_ext PRIVATE ctranslate2)
+if(MSVC)
+    target_compile_options(_ext PRIVATE /d2FH4-)
+    set_target_properties(_ext PROPERTIES MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>")
+endif()
+install(TARGETS _ext RUNTIME DESTINATION . COMPONENT buzz_cpu
+    LIBRARY DESTINATION . COMPONENT buzz_cpu)

@@ -196,6 +196,7 @@ jobs:
         if: "startsWith(matrix.os, 'ubuntu-')"
 
       - name: Install dependencies
+        if: runner.os != 'Windows'
         run: |
           uv sync
           python -m pip cache purge
@@ -205,16 +206,50 @@ jobs:
           df -h
 
       - uses: AnimMouse/setup-ffmpeg@v1
+        if: runner.os != 'Windows'
         id: setup-ffmpeg
         with:
           version: ${{ matrix.os == 'macos-latest' && '711' || '8.1' }}
 
-      - name: Install MSVC for Windows
+      - name: Enable MSVC on Windows
+        if: runner.os == 'Windows'
+        uses: ilammy/msvc-dev-cmd@v1
+        with:
+          arch: x64
+
+      - name: Install Windows installer dependencies
+        if: runner.os == 'Windows'
         run: |
-          if [ "$RUNNER_OS" == "Windows" ]; then
-            uv pip install msvc-runtime
-          fi
-        shell: bash
+          uv sync --locked --group build --no-install-project --no-install-package ctranslate2
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          uv pip install msvc-runtime
+        shell: pwsh
+
+      - name: Set up Windows CPU media compiler
+        if: runner.os == 'Windows'
+        uses: msys2/setup-msys2@v2
+        with:
+          msystem: UCRT64
+          path-type: inherit
+          install: >-
+            make curl xz mingw-w64-ucrt-x86_64-gcc mingw-w64-ucrt-x86_64-pkgconf
+            mingw-w64-ucrt-x86_64-nasm mingw-w64-ucrt-x86_64-lame mingw-w64-ucrt-x86_64-zlib
+            mingw-w64-ucrt-x86_64-x264 mingw-w64-ucrt-x86_64-opus mingw-w64-ucrt-x86_64-dav1d
+
+      - name: Build Windows CPU FFmpeg and FFprobe
+        if: runner.os == 'Windows'
+        shell: msys2 {0}
+        run: uv run --no-sync bash scripts/build_windows_cpu_ffmpeg.sh
+
+      - name: Verify and expose the Windows CPU media binaries
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $directory = Join-Path $env:GITHUB_WORKSPACE 'build/windows-cpu/media/ffmpeg-8.1'
+          $env:BUZZ_CPU_FFMPEG_DIR = $directory
+          uv run --no-sync python scripts/build_windows_installer.py --check-ffmpeg
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          Add-Content -Path $env:GITHUB_ENV -Value "BUZZ_CPU_FFMPEG_DIR=$directory"
 
       - name: Add msbuild to PATH
         uses: microsoft/setup-msbuild@v3
@@ -272,8 +307,7 @@ jobs:
 
           elif [ "$RUNNER_OS" == "Windows" ]; then
 
-            cp -r ./dll_backup ./buzz/
-            uv run make bundle_windows
+            uv run --no-sync make bundle_windows
 
           elif [ "$RUNNER_OS" == "Linux" ]; then
 

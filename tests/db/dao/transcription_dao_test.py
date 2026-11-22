@@ -4,6 +4,38 @@ from uuid import UUID, uuid4
 from PyQt6.QtSql import QSqlQuery
 
 from buzz.db.entity.transcription import Transcription
+from buzz.model_loader import ModelType, TranscriptionModel, WhisperModelSize
+from buzz.transcriber.transcriber import FileTranscriptionOptions, FileTranscriptionTask, TranscriptionOptions
+from buzz.widgets.transcription_tasks_table_widget import TranscriptionTasksTableWidget
+
+
+def test_restart_restores_decoder_defaults(transcription_dao, monkeypatch):
+    model = TranscriptionModel(
+        model_type=ModelType.FASTER_WHISPER,
+        whisper_model_size=WhisperModelSize.LARGEV3TURBO,
+    )
+    task = FileTranscriptionTask(
+        file_path="/path/to/test.mp3",
+        model_path="model-path",
+        transcription_options=TranscriptionOptions(
+            model=model, language="vi", use_default_model=True, use_default_language=True,
+        ),
+        file_transcription_options=FileTranscriptionOptions(),
+    )
+    transcription_dao.create_transcription(task)
+    copy_id = transcription_dao.copy_transcription(task.uid)
+    monkeypatch.setattr(TranscriptionModel, "get_local_model_path", lambda _: "model-path")
+    worker = Mock()
+    widget = Mock()
+    widget.parent.return_value.transcriber_worker = worker
+    TranscriptionTasksTableWidget._restart_transcription_task(
+        widget, transcription_dao.find_by_id(str(copy_id)),
+    )
+    worker.add_task.assert_called_once()
+    restarted = worker.add_task.call_args.args[0].transcription_options
+    assert restarted.uses_default_faster_whisper_turbo
+    assert restarted.use_default_language
+    assert restarted.language == "vi"
 
 
 @pytest.fixture

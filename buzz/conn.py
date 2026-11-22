@@ -7,8 +7,13 @@ class ConnWriter:
     def __init__(self, conn: Connection):
         self.conn = conn
 
-    def write(self, s: str):
+    def write(self, s: str) -> int:
         self.conn.send(s.strip())
+        return len(s)
+
+    def flush(self) -> None:
+        # Each write is sent to the connection immediately.
+        pass
 
 
 @contextmanager

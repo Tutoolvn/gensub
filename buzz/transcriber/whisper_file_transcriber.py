@@ -4,36 +4,31 @@ import logging
 import multiprocessing
 import re
 import os
+import subprocess
 import sys
 
 # Preload CUDA libraries before importing torch - required for subprocess contexts
 from buzz import cuda_setup  # noqa: F401
 
-import torch
 import platform
 
 from buzz.transcriber.cuda_device import cuda_works
 from platformdirs import user_cache_dir
 from multiprocessing.connection import Connection
 from threading import Lock, Thread
+from time import perf_counter
 from typing import Optional, List
 
 import psutil
 from PyQt6.QtCore import QObject
 
 from buzz import metadata_cache, whisper_audio
-from buzz.conn import pipe_stderr
+from buzz.conn import ConnWriter, pipe_stderr
+from buzz.ffmpeg_utils import find_ffprobe
 from buzz.model_loader import ModelType, map_language_to_mms
-from buzz.transformers_whisper import TransformersTranscriber
+from buzz.pip_utils import subprocess_hide_window_kwargs
 from buzz.transcriber.file_transcriber import FileTranscriber
 from buzz.transcriber.transcriber import FileTranscriptionTask, Segment, Task, DEFAULT_WHISPER_TEMPERATURE
-from buzz.transcriber.whisper_cpp import WhisperCpp
-
-import av
-import faster_whisper
-import whisper
-import stable_whisper
-from stable_whisper import WhisperResult
 
 PROGRESS_REGEX = re.compile(r"\d+(\.\d+)?%")
 
@@ -87,14 +82,18 @@ def check_file_has_audio_stream(file_path: str) -> None:
     Raises:
         ValueError: If the file has no audio streams.
     """
-    try:
-        with av.open(file_path) as container:
-            if len(container.streams.audio) == 0:
-                raise ValueError("No audio streams found")
-    except av.error.InvalidDataError as e:
-        raise ValueError(f"Invalid media file: {e}")
-    except (av.error.FileNotFoundError, OSError, UnicodeDecodeError):
+    if not os.path.isfile(file_path):
         raise ValueError("File not found")
+    result = subprocess.run(
+        [find_ffprobe(), "-v", "error", "-select_streams", "a:0",
+         "-show_entries", "stream=index", "-of", "csv=p=0", os.path.abspath(file_path)],
+        capture_output=True, **subprocess_hide_window_kwargs(),
+    )
+    if result.returncode:
+        detail = result.stderr.decode("utf-8", errors="replace").strip()
+        raise ValueError(f"Invalid media file: {detail}")
+    if not result.stdout.strip():
+        raise ValueError("No audio streams found")
 
 
 class WhisperFileTranscriber(FileTranscriber):
@@ -124,13 +123,11 @@ class WhisperFileTranscriber(FileTranscriber):
         self.process_lock = Lock()
 
     def transcribe(self) -> List[Segment]:
+        self.transcription_task.transcription_options.validate_model_for_task()
         time_started = datetime.datetime.now()
         logging.debug(
             "Starting whisper file transcription, task = %s", self.transcription_task
         )
-
-        if torch.cuda.is_available():
-            logging.debug(f"CUDA version detected: {torch.version.cuda}")
 
         self.recv_pipe, self.send_pipe = multiprocessing.Pipe(duplex=False)
 
@@ -277,6 +274,8 @@ class WhisperFileTranscriber(FileTranscriber):
 
     @classmethod
     def transcribe_whisper_cpp(cls, task: FileTranscriptionTask) -> List[Segment]:
+        from buzz.transcriber.whisper_cpp import WhisperCpp
+
         return WhisperCpp.transcribe(task)
 
     @classmethod
@@ -286,6 +285,8 @@ class WhisperFileTranscriber(FileTranscriber):
                 "Hugging Face model is not available locally. "
                 "The model download did not complete, try downloading it again."
             )
+
+        from buzz.transformers_whisper import TransformersTranscriber
 
         model = TransformersTranscriber(task.model_path)
 
@@ -326,6 +327,9 @@ class WhisperFileTranscriber(FileTranscriber):
 
     @classmethod
     def transcribe_faster_whisper(cls, task: FileTranscriptionTask) -> List[Segment]:
+        import faster_whisper
+        import torch
+
         # Use the already-resolved local model path so we never hit the network
         model_size_or_path = task.model_path
         if not model_size_or_path:
@@ -352,12 +356,21 @@ class WhisperFileTranscriber(FileTranscriber):
         if force_cpu != "false":
             device = "cpu"
 
+        # The CPU installer ships a CPU-only CTranslate2 even if PyTorch sees a GPU.
+        import ctranslate2
+
+        if device != "cpu" and ctranslate2.get_cuda_device_count() == 0:
+            logging.debug("CTranslate2 has no CUDA support, using CPU")
+            device = "cpu"
+
         # Check if user wants reduced GPU memory usage (int8 quantization)
         reduce_gpu_memory = os.getenv("BUZZ_REDUCE_GPU_MEMORY", "false") != "false"
+        options = task.transcription_options
         compute_type = "default"
-        if reduce_gpu_memory:
-            compute_type = "int8" if device == "cpu" else "int8_float16"
-            logging.debug(f"Using {compute_type} compute type for reduced memory usage")
+        if device == "cpu" and (options.uses_default_faster_whisper_turbo or reduce_gpu_memory):
+            compute_type = "int8"
+        elif reduce_gpu_memory:
+            compute_type = "int8_float16"
 
         model = faster_whisper.WhisperModel(
             model_size_or_path=model_size_or_path,
@@ -369,20 +382,47 @@ class WhisperFileTranscriber(FileTranscriber):
 
         audio = whisper_audio.load_audio(task.file_path)
 
-        batched_model = faster_whisper.BatchedInferencePipeline(model=model)
-        whisper_segments, info = batched_model.transcribe(
+        # Short Vietnamese clips on the default CPU model fit one encoder window.
+        # Keep VAD enabled so Faster-Whisper maps timestamps to the original audio.
+        use_single_window = (
+            device == "cpu"
+            and options.uses_default_faster_whisper_turbo
+            and options.use_default_language
+            and options.language == "vi"
+            and len(audio) <= model.feature_extractor.n_samples
+        )
+        if use_single_window:
+            transcribe = model.transcribe
+        else:
+            transcribe = faster_whisper.BatchedInferencePipeline(model=model).transcribe
+
+        decode_started = perf_counter()
+        whisper_segments, info = transcribe(
             audio=audio,
             language=task.transcription_options.language,
             task=task.transcription_options.task.value,
             # Prevent crash on Windows https://github.com/SYSTRAN/faster-whisper/issues/71#issuecomment-1526263764
             temperature = 0 if platform.system() == "Windows" else DEFAULT_WHISPER_TEMPERATURE,
-            initial_prompt=task.transcription_options.initial_prompt,
+            initial_prompt=(options.initial_prompt or None) if use_single_window else options.initial_prompt,
             word_timestamps=task.transcription_options.word_level_timings,
+            vad_filter=True,
+            # Keep context around quiet speech in short clips.
+            vad_parameters={"speech_pad_ms": 1600} if use_single_window else None,
             no_speech_threshold=0.4,
             log_progress=True,
         )
         # A generator that transcribes as it is read, so read it only once
         whisper_segments = list(whisper_segments)
+        details = (
+            f"Faster Whisper model={options.model.whisper_model_size.value} "
+            f"device={device} compute_type={compute_type} language={options.language} "
+            f"decoder={'single-window' if use_single_window else 'batched'} "
+            f"decode_seconds={perf_counter() - decode_started:.2f}"
+        )
+        if isinstance(sys.stderr, ConnWriter):
+            sys.stderr.write(details)
+        else:
+            logging.debug("%s", details)
         metadata_cache.save_metadata(
             task.uid,
             metadata_cache.FASTER_WHISPER,
@@ -415,6 +455,9 @@ class WhisperFileTranscriber(FileTranscriber):
 
     @classmethod
     def transcribe_openai_whisper(cls, task: FileTranscriptionTask) -> List[Segment]:
+        import torch
+        import whisper
+
         force_cpu = os.getenv("BUZZ_FORCE_CPU", "false")
         if force_cpu != "false":
             os.environ["CUDA_VISIBLE_DEVICES"] = ""
@@ -437,8 +480,10 @@ class WhisperFileTranscriber(FileTranscriber):
             torch.load = original_torch_load
 
         if task.transcription_options.word_level_timings:
+            import stable_whisper
+
             stable_whisper.modify_model(model)
-            result: WhisperResult = model.transcribe(
+            result = model.transcribe(
                 audio=whisper_audio.load_audio(task.file_path),
                 language=task.transcription_options.language,
                 task=task.transcription_options.task.value,
@@ -557,6 +602,8 @@ class WhisperFileTranscriber(FileTranscriber):
                 self.segments = segments
             elif line.startswith("error = "):
                 self.error_message = line[8:]
+            elif line.startswith("Faster Whisper model="):
+                logging.debug("%s", line)
             else:
                 try:
                     match = PROGRESS_REGEX.search(line)

@@ -58,8 +58,12 @@ def test_speaker_column_migration_preserves_existing_transcript_text(tmp_path):
     row = connection.execute(
         "SELECT text, speaker FROM transcription_segment WHERE id = 1"
     ).fetchone()
+    defaults = connection.execute(
+        "SELECT use_default_model, use_default_language FROM transcription"
+    ).fetchone()
     connection.close()
     assert row == ("Nyomi: keep this exact text", "")
+    assert defaults == (0, 0)
 
 
 def test_metadata_migration_preserves_existing_transcript_text(tmp_path):

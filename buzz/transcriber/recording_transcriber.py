@@ -82,6 +82,12 @@ class RecordingTranscriber(QObject):
         self._whisper_server_port: int = 3003
 
     def start(self):
+        try:
+            self.transcription_options.validate_model_for_task()
+        except ValueError as error:
+            self.error.emit(str(error))
+            self.finished.emit()
+            return
         self.is_running = True
         model = self._load_model()
 
@@ -229,12 +235,23 @@ class RecordingTranscriber(QObject):
             if force_cpu != "false":
                 device = "cpu"
 
+            # The CPU installer ships a CPU-only CTranslate2 even if PyTorch sees a GPU.
+            import ctranslate2
+
+            if device != "cpu" and ctranslate2.get_cuda_device_count() == 0:
+                logging.debug("CTranslate2 has no CUDA support, using CPU")
+                device = "cpu"
+
             # Check if user wants reduced GPU memory usage (int8 quantization)
             reduce_gpu_memory = os.getenv("BUZZ_REDUCE_GPU_MEMORY", "false") != "false"
             compute_type = "default"
-            if reduce_gpu_memory:
-                compute_type = "int8" if device == "cpu" else "int8_float16"
-                logging.debug(f"Using {compute_type} compute type for reduced memory usage")
+            if device == "cpu" and (
+                self.transcription_options.uses_default_faster_whisper_turbo or reduce_gpu_memory
+            ):
+                compute_type = "int8"
+            elif reduce_gpu_memory:
+                compute_type = "int8_float16"
+            logging.debug("Faster Whisper device=%s compute_type=%s", device, compute_type)
 
             return faster_whisper.WhisperModel(
                 model_size_or_path=model_path,

@@ -2,12 +2,14 @@ from unittest.mock import Mock, patch
 
 import pytest
 
-from PyQt6.QtCore import Qt
+from PyQt6.QtCore import QSettings, Qt
 from pytestqt.qtbot import QtBot
 
-from buzz.model_loader import ModelType, TranscriptionModel
-from buzz.transcriber.transcriber import TranscriptionOptions
+from buzz.model_loader import ModelType, TranscriptionModel, WhisperModelSize
+from buzz.settings.settings import Settings
+from buzz.transcriber.transcriber import Task, TranscriptionOptions
 from buzz.widgets.transcriber.file_transcriber_widget import FileTranscriberWidget
+from buzz.widgets.transcriber.transcription_options_group_box import TranscriptionOptionsGroupBox
 from buzz.widgets.transcriber.speaker_identification_options_widget import (
     SpeakerIdentificationOptions,
     SpeakerIdentificationOptionsWidget,
@@ -17,6 +19,14 @@ from tests.audio import test_audio_path
 
 
 class TestFileTranscriberWidget:
+    @pytest.fixture(autouse=True)
+    def fresh_settings(self, monkeypatch, tmp_path):
+        settings = Settings()
+        settings.settings = QSettings(
+            str(tmp_path / "Buzz.ini"), QSettings.Format.IniFormat
+        )
+        monkeypatch.setattr(FileTranscriberWidget, "settings", settings)
+
     def test_should_set_window_title(self, qtbot: QtBot):
         widget = FileTranscriberWidget(
             file_paths=[test_audio_path],
@@ -42,10 +52,51 @@ class TestFileTranscriberWidget:
             model_path,
             speaker_identification_options,
         ) = mock_triggered.call_args[0][0]
-        assert transcription_options.language is None
+        assert transcription_options.language == "vi"
+        assert transcription_options.uses_default_faster_whisper_turbo
         assert file_transcription_options.file_paths == [test_audio_path]
         assert len(model_path) > 0
         assert isinstance(speaker_identification_options, SpeakerIdentificationOptions)
+
+    def test_old_auto_detect_is_preserved(self, qtbot: QtBot):
+        settings = FileTranscriberWidget.settings.settings
+        settings.setValue("file_transcriber/language", None)
+        settings.setValue("file_transcriber/model", TranscriptionModel())
+
+        widget = FileTranscriberWidget(file_paths=[test_audio_path])
+        qtbot.add_widget(widget)
+
+        assert widget.transcription_options.language is None
+        assert not widget.transcription_options.use_default_language
+        assert widget.transcription_options.model.whisper_model_size == WhisperModelSize.TINY
+        assert not widget.transcription_options.use_default_model
+
+    def test_default_model_tracks_task_until_user_selects_model(self, qtbot: QtBot):
+        widget = FileTranscriberWidget(file_paths=[test_audio_path])
+        qtbot.add_widget(widget)
+        controls = widget.findChild(TranscriptionOptionsGroupBox)
+        controls.on_task_changed(Task.TRANSLATE)
+        assert widget.transcription_options.model.whisper_model_size == WhisperModelSize.SMALL
+        widget.transcription_options.validate_model_for_task()
+        controls.on_task_changed(Task.TRANSCRIBE)
+        assert widget.transcription_options.uses_default_faster_whisper_turbo
+
+        sizes = controls.whisper_model_size_combo_box
+        for size in (WhisperModelSize.SMALL, WhisperModelSize.LARGEV3TURBO):
+            index = next(i for i in range(sizes.count()) if sizes.itemData(i) == (size, None))
+            sizes.setCurrentIndex(index)
+        controls.on_task_changed(Task.TRANSLATE)
+        with pytest.raises(ValueError, match="does not support translation"):
+            widget.transcription_options.validate_model_for_task()
+        assert widget.transcription_options.model.whisper_model_size == WhisperModelSize.LARGEV3TURBO
+
+    def test_closing_untouched_dialog_does_not_save_defaults(self, qtbot: QtBot):
+        widget = FileTranscriberWidget(file_paths=[test_audio_path])
+        qtbot.add_widget(widget)
+        widget.close()
+        settings = FileTranscriberWidget.settings.settings
+        assert not settings.contains("file_transcriber/language")
+        assert not settings.contains("file_transcriber/model")
 
     @pytest.mark.skipif(
         not is_speaker_identification_available(),
@@ -134,3 +185,29 @@ class TestFileTranscriberWidget:
             widget.on_model_loaded("")
             mock_err.assert_not_called()
             mock_triggered.assert_called_once()
+
+
+def test_saved_mms_language_is_shown(qtbot):
+    options = TranscriptionOptions(
+        model=TranscriptionModel(model_type=ModelType.HUGGING_FACE, hugging_face_model_id="facebook/mms-1b-all"),
+        language="vie",
+    )
+    widget = TranscriptionOptionsGroupBox(default_transcription_options=options)
+    qtbot.addWidget(widget)
+    assert widget.mms_language_line_edit.language() == options.language == "vie"
+
+
+def test_switching_to_mms_maps_current_language_and_keeps_mms_edit(qtbot):
+    options = TranscriptionOptions(model=TranscriptionModel(model_type=ModelType.WHISPER), language="vi")
+    widget = TranscriptionOptionsGroupBox(default_transcription_options=options)
+    qtbot.addWidget(widget)
+
+    widget.on_model_type_changed(ModelType.HUGGING_FACE)
+    widget.on_hugging_face_model_changed("facebook/mms-1b-all")
+    assert widget.mms_language_line_edit.language() == options.language == "vie"
+
+    widget.mms_language_line_edit.setText("fra")
+    widget.on_model_type_changed(ModelType.WHISPER)
+    assert options.language == "vi"
+    widget.on_model_type_changed(ModelType.HUGGING_FACE)
+    assert widget.mms_language_line_edit.language() == options.language == "fra"

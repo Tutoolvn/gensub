@@ -7,10 +7,6 @@ from buzz.assets import APP_BASE_DIR
 
 def _find_binary(name: str) -> str:
     """Locate an ffmpeg binary, preferring one bundled with a frozen build."""
-    path = shutil.which(name)
-    if path:
-        return path
-
     search_dirs = [
         getattr(sys, "_MEIPASS", ""),
         APP_BASE_DIR,
@@ -24,7 +20,7 @@ def _find_binary(name: str) -> str:
             if os.path.exists(bundled):
                 return bundled
 
-    return name
+    return shutil.which(name) or name
 
 
 def find_ffmpeg() -> str:

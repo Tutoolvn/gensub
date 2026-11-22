@@ -1,14 +1,16 @@
-import subprocess
-import numpy as np
-import sys
 import os
+import shutil
+import subprocess
+import tempfile
+from pathlib import Path
+from typing import BinaryIO
 
-from buzz.assets import APP_BASE_DIR
+import numpy as np
+
+from buzz.ffmpeg_utils import find_ffmpeg
+from buzz.pip_utils import subprocess_hide_window_kwargs
 
 SAMPLE_RATE = 16000
-
-app_env = os.environ.copy()
-app_env['PATH'] = os.pathsep.join([os.path.join(APP_BASE_DIR, "_internal")] + [app_env['PATH']])
 
 def load_audio(file: str, sr: int = SAMPLE_RATE):
     """
@@ -27,35 +29,44 @@ def load_audio(file: str, sr: int = SAMPLE_RATE):
     A NumPy array containing the audio waveform, in float32 dtype.
     """
 
-    # This launches a subprocess to decode audio while down-mixing
-    # and resampling as necessary.  Requires the ffmpeg CLI in PATH.
-    # fmt: off
+    return _decode_audio_file(file, sr, split_stereo=False, first_audio_stream=False)
+
+
+def decode_audio(
+    input_file: str | os.PathLike | BinaryIO,
+    sampling_rate: int = SAMPLE_RATE,
+    split_stereo: bool = False,
+):
+    """Decode the first audio stream for Faster Whisper's file and stream inputs."""
+    if isinstance(input_file, (str, os.PathLike)):
+        return _decode_audio_file(input_file, sampling_rate, split_stereo, first_audio_stream=True)
+
+    # Give FFmpeg a seekable file for containers that cannot be decoded from stdin.
+    with tempfile.TemporaryDirectory() as directory:
+        path = Path(directory) / "audio"
+        with path.open("wb") as file:
+            shutil.copyfileobj(input_file, file)
+        return _decode_audio_file(path, sampling_rate, split_stereo, first_audio_stream=True)
+
+
+def _decode_audio_file(file, rate, split_stereo, *, first_audio_stream):
     cmd = [
-        "ffmpeg",
+        find_ffmpeg(),
         "-nostdin",
         "-threads", "0",
-        "-i", file,
-        "-f", "s16le",
-        "-ac", "1",
-        "-acodec", "pcm_s16le",
-        "-ar", str(sr),
-        "-loglevel", "error",
-        "-"
+        "-i", os.fspath(file),
     ]
-    # fmt: on
-    if sys.platform == "win32":
-        si = subprocess.STARTUPINFO()
-        si.dwFlags |= subprocess.STARTF_USESHOWWINDOW
-        si.wShowWindow = subprocess.SW_HIDE
-        result = subprocess.run(
-            cmd,
-            capture_output=True,
-            startupinfo=si,
-            env=app_env,
-            creationflags=subprocess.CREATE_NO_WINDOW
-        )
-    else:
-        result = subprocess.run(cmd, capture_output=True)
+    if first_audio_stream:
+        cmd += ["-map", "0:a:0"]
+    cmd += [
+        "-f", "s16le",
+        "-ac", "2" if split_stereo else "1",
+        "-acodec", "pcm_s16le",
+        "-ar", str(rate),
+        "-loglevel", "error",
+        "-",
+    ]
+    result = subprocess.run(cmd, capture_output=True, **subprocess_hide_window_kwargs())
 
     if result.returncode != 0:
         error_text = result.stderr.decode("utf-8", errors="replace").strip()
@@ -63,4 +74,7 @@ def load_audio(file: str, sr: int = SAMPLE_RATE):
             f"FFMPEG Failed to load audio: {error_text or result.returncode}"
         )
 
-    return np.frombuffer(result.stdout, np.int16).flatten().astype(np.float32) / 32768.0
+    audio = np.frombuffer(result.stdout, dtype="<i2").astype(np.float32) / 32768.0
+    if split_stereo:
+        return audio[0::2], audio[1::2]
+    return audio

@@ -10,7 +10,7 @@ from typing import Dict, List, Optional, Tuple, Set
 from dataclasses_json import dataclass_json, config, Exclude
 
 from buzz.locale import _
-from buzz.model_loader import TranscriptionModel
+from buzz.model_loader import ModelType, TranscriptionModel
 from buzz.paths import safe_filename_component
 from buzz.settings.settings import Settings
 
@@ -160,6 +160,24 @@ class TranscriptionOptions:
     silence_threshold: float = 0.0025
     line_separator: str = "\n\n"
     transcription_step: float = 3.5
+    use_default_model: bool = False
+    use_default_language: bool = False
+
+    @property
+    def uses_default_faster_whisper_turbo(self) -> bool:
+        return (
+            self.use_default_model
+            and self.model.model_type == ModelType.FASTER_WHISPER
+            and self.model.is_whisper_turbo()
+            and self.task == Task.TRANSCRIBE
+        )
+
+    def validate_model_for_task(self) -> None:
+        if self.task == Task.TRANSLATE and self.model.is_whisper_turbo():
+            raise ValueError(_(
+                "Large-v3-turbo does not support translation to English. "
+                "Choose a multilingual model such as Small or Large-v3."
+            ))
 
 
 @dataclass()

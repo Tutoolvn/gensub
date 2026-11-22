@@ -14,6 +14,7 @@ extension is already present and newer than its source; pass ``--force`` to
 rebuild regardless.
 """
 import argparse
+import os
 import subprocess
 import sys
 from pathlib import Path
@@ -53,11 +54,15 @@ def apply_patches(prefix, submodule_dir):
     Uses --check first to avoid touching the working tree unnecessarily,
     which is safer in a detached-HEAD submodule.
     """
+    # Archives have no .git. Keep Git from treating the parent checkout as
+    # the worktree, which silently skips patch paths outside its current prefix.
+    env = dict(os.environ, GIT_CEILING_DIRECTORIES=str(submodule_dir.resolve().parent))
     for patch_file in sorted(PATCHES_DIR.glob(f"{prefix}_*.patch")):
         # Dry-run forward: succeeds only if patch is NOT yet applied.
         check_forward = subprocess.run(
             ["git", "apply", "--check", "--ignore-whitespace", str(patch_file)],
             cwd=submodule_dir,
+            env=env,
             capture_output=True,
             text=True,
         )
@@ -66,6 +71,7 @@ def apply_patches(prefix, submodule_dir):
             subprocess.run(
                 ["git", "apply", "--ignore-whitespace", str(patch_file)],
                 cwd=submodule_dir,
+                env=env,
                 check=True,
                 capture_output=True,
                 text=True,
@@ -76,15 +82,16 @@ def apply_patches(prefix, submodule_dir):
             check_reverse = subprocess.run(
                 ["git", "apply", "--check", "--reverse", "--ignore-whitespace", str(patch_file)],
                 cwd=submodule_dir,
+                env=env,
                 capture_output=True,
                 text=True,
             )
             if check_reverse.returncode == 0:
                 print(f"Patch already applied (skipping): {patch_file.name}")
             else:
-                print(
-                    f"WARNING: could not apply patch {patch_file.name}: {check_forward.stderr}",
-                    file=sys.stderr,
+                raise RuntimeError(
+                    f"Could not apply or reverse {patch_file.name}:\n"
+                    f"{check_forward.stderr}{check_reverse.stderr}"
                 )
 
 
@@ -98,19 +105,13 @@ def apply_all_patches():
         apply_patches(prefix, submodule_dir)
 
 
-def build():
+def build(aligner_dir=ALIGNER_DIR, *, force=False):
     """Compile the ctc_forced_aligner extension in-place."""
     print("Building ctc_forced_aligner C++ extension...")
-    result = subprocess.run(
-        [sys.executable, "setup.py", "build_ext", "--inplace"],
-        cwd=ALIGNER_DIR,
-        check=True,
-        capture_output=True,
-        text=True,
-    )
-    print(result.stdout)
-    if result.stderr:
-        print(result.stderr, file=sys.stderr)
+    command = [sys.executable, "setup.py", "build_ext", "--inplace"]
+    if force:
+        command.append("--force")
+    subprocess.run(command, cwd=aligner_dir, check=True)
     print("Successfully built ctc_forced_aligner C++ extension")
 
 
@@ -132,7 +133,7 @@ def main():
             print("ctc_forced_aligner C++ extension is up to date, skipping build")
             return
 
-        build()
+        build(force=args.force)
     except subprocess.CalledProcessError as e:
         print(f"Error building ctc_forced_aligner: {e}", file=sys.stderr)
         print(f"stdout: {e.stdout}", file=sys.stderr)

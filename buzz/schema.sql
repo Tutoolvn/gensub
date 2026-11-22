@@ -20,7 +20,9 @@ CREATE TABLE transcription (
     extract_speech BOOLEAN DEFAULT FALSE,
     name TEXT,
     notes TEXT,
-    metadata TEXT DEFAULT '[]'
+    metadata TEXT DEFAULT '[]',
+    use_default_model BOOLEAN NOT NULL DEFAULT FALSE,
+    use_default_language BOOLEAN NOT NULL DEFAULT FALSE
 );
 
 CREATE TABLE transcription_segment (

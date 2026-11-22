@@ -779,6 +779,8 @@ class TranscriptionTasksTableWidget(QTableView):
             # SQLite returns these BOOLEAN columns as 1 or 0
             word_level_timings=transcription.word_level_timings == 1,
             extract_speech=transcription.extract_speech == 1,
+            use_default_model=bool(transcription.use_default_model),
+            use_default_language=bool(transcription.use_default_language),
             initial_prompt="",  # Not stored in database, use default
             openai_access_token="",  # Not stored in database, use default
             enable_llm_translation=False,  # Not stored in database, use default

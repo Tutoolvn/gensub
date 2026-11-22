@@ -1,4 +1,6 @@
 import enum
+import os
+import re
 import sys
 import typing
 import urllib.parse
@@ -10,7 +12,11 @@ from buzz.model_loader import (
     WhisperModelSize,
     TranscriptionModel,
     ModelDownloader,
+    is_mms_model,
+    map_language_from_mms,
+    map_language_to_mms,
 )
+from buzz.settings.settings import Settings
 from buzz.store.keyring_store import get_password, Key
 from buzz.transcriber.transcriber import (
     Task,
@@ -21,6 +27,9 @@ from buzz.transcriber.transcriber import (
     OutputFormat,
 )
 from buzz.widgets.application import Application
+from buzz.widgets.preferences_dialog.models.file_transcription_preferences import (
+    FileTranscriptionPreferences,
+)
 
 
 class CommandLineError(Exception):
@@ -66,13 +75,13 @@ def _add_command_options(parser: QCommandLineParser):
     )
     model_type_option = QCommandLineOption(
         ["m", "model-type"],
-        f"Model type. Allowed: {join_values(CommandLineModelType)}. Default: {CommandLineModelType.WHISPER.value}.",
+        f"Model type. Allowed: {join_values(CommandLineModelType)}.",
         "model-type",
         CommandLineModelType.WHISPER.value,
     )
     model_size_option = QCommandLineOption(
         ["s", "model-size"],
-        f"Model size. Use only when --model-type is whisper, whispercpp, or fasterwhisper. Allowed: {join_values(WhisperModelSize)}. Default: {WhisperModelSize.TINY.value}.",
+        f"Model size. Use only when --model-type is whisper, whispercpp, or fasterwhisper. Allowed: {join_values(WhisperModelSize)}.",
         "model-size",
         WhisperModelSize.TINY.value,
     )
@@ -89,7 +98,7 @@ def _add_command_options(parser: QCommandLineParser):
     )
     language_option = QCommandLineOption(
         ["l", "language"],
-        f'Language code. Allowed: {", ".join(sorted([k + " (" + LANGUAGES[k].title() + ")" for k in LANGUAGES]))}. Leave empty to detect language.',
+        f'Language code. For MMS, use ISO 639-3 (e.g. eng, vie). Whisper languages: {", ".join(sorted([k + " (" + LANGUAGES[k].title() + ")" for k in LANGUAGES]))}. Omit to use your file transcription preference or pass --language= for auto-detect with Whisper.',
         "code",
         "",
     )
@@ -174,27 +183,17 @@ def _add_command_options(parser: QCommandLineParser):
     }
 
 
-def _resolve_model(
-    model_type: CommandLineModelType,
-    model_size: WhisperModelSize,
-    hugging_face_model_id: str,
-    custom_model_id: str = "",
-):
-    if hugging_face_model_id == "" and model_type == CommandLineModelType.HUGGING_FACE:
+def _resolve_model(model: TranscriptionModel, explicit_model: bool) -> str:
+    if (explicit_model and model.model_type == ModelType.HUGGING_FACE
+            and not model.hugging_face_model_id):
         raise CommandLineError("--hfid is required when --model-type is huggingface")
-    model = TranscriptionModel(
-        model_type=ModelType[model_type.name],
-        whisper_model_size=model_size,
-        hugging_face_model_id=hugging_face_model_id,
-        custom_model_id=custom_model_id or None,
-    )
     model_path = model.get_local_model_path()
     if model_path is None:
         ModelDownloader(model=model).run()
         model_path = model.get_local_model_path()
     if model_path is None:
         raise CommandLineError("Model not found")
-    return model_path, model
+    return model_path
 
 
 def _add_transcription_tasks(
@@ -243,35 +242,65 @@ def _process_add_output_formats(parser, opts) -> typing.Set[OutputFormat]:
     return output_formats
 
 
-def _handle_add_command(app: Application, parser: QCommandLineParser):
+def _handle_add_command(
+    app: Application, parser: QCommandLineParser, arguments: typing.List[str]
+):
     parser.clearPositionalArguments()
     parser.addPositionalArgument("files", "Input file paths", "[file file file...]")
 
     opts = _add_command_options(parser)
     parser.addHelpOption()
     parser.addVersionOption()
-    parser.process(app)
+    parser.process(arguments)
 
     file_paths = parser.positionalArguments()[1:]
     if len(file_paths) == 0:
         raise CommandLineError("No input files")
 
+    settings = Settings().settings
+    settings.beginGroup("file_transcriber")
+    preferences = FileTranscriptionPreferences.load(settings)
+    settings.endGroup()
+
     task = parse_enum_option(opts["task"], parser, Task)
-    model_type = parse_enum_option(opts["model_type"], parser, CommandLineModelType)
-    model_size = parse_enum_option(opts["model_size"], parser, WhisperModelSize)
+    explicit_model = any(parser.isSet(opts[key]) for key in (
+        "model_type", "model_size", "hugging_face_model_id", "custom_model_id",
+    ))
+    use_default_model = not explicit_model and preferences.use_default_model
+    if explicit_model:
+        model_type = parse_enum_option(opts["model_type"], parser, CommandLineModelType)
+        model = TranscriptionModel(
+            model_type=ModelType[model_type.name],
+            whisper_model_size=parse_enum_option(opts["model_size"], parser, WhisperModelSize),
+            hugging_face_model_id=parser.value(opts["hugging_face_model_id"]),
+            custom_model_id=parser.value(opts["custom_model_id"]) or None,
+        )
+    elif use_default_model and task != preferences.task:
+        model = TranscriptionModel.default(for_translation=task == Task.TRANSLATE)
+    else:
+        model = preferences.model
 
-    model_path, model = _resolve_model(
-        model_type,
-        model_size,
-        parser.value(opts["hugging_face_model_id"]),
-        parser.value(opts["custom_model_id"]),
-    )
+    if model.model_type == ModelType.OPEN_AI_WHISPER_API and not parser.isSet(opts["model_type"]):
+        raise CommandLineError("Use add --model-type openaiapi to send audio to the OpenAI API")
 
-    language = parser.value(opts["language"])
-    if language == "":
-        language = None
-    elif LANGUAGES.get(language) is None:
-        raise CommandLineError("Invalid language option")
+    explicit_language = parser.isSet(opts["language"])
+    language = (parser.value(opts["language"]) if explicit_language else preferences.language) or None
+    model_path = None
+    if model.model_type == ModelType.HUGGING_FACE:
+        model_path = _resolve_model(model, explicit_model)
+    if model_path is not None and (
+        is_mms_model(model.hugging_face_model_id) or is_mms_model(model_path)
+    ):
+        language = map_language_to_mms(language.strip().lower() if language else None)
+        if not re.fullmatch(r"[a-z]{3}", language):
+            if explicit_language or not explicit_model:
+                raise CommandLineError("Use a three-letter ISO 639-3 language code for MMS")
+            language = map_language_to_mms(None)
+    elif language is not None and language not in LANGUAGES:
+        if explicit_language or not explicit_model:
+            raise CommandLineError("Invalid language option")
+        mapped_language = map_language_from_mms(language)
+        language = mapped_language if mapped_language in LANGUAGES else None
 
     output_formats = _process_add_output_formats(parser, opts)
 
@@ -289,7 +318,15 @@ def _handle_add_command(app: Application, parser: QCommandLineParser):
         word_level_timings=parser.isSet(opts["word_timestamps"]),
         extract_speech=parser.isSet(opts["extract_speech"]),
         openai_access_token=openai_access_token,
+        use_default_model=use_default_model,
+        use_default_language=not explicit_language and preferences.use_default_language,
     )
+    try:
+        transcription_options.validate_model_for_task()
+    except ValueError as exc:
+        raise CommandLineError(str(exc)) from exc
+    if model_path is None:
+        model_path = _resolve_model(model, explicit_model)
 
     identify_speakers = (
         parser.isSet(opts["identify_speakers"])
@@ -325,7 +362,8 @@ def _handle_add_command(app: Application, parser: QCommandLineParser):
 
 def parse(app: Application, parser: QCommandLineParser):
     parser.addPositionalArgument("<command>", "One of the following commands:\n- add")
-    parser.parse(app.arguments())
+    arguments = app.arguments()
+    parser.parse(arguments)
 
     args = parser.positionalArguments()
     if len(args) == 0:
@@ -336,7 +374,9 @@ def parse(app: Application, parser: QCommandLineParser):
 
     command = args[0]
     if command == "add":
-        _handle_add_command(app, parser)
+        _handle_add_command(app, parser, arguments)
+    elif len(arguments) == len(args) + 1 and all(os.path.isfile(path) for path in args):
+        _handle_add_command(app, parser, [arguments[0], "add", *args])
 
 T = typing.TypeVar("T", bound=enum.Enum)
 

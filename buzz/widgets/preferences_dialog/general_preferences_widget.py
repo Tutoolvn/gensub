@@ -35,6 +35,7 @@ BASE64_PATTERN = re.compile(r'^[A-Za-z0-9+/=_-]*$')
 
 ui_locales = {
     "en_US": _("English"),
+    "vi_VN": "Tiếng Việt",
     "ca_ES": _("Catalan"),
     "da_DK": _("Danish"),
     "nl": _("Dutch"),

@@ -3,13 +3,34 @@ import os
 import os.path
 import platform
 import shutil
+import re
+import subprocess
+import sys
+from importlib.metadata import version
+from pathlib import Path
 
-from PyInstaller.utils.hooks import collect_data_files, copy_metadata
+from PyInstaller.utils.hooks import collect_data_files, collect_dynamic_libs, copy_metadata
 
 from buzz.__version__ import VERSION
 
+WINDOWS = platform.system() == "Windows"
+CPU_INSTALLER = WINDOWS and os.environ.get("BUZZ_WINDOWS_CPU_INSTALLER") == "1"
+if CPU_INSTALLER:
+    if "+cpu" not in version("torch"):
+        raise SystemExit("Build Buzz for Windows with the CPU wheel of PyTorch.")
+    if version("ctranslate2") != "4.9.0+buzzcpu":
+        raise SystemExit("Build the locked CPU CTranslate2 wheel with scripts/build_windows_installer.py.")
+    cpu_sources = os.environ["BUZZ_CPU_PACKAGE_SOURCES"]
+    sys.path.insert(0, cpu_sources)
+
+subprocess.run(
+    [sys.executable, str(Path(SPECPATH) / "scripts" / "compile_translations.py")],
+    check=True,
+)
+
 datas = []
-datas += collect_data_files("torch")
+if not CPU_INSTALLER:
+    datas += collect_data_files("torch")
 datas += collect_data_files("demucs")
 datas += copy_metadata("tqdm")
 datas += copy_metadata("torch")
@@ -86,7 +107,10 @@ def find_dependency(name: str) -> str:
     # Pick the largest file
     return max(candidates, key=lambda f: os.path.getsize(f))
 
-if platform.system() == "Windows":
+if CPU_INSTALLER:
+    ffmpeg = Path(os.environ["BUZZ_CPU_FFMPEG_DIR"])
+    binaries = [(str(ffmpeg / name), ".") for name in ("ffmpeg.exe", "ffprobe.exe")]
+elif WINDOWS:
     binaries = [
         (find_dependency("ffmpeg.exe"), "."),
         (find_dependency("ffprobe.exe"), "."),
@@ -97,7 +121,10 @@ else:
         (shutil.which("ffprobe"), "."),
     ]
 
-binaries.append(("buzz/whisper_cpp/*", "buzz/whisper_cpp"))
+whisper_binaries = (
+    "build/windows-cpu/whisper-bin" if CPU_INSTALLER else "buzz/whisper_cpp"
+)
+binaries.append((f"{whisper_binaries}/*", "buzz/whisper_cpp"))
 
 # Bundle a standalone Python interpreter for runtime pip installs (e.g. CUDA).
 # We copy python.exe, DLLs, and the stdlib from the uv-managed base interpreter.
@@ -128,12 +155,21 @@ if platform.system() == "Windows":
 if platform.system() == "Windows":
     datas += [("dll_backup", "dll_backup")]
     datas += collect_data_files("msvc-runtime")
+    datas += copy_metadata("ctranslate2")
+    binaries += collect_dynamic_libs("ctranslate2")
+    if CPU_INSTALLER:
+        ct2_source = Path(SPECPATH) / "build" / "windows-cpu" / "native" / "ctranslate2-4.9.0"
+        for dependency in (".", "third_party/cpu_features", "third_party/spdlog", "third_party/ruy",
+                           "third_party/ruy/third_party/cpuinfo"):
+            license_path = ct2_source / dependency / "LICENSE"
+            datas.append((str(license_path), f"ctranslate2/licenses/{Path(dependency).name or 'ctranslate2'}"))
+        datas += collect_data_files("editdistance", includes=["LICENSE"])
 
     binaries.append(("dll_backup/SDL2.dll", "dll_backup"))
 
 a = Analysis(
     ["main.py"],
-    pathex=[],
+    pathex=[cpu_sources] if CPU_INSTALLER else [],
     binaries=binaries,
     datas=datas,
     hiddenimports=[
@@ -151,16 +187,55 @@ a = Analysis(
         "soundfile",
         "_soundfile_data",
         "lhotse",
-    ],
-    hookspath=[],
+    ] + (["numba._devicearray"] if CPU_INSTALLER else []),
+    hookspath=["scripts/pyinstaller_cpu_hooks"] if CPU_INSTALLER else [],
     hooksconfig={},
-    runtime_hooks=[],
-    excludes=[],
+    runtime_hooks=["scripts/pyinstaller_windows_site.py"] if CPU_INSTALLER else [],
+    excludes=[
+        "av", "cuda", "nvidia", "nvtx", "vulkan", "numba.cuda", "numba_cuda",
+        "nemo.collections.asr.parts.numba",
+        "nemo.collections.asr.parts.submodules.cuda_graph_rnnt_greedy_decoding",
+    ] if CPU_INSTALLER else [],
+    # Numba needs source locations for librosa functions that enable its cache.
+    module_collection_mode={"librosa": "py"} if CPU_INSTALLER else {},
     win_no_prefer_redirects=False,
     win_private_assemblies=False,
     cipher=block_cipher,
     noarchive=False,
 )
+if CPU_INSTALLER:
+    cuda_dll = re.compile(
+        r"^(?:cublas|cudart|cudnn|cufft|cufile|curand|cusolver|cusparse|"
+        r"nccl|nvcuda|nvcuvid|nvencodeapi|nvjitlink|nvjpeg|nvrtc|nvml|npp|"
+        r"nvtoolsext|nvtx|nvfatbin|cupti|"
+        r"torch_cuda|c10_cuda|libbitsandbytes_cuda|ggml-cuda|cutensor|"
+        r"libcuda|cuinj|cudadebugger).*\.dll$",
+        re.IGNORECASE,
+    )
+
+    def is_cuda_payload(entry):
+        target, source, _ = entry
+        paths = (Path(target), Path(source))
+        parts = [part.lower() for path in paths for part in path.parts]
+        target_path = Path(target).as_posix().lower()
+        return (
+            any(
+                part in {"av.libs", "cuda", "nvidia", "nvtx", "numba_cuda"}
+                or part.startswith(("cuda_bindings", "cuda_pathfinder", "nvidia_"))
+                for part in parts
+            )
+            or any(
+                cuda_dll.match(path.name)
+                or path.suffix.lower() in {".cu", ".cuh", ".ptx", ".cubin", ".fatbin"}
+                for path in paths
+            )
+            or target_path.startswith("nemo/collections/asr/parts/numba/")
+            or target_path.endswith("/cuda_graph_rnnt_greedy_decoding.py")
+        )
+
+    a.binaries = [entry for entry in a.binaries if not is_cuda_payload(entry)]
+    a.datas = [entry for entry in a.datas if not is_cuda_payload(entry)]
+
 pyz = PYZ(a.pure, a.zipped_data, cipher=block_cipher)
 
 exe = EXE(

@@ -5,6 +5,8 @@ import uuid
 from PyQt6.QtCore import QSettings
 
 APP_NAME = "Buzz"
+DEFAULT_TRANSCRIPTION_LANGUAGE = "vi"
+DEFAULT_UI_LOCALE = "vi_VN"
 
 
 class Settings:
@@ -154,6 +156,8 @@ class Settings:
             default_value: typing.Any,
             value_type: typing.Optional[type] = None,
     ) -> typing.Any:
+        if key == self.Key.UI_LOCALE:
+            default_value = DEFAULT_UI_LOCALE
         val = self.settings.value(
             key.value,
             default_value,

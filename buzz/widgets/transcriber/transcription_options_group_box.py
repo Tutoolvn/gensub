@@ -1,14 +1,17 @@
 import platform
 from typing import Optional, List
 
-from PyQt6.QtCore import pyqtSignal, QLocale
+from PyQt6.QtCore import pyqtSignal, QLocale, QSignalBlocker
 from PyQt6.QtGui import QIcon
 from PyQt6.QtWidgets import QGroupBox, QWidget, QFormLayout, QComboBox, QLabel, QHBoxLayout
 
 from buzz.locale import _
 from buzz.settings.settings import Settings
 from buzz.widgets.icon import INFO_ICON_PATH
-from buzz.model_loader import ModelType, WhisperModelSize, model_root_dir, is_mms_model
+from buzz.model_loader import (
+    ModelType, TranscriptionModel, WhisperModelSize, model_root_dir, is_mms_model,
+    map_language_from_mms, map_language_to_mms,
+)
 from buzz.settings.whisper_cpp_custom_models import get_custom_models
 from buzz.transcriber.transcriber import TranscriptionOptions, Task
 from buzz.widgets.model_type_combo_box import ModelTypeComboBox
@@ -38,6 +41,8 @@ class TranscriptionOptionsGroupBox(QGroupBox):
         self.settings = Settings()
         self.ui_locale = self.settings.value(Settings.Key.UI_LOCALE, QLocale().name())
         self.transcription_options = default_transcription_options
+        self._using_mms = False
+        self._mms_language_edited = False
 
         self.form_layout = QFormLayout(self)
 
@@ -86,14 +91,12 @@ class TranscriptionOptionsGroupBox(QGroupBox):
         self.tasks_combo_box.taskChanged.connect(self.on_task_changed)
 
         self.languages_combo_box = LanguagesComboBox(
-            default_language=self.transcription_options.language, parent=self
+            default_language=map_language_from_mms(self.transcription_options.language), parent=self
         )
         self.languages_combo_box.languageChanged.connect(self.on_language_changed)
 
         # MMS language input (text field for ISO 639-3 codes)
-        self.mms_language_line_edit = MMSLanguageLineEdit(
-            default_language="eng", parent=self
-        )
+        self.mms_language_line_edit = MMSLanguageLineEdit(parent=self)
         self.mms_language_line_edit.languageChanged.connect(self.on_mms_language_changed)
         self.mms_language_line_edit.setVisible(False)
 
@@ -127,7 +130,7 @@ class TranscriptionOptionsGroupBox(QGroupBox):
         self.form_layout.addRow(_("Language:"), self.languages_combo_box)
         self.form_layout.addRow(_("Language:"), self.mms_language_line_edit)
 
-        self.reset_visible_rows()
+        self.reset_visible_rows(initial=True)
 
         self.form_layout.addRow("", self.advanced_settings_button)
 
@@ -142,18 +145,27 @@ class TranscriptionOptionsGroupBox(QGroupBox):
             language = None
 
         self.transcription_options.language = language
+        self.transcription_options.use_default_language = False
         self.transcription_options_changed.emit(self.transcription_options)
 
     def on_mms_language_changed(self, language: str):
         """Handle MMS language code changes."""
+        self._mms_language_edited = True
         if language == "":
             language = "eng"  # Default to English for MMS
 
         self.transcription_options.language = language
+        self.transcription_options.use_default_language = False
         self.transcription_options_changed.emit(self.transcription_options)
 
     def on_task_changed(self, task: Task):
         self.transcription_options.task = task
+        if self.transcription_options.use_default_model:
+            default_model = TranscriptionModel.default(for_translation=task == Task.TRANSLATE)
+            self.transcription_options.model.whisper_model_size = default_model.whisper_model_size
+            self.whisper_model_size_combo_box.blockSignals(True)
+            self._select_current_whisper_model_size()
+            self.whisper_model_size_combo_box.blockSignals(False)
         self.transcription_options_changed.emit(self.transcription_options)
 
     def open_advanced_settings(self):
@@ -165,17 +177,17 @@ class TranscriptionOptionsGroupBox(QGroupBox):
         self.transcription_options = transcription_options
         self.transcription_options_changed.emit(transcription_options)
 
-    def reset_visible_rows(self):
-        model_type = self.transcription_options.model.model_type
-        whisper_model_size = self.transcription_options.model.whisper_model_size
+    def reset_visible_rows(self, *, initial=False):
+        model = self.transcription_options.model
+        model_type = model.model_type
+        whisper_model_size = model.whisper_model_size
 
         if (model_type == ModelType.HUGGING_FACE
             or (whisper_model_size == WhisperModelSize.CUSTOM
                 and model_type == ModelType.FASTER_WHISPER)):
-            self.transcription_options.model.hugging_face_model_id = (
-                self.settings.load_custom_model_id(self.transcription_options.model))
-            self.hugging_face_search_line_edit.setText(
-                self.transcription_options.model.hugging_face_model_id)
+            if not initial or not model.hugging_face_model_id:
+                model.hugging_face_model_id = self.settings.load_custom_model_id(model)
+            self.hugging_face_search_line_edit.setText(model.hugging_face_model_id)
 
         self.form_layout.setRowVisible(
             self.hugging_face_search_line_edit,
@@ -211,10 +223,11 @@ class TranscriptionOptionsGroupBox(QGroupBox):
             )
 
         # Update language widget visibility (MMS vs Whisper)
-        self._update_language_widget_visibility()
+        self._update_language_widget_visibility(initial=initial)
 
     def on_model_type_changed(self, model_type: ModelType):
         self.transcription_options.model.model_type = model_type
+        self.transcription_options.use_default_model = False
         if not model_type.supports_initial_prompt:
             self.transcription_options.initial_prompt = ""
 
@@ -286,6 +299,7 @@ class TranscriptionOptionsGroupBox(QGroupBox):
         model_size, custom_model_id = data
         self.transcription_options.model.whisper_model_size = model_size
         self.transcription_options.model.custom_model_id = custom_model_id
+        self.transcription_options.use_default_model = False
 
         self.reset_visible_rows()
 
@@ -293,6 +307,7 @@ class TranscriptionOptionsGroupBox(QGroupBox):
 
     def on_hugging_face_model_changed(self, model: str):
         self.transcription_options.model.hugging_face_model_id = model
+        self.transcription_options.use_default_model = False
         self.transcription_options_changed.emit(self.transcription_options)
 
         self.settings.save_custom_model_id(self.transcription_options.model)
@@ -300,7 +315,7 @@ class TranscriptionOptionsGroupBox(QGroupBox):
         # Update language widget visibility based on whether this is an MMS model
         self._update_language_widget_visibility()
 
-    def _update_language_widget_visibility(self):
+    def _update_language_widget_visibility(self, *, initial=False):
         """Update language widget visibility based on whether the selected model is MMS."""
         model_type = self.transcription_options.model.model_type
         model_id = self.transcription_options.model.hugging_face_model_id
@@ -312,18 +327,18 @@ class TranscriptionOptionsGroupBox(QGroupBox):
         self.form_layout.setRowVisible(self.mms_language_line_edit, is_mms)
         self.form_layout.setRowVisible(self.languages_combo_box, not is_mms)
 
-        # Sync the language value when switching between MMS and non-MMS
+        was_mms, self._using_mms = self._using_mms, is_mms
         if is_mms:
-            # When switching to MMS, use the MMS language input value
-            mms_lang = self.mms_language_line_edit.language()
-            if mms_lang:
-                self.transcription_options.language = mms_lang
-                self.transcription_options_changed.emit(self.transcription_options)
+            if not was_mms and not self._mms_language_edited:
+                language = map_language_to_mms(self.transcription_options.language)
+                with QSignalBlocker(self.mms_language_line_edit):
+                    self.mms_language_line_edit.setText(language)
+            if initial and not self.transcription_options.use_default_language:
+                self._mms_language_edited = True
+            language = self.mms_language_line_edit.language() or map_language_to_mms(None)
         else:
-            # When switching from MMS to a regular model, use the dropdown's current value
-            # This prevents invalid MMS language codes (like "eng") being used with Whisper
             current_index = self.languages_combo_box.currentIndex()
-            dropdown_lang = self.languages_combo_box.languages[current_index][0]
-            if self.transcription_options.language != dropdown_lang:
-                self.transcription_options.language = dropdown_lang if dropdown_lang else None
-                self.transcription_options_changed.emit(self.transcription_options)
+            language = self.languages_combo_box.languages[current_index][0] or None
+        if self.transcription_options.language != language:
+            self.transcription_options.language = language
+            self.transcription_options_changed.emit(self.transcription_options)

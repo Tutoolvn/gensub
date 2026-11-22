@@ -1,4 +1,5 @@
 import glob
+import io
 import logging
 import multiprocessing
 import os
@@ -8,6 +9,7 @@ import subprocess
 import sys
 import tempfile
 import time
+import wave
 from threading import Thread
 from typing import List
 from unittest.mock import Mock, patch
@@ -16,7 +18,7 @@ import psutil
 import pytest
 from pytestqt.qtbot import QtBot
 
-from buzz import metadata_cache
+from buzz import metadata_cache, whisper_audio
 from buzz.model_loader import TranscriptionModel, ModelType, WhisperModelSize
 from buzz.transcriber.transcriber import (
     OutputFormat,
@@ -91,6 +93,19 @@ class TestCheckFileHasAudioStream:
                 check_file_has_audio_stream(temp_file.name)
         finally:
             os.unlink(temp_file.name)
+
+
+def test_decode_audio_separates_stereo_channels_from_stream():
+    stream = io.BytesIO()
+    with wave.open(stream, "wb") as audio:
+        audio.setnchannels(2)
+        audio.setsampwidth(2)
+        audio.setframerate(16000)
+        audio.writeframes(b"\x00\x40\x00\xc0" * 8)
+    stream.seek(0)
+    left, right = whisper_audio.decode_audio(stream, split_stereo=True)
+    assert left.tolist() == [0.5] * 8
+    assert right.tolist() == [-0.5] * 8
 
 
 class TestProgressRegex:
@@ -661,8 +676,8 @@ class TestTranscriberMetadata:
         # A generator, like the real pipeline, so it can only be read once
         pipeline.transcribe.return_value = ((s for s in [whisper_segment]), info)
 
-        with patch(f"{MODULE}.faster_whisper.WhisperModel"), patch(
-            f"{MODULE}.faster_whisper.BatchedInferencePipeline", return_value=pipeline
+        with patch("faster_whisper.WhisperModel"), patch(
+            "faster_whisper.BatchedInferencePipeline", return_value=pipeline
         ), patch(f"{MODULE}.whisper_audio.load_audio"), patch(
             f"{MODULE}.cuda_works", return_value=False
         ):
@@ -678,6 +693,37 @@ class TestTranscriberMetadata:
             "start": 0.5, "end": 1.5, "word": " there", "probability": 0.61,
         }
 
+    @pytest.mark.parametrize(
+        "default_model,default_language,use_single_window",
+        [(True, True, True), (False, True, False), (True, False, False)],
+    )
+    def test_turbo_decoder_respects_saved_choices(
+        self, metadata_dir, monkeypatch, default_model, default_language, use_single_window
+    ):
+        monkeypatch.delenv("BUZZ_REDUCE_GPU_MEMORY", raising=False)
+        task = self.make_task(ModelType.FASTER_WHISPER)
+        task.transcription_options.model.whisper_model_size = WhisperModelSize.LARGEV3TURBO
+        task.transcription_options.language = "vi"
+        task.transcription_options.use_default_model = default_model
+        task.transcription_options.use_default_language = default_language
+
+        model, pipeline = Mock(), Mock()
+        model.feature_extractor.n_samples = 480_000
+        model.transcribe.return_value = (iter(()), {})
+        pipeline.transcribe.return_value = (iter(()), {})
+        with patch("faster_whisper.WhisperModel", return_value=model) as load, patch(
+            "faster_whisper.BatchedInferencePipeline", return_value=pipeline
+        ), patch(f"{MODULE}.whisper_audio.load_audio", return_value=[0.0]), patch(
+            f"{MODULE}.cuda_works", return_value=False
+        ):
+            WhisperFileTranscriber.transcribe_faster_whisper(task)
+
+        assert load.call_args.kwargs["compute_type"] == ("int8" if default_model else "default")
+        decoder, other = (model, pipeline) if use_single_window else (pipeline, model)
+        assert decoder.transcribe.call_args.kwargs["vad_filter"] is True
+        assert bool(decoder.transcribe.call_args.kwargs["vad_parameters"]) is use_single_window
+        other.transcribe.assert_not_called()
+
     def test_openai_whisper(self, metadata_dir):
         task = self.make_task(ModelType.WHISPER)
         result = {
@@ -692,7 +738,7 @@ class TestTranscriberMetadata:
         model = Mock()
         model.transcribe.return_value = result
 
-        with patch(f"{MODULE}.whisper.load_model", return_value=model), patch(
+        with patch("whisper.load_model", return_value=model), patch(
             f"{MODULE}.whisper_audio.load_audio"
         ), patch(f"{MODULE}.cuda_works", return_value=False):
             segments = WhisperFileTranscriber.transcribe_openai_whisper(task)
@@ -708,8 +754,8 @@ class TestTranscriberMetadata:
         model = Mock()
         model.transcribe.return_value = result
 
-        with patch(f"{MODULE}.whisper.load_model", return_value=model), patch(
-            f"{MODULE}.stable_whisper.modify_model"
+        with patch("whisper.load_model", return_value=model), patch(
+            "stable_whisper.modify_model"
         ), patch(f"{MODULE}.whisper_audio.load_audio"), patch(
             f"{MODULE}.cuda_works", return_value=False
         ):
@@ -728,7 +774,7 @@ class TestTranscriberMetadata:
         model = Mock(is_mms_model=False)
         model.transcribe.return_value = result
 
-        with patch(f"{MODULE}.TransformersTranscriber", return_value=model):
+        with patch("buzz.transformers_whisper.TransformersTranscriber", return_value=model):
             segments = WhisperFileTranscriber.transcribe_hugging_face(task)
 
         assert [segment.text for segment in segments] == ["Hello"]

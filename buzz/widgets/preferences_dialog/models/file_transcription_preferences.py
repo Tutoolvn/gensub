@@ -5,6 +5,7 @@ from typing import Optional, Tuple, Set, List
 from PyQt6.QtCore import QSettings
 
 from buzz.model_loader import TranscriptionModel
+from buzz.settings.settings import DEFAULT_TRANSCRIPTION_LANGUAGE
 from buzz.transcriber.transcriber import (
     Task,
     OutputFormat,
@@ -25,11 +26,15 @@ class FileTranscriptionPreferences:
     llm_prompt: str
     llm_model: str
     output_formats: Set["OutputFormat"]
+    use_default_model: bool = False
+    use_default_language: bool = False
 
     def save(self, settings: QSettings) -> None:
-        settings.setValue("language", self.language)
+        if not self.use_default_language:
+            settings.setValue("language", self.language)
         settings.setValue("task", self.task)
-        settings.setValue("model", self.model)
+        if not self.use_default_model:
+            settings.setValue("model", self.model)
         settings.setValue("word_level_timings", self.word_level_timings)
         settings.setValue("extract_speech", self.extract_speech)
         settings.setValue("initial_prompt", self.initial_prompt)
@@ -43,11 +48,13 @@ class FileTranscriptionPreferences:
 
     @classmethod
     def load(cls, settings: QSettings) -> "FileTranscriptionPreferences":
-        language = settings.value("language", None)
+        use_default_language = not settings.contains("language")
+        language = settings.value("language", DEFAULT_TRANSCRIPTION_LANGUAGE)
         task = settings.value("task", Task.TRANSCRIBE)
-        model: TranscriptionModel = copy.deepcopy(
-            settings.value("model", TranscriptionModel.default())
-        )
+        default_model = TranscriptionModel.default(for_translation=task == Task.TRANSLATE)
+        model: TranscriptionModel = copy.deepcopy(settings.value("model", default_model))
+        model_available = model is not None and model.model_type.is_available()
+        use_default_model = not settings.contains("model") or not model_available
 
         word_level_timings_value = settings.value("word_level_timings", False)
         word_level_timings = False if word_level_timings_value == "false" \
@@ -67,9 +74,7 @@ class FileTranscriptionPreferences:
         return FileTranscriptionPreferences(
             language=language,
             task=task,
-            model=model
-            if model.model_type.is_available()
-            else TranscriptionModel.default(),
+            model=model if model_available else default_model,
             word_level_timings=word_level_timings,
             extract_speech=extract_speech,
             initial_prompt=initial_prompt,
@@ -79,6 +84,8 @@ class FileTranscriptionPreferences:
             output_formats=set(
                 [OutputFormat(output_format) for output_format in output_formats]
             ),
+            use_default_model=use_default_model,
+            use_default_language=use_default_language,
         )
 
     @classmethod
@@ -98,6 +105,8 @@ class FileTranscriptionPreferences:
             extract_speech=transcription_options.extract_speech,
             model=transcription_options.model,
             output_formats=file_transcription_options.output_formats,
+            use_default_model=transcription_options.use_default_model,
+            use_default_language=transcription_options.use_default_language,
         )
 
     def to_transcription_options(
@@ -118,6 +127,8 @@ class FileTranscriptionPreferences:
                 extract_speech=self.extract_speech,
                 model=self.model,
                 openai_access_token=openai_access_token,
+                use_default_model=self.use_default_model,
+                use_default_language=self.use_default_language,
             ),
             FileTranscriptionOptions(
                 output_formats=self.output_formats,

@@ -37,7 +37,7 @@ from buzz.model_loader import (
 )
 from buzz.store.keyring_store import get_password, Key
 from buzz.recording import RecordingAmplitudeListener
-from buzz.settings.settings import Settings
+from buzz.settings.settings import DEFAULT_TRANSCRIPTION_LANGUAGE, Settings
 from buzz.settings.recording_transcriber_mode import RecordingTranscriberMode
 from buzz.transcriber.recording_transcriber import RecordingTranscriber
 from buzz.transcriber.transcriber import (
@@ -112,7 +112,8 @@ class RecordingTranscriberWidget(QWidget):
             self.settings.value(key=Settings.Key.RECORDING_TRANSCRIBER_MODE, default_value=0)]
 
         default_language = self.settings.value(
-            key=Settings.Key.RECORDING_TRANSCRIBER_LANGUAGE, default_value=""
+            key=Settings.Key.RECORDING_TRANSCRIBER_LANGUAGE,
+            default_value=DEFAULT_TRANSCRIPTION_LANGUAGE,
         )
 
         model_types = [
@@ -122,32 +123,29 @@ class RecordingTranscriberWidget(QWidget):
         ]
         return model_types, default_language
 
-    def _get_selected_model(self, model_types: list[ModelType]) -> Optional[TranscriptionModel]:
-        default_model: Optional[TranscriptionModel] = None
-        if len(model_types) > 0:
+    def _build_transcription_options(self, model_types: list[ModelType], default_language: str) -> None:
+        task = self.settings.value(Settings.Key.RECORDING_TRANSCRIBER_TASK, Task.TRANSCRIBE)
+        default_model = TranscriptionModel.default(for_translation=task == Task.TRANSLATE)
+        if model_types and default_model.model_type not in model_types:
             default_model = TranscriptionModel(model_type=model_types[0])
-
+        model_key = Settings.Key.RECORDING_TRANSCRIBER_MODEL
         selected_model = self.settings.value(
-            key=Settings.Key.RECORDING_TRANSCRIBER_MODEL,
-            default_value=default_model,
+            key=model_key, default_value=default_model,
         )
-
+        use_default_model = not self.settings.settings.contains(model_key.value)
         if selected_model is None or selected_model.model_type not in model_types:
             selected_model = default_model
-
-        return selected_model
-
-    def _build_transcription_options(self, model_types: list[ModelType], default_language: str) -> None:
-        selected_model = self._get_selected_model(model_types)
+            use_default_model = True
         openai_access_token = get_password(key=Key.OPENAI_API_KEY)
 
         self.transcription_options = TranscriptionOptions(
             model=selected_model,
-            task=self.settings.value(
-                key=Settings.Key.RECORDING_TRANSCRIBER_TASK,
-                default_value=Task.TRANSCRIBE,
-            ),
+            task=task,
             language=default_language if default_language != "" else None,
+            use_default_model=use_default_model,
+            use_default_language=not self.settings.settings.contains(
+                Settings.Key.RECORDING_TRANSCRIBER_LANGUAGE.value
+            ),
             openai_access_token=openai_access_token,
             initial_prompt=self.settings.value(
                 key=Settings.Key.RECORDING_TRANSCRIBER_INITIAL_PROMPT, default_value=""
@@ -603,6 +601,12 @@ class RecordingTranscriberWidget(QWidget):
 
     def on_record_button_clicked(self):
         if self.current_status == self.RecordingStatus.STOPPED:
+            try:
+                self.transcription_options.validate_model_for_task()
+            except ValueError as error:
+                QMessageBox.warning(self, self.windowTitle(), str(error))
+                return
+
             # Stop amplitude listener and disconnect its signal before resetting
             # to prevent queued amplitude events from overriding the reset
             if self.recording_amplitude_listener is not None:
@@ -1270,10 +1274,11 @@ class RecordingTranscriberWidget(QWidget):
             # Just request quit — do not block the GUI thread waiting for it
             self.translation_thread.quit()
 
-        self.settings.set_value(
-            Settings.Key.RECORDING_TRANSCRIBER_LANGUAGE,
-            self.transcription_options.language,
-        )
+        if not self.transcription_options.use_default_language:
+            self.settings.set_value(
+                Settings.Key.RECORDING_TRANSCRIBER_LANGUAGE,
+                self.transcription_options.language,
+            )
         self.settings.set_value(
             Settings.Key.RECORDING_TRANSCRIBER_TASK, self.transcription_options.task
         )
@@ -1281,9 +1286,10 @@ class RecordingTranscriberWidget(QWidget):
             Settings.Key.RECORDING_TRANSCRIBER_INITIAL_PROMPT,
             self.transcription_options.initial_prompt,
         )
-        self.settings.set_value(
-            Settings.Key.RECORDING_TRANSCRIBER_MODEL, self.transcription_options.model
-        )
+        if not self.transcription_options.use_default_model:
+            self.settings.set_value(
+                Settings.Key.RECORDING_TRANSCRIBER_MODEL, self.transcription_options.model
+            )
         self.settings.set_value(
             Settings.Key.RECORDING_TRANSCRIBER_ENABLE_LLM_TRANSLATION,
             self.transcription_options.enable_llm_translation,

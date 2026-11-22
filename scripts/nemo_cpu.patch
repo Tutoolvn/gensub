@@ -1,0 +1,394 @@
+diff --git a/nemo/collections/asr/modules/audio_preprocessing.py b/nemo/collections/asr/modules/audio_preprocessing.py
+--- a/nemo/collections/asr/modules/audio_preprocessing.py
++++ b/nemo/collections/asr/modules/audio_preprocessing.py
+@@ -20,7 +20,6 @@ from typing import Any, Optional
+ 
+ import torch
+ 
+-from nemo.collections.asr.parts.numba.spec_augment import SpecAugmentNumba, spec_augment_launch_heuristics
+ from nemo.collections.asr.parts.preprocessing.features import FilterbankFeatures
+ from nemo.collections.asr.parts.submodules.spectr_augment import SpecAugment, SpecCutout
+ from nemo.collections.audio.parts.utils.transforms import MFCC
+@@ -502,6 +501,9 @@ class SpectrogramAugmentation(NeuralModule):
+ 
+         # Check if numba is supported, and use a Numba kernel if it is
+         if use_numba_spec_augment and numba_utils.numba_cuda_is_supported(__NUMBA_MINIMUM_VERSION__):
++            from nemo.collections.asr.parts.numba.spec_augment import (
++                SpecAugmentNumba, spec_augment_launch_heuristics,
++            )
+             logging.info('Numba CUDA SpecAugment kernel is being used')
+             self.spec_augment_numba = SpecAugmentNumba(
+                 freq_masks=freq_masks,
+@@ -512,6 +514,7 @@ class SpectrogramAugmentation(NeuralModule):
+                 rng=rng,
+                 mask_value=mask_value,
+             )
++            self.spec_augment_launch_heuristics = spec_augment_launch_heuristics
+         else:
+             self.spec_augment_numba = None
+ 
+@@ -520,7 +523,7 @@ class SpectrogramAugmentation(NeuralModule):
+ 
+         # To run the Numba kernel, correct numba version is required as well as
+         # tensor must be on GPU and length must be provided
+-        if self.spec_augment_numba is not None and spec_augment_launch_heuristics(augmented_spec, length):
++        if self.spec_augment_numba is not None and self.spec_augment_launch_heuristics(augmented_spec, length):
+             augmented_spec = self.spec_augment_numba(input_spec=augmented_spec, length=length)
+         else:
+             augmented_spec = self.spec_augment(input_spec=augmented_spec, length=length)
+diff --git a/nemo/collections/asr/losses/rnnt.py b/nemo/collections/asr/losses/rnnt.py
+--- a/nemo/collections/asr/losses/rnnt.py
++++ b/nemo/collections/asr/losses/rnnt.py
+@@ -50,12 +50,14 @@ try:
+ except (ImportError, ModuleNotFoundError):
+     WARP_RNNT_AVAILABLE = False
+ 
+-try:
+-    from nemo.collections.asr.parts.numba.rnnt_loss import MultiblankRNNTLossNumba, RNNTLossNumba, TDTLossNumba
++NUMBA_RNNT_AVAILABLE = False
++if torch.cuda.is_available():
++    try:
++        from nemo.collections.asr.parts.numba.rnnt_loss import MultiblankRNNTLossNumba, RNNTLossNumba, TDTLossNumba
+ 
+-    NUMBA_RNNT_AVAILABLE = True
+-except (ImportError, ModuleNotFoundError):
+-    NUMBA_RNNT_AVAILABLE = False
++        NUMBA_RNNT_AVAILABLE = True
++    except ImportError:
++        pass
+ 
+ try:
+     from nemo.collections.asr.parts.k2.graph_transducer import GraphRnntLoss
+diff --git a/nemo/core/utils/numba_utils.py b/nemo/core/utils/numba_utils.py
+--- a/nemo/core/utils/numba_utils.py
++++ b/nemo/core/utils/numba_utils.py
+@@ -117,6 +117,11 @@ def numba_cuda_is_supported(min_version: str) -> bool:
+     Returns:
+         bool, whether cuda is supported with this current installation or not.
+     """
++    import torch
++
++    if not torch.cuda.is_available():
++        return False
++
+     module_available = numba_cpu_is_supported(min_version)
+ 
+     # If numba is not installed
+diff --git a/nemo/collections/asr/parts/submodules/ctc_batched_beam_decoding.py b/nemo/collections/asr/parts/submodules/ctc_batched_beam_decoding.py
+--- a/nemo/collections/asr/parts/submodules/ctc_batched_beam_decoding.py
++++ b/nemo/collections/asr/parts/submodules/ctc_batched_beam_decoding.py
+@@ -27,7 +27,6 @@
+     NeMoCUDAPythonException,
+     check_cuda_python_cuda_graphs_conditional_nodes_supported,
+     cu_call,
+-    run_nvrtc,
+     with_conditional_node,
+ )
+ from nemo.utils import logging
+@@ -208,7 +207,7 @@
+         self.beam_size = beam_size
+         self.preserve_alignments = preserve_alignments
+         self.compute_timestamps = compute_timestamps
+-        self.allow_cuda_graphs = allow_cuda_graphs
++        self.allow_cuda_graphs = False
+         self.return_best_hypothesis = return_best_hypothesis
+ 
+         self.beam_beta = beam_beta
+@@ -459,22 +458,7 @@
+ 
+     @classmethod
+     def _create_process_batch_kernel(cls):
+-        """
+-        Creates a kernel that evaluates whether to enter the outer loop body (not all hypotheses are decoded).
+-        Condition: while(active_mask_any).
+-        """
+-        kernel_string = r"""\
+-        typedef __device_builtin__ unsigned long long cudaGraphConditionalHandle;
+-
+-        extern "C" __device__ __cudart_builtin__ void cudaGraphSetConditional(cudaGraphConditionalHandle handle, unsigned int value);
+-
+-        extern "C" __global__
+-        void loop_conditional(cudaGraphConditionalHandle handle, const bool *active_mask_any)
+-        {
+-         cudaGraphSetConditional(handle, *active_mask_any);
+-        }
+-        """
+-        return run_nvrtc(kernel_string, b"loop_conditional", cls.CUDA_PROGRAM_NAME)
++        raise RuntimeError("CUDA graph decoding requires a GPU build of NeMo")
+ 
+     def _graph_reinitialize(
+         self,
+diff --git a/nemo/collections/asr/parts/submodules/ctc_greedy_decoding.py b/nemo/collections/asr/parts/submodules/ctc_greedy_decoding.py
+--- a/nemo/collections/asr/parts/submodules/ctc_greedy_decoding.py
++++ b/nemo/collections/asr/parts/submodules/ctc_greedy_decoding.py
+@@ -32,7 +32,6 @@
+     NeMoCUDAPythonException,
+     check_cuda_python_cuda_graphs_conditional_nodes_supported,
+     cu_call,
+-    run_nvrtc,
+     with_conditional_node,
+ )
+ from nemo.utils import logging, logging_mode
+@@ -515,7 +514,7 @@
+             self.allow_cuda_graphs = False
+             self.cuda_graphs_mode = None
+         else:
+-            self.allow_cuda_graphs = allow_cuda_graphs
++            self.allow_cuda_graphs = False
+             self.cuda_graphs_mode = None
+             self.maybe_enable_cuda_graphs()
+             self.state: CTCDecoderCudaGraphsState | None = None
+@@ -816,22 +815,7 @@
+ 
+     @classmethod
+     def _create_while_loop_kernel(cls):
+-        """
+-        Creates a kernel that evaluates whether to enter the outer loop body (not all hypotheses are decoded).
+-        Condition: while(active_mask_any).
+-        """
+-        kernel_string = r"""\
+-            typedef __device_builtin__ unsigned long long cudaGraphConditionalHandle;
+-
+-            extern "C" __device__ __cudart_builtin__ void cudaGraphSetConditional(cudaGraphConditionalHandle handle, unsigned int value);
+-
+-            extern "C" __global__
+-            void ctc_loop_conditional(cudaGraphConditionalHandle handle, const bool *decoding_active)
+-            {
+-             cudaGraphSetConditional(handle, *decoding_active);
+-            }
+-            """
+-        return run_nvrtc(kernel_string, b"ctc_loop_conditional", b"while_conditional_ctc.cu")
++        raise RuntimeError("CUDA graph decoding requires a GPU build of NeMo")
+ 
+     def _graph_reinitialize(self, logits, logits_len):
+         batch_size, max_time, vocab_dim = logits.shape
+diff --git a/nemo/collections/asr/parts/submodules/rnnt_malsd_batched_computer.py b/nemo/collections/asr/parts/submodules/rnnt_malsd_batched_computer.py
+--- a/nemo/collections/asr/parts/submodules/rnnt_malsd_batched_computer.py
++++ b/nemo/collections/asr/parts/submodules/rnnt_malsd_batched_computer.py
+@@ -32,7 +32,6 @@
+     NeMoCUDAPythonException,
+     check_cuda_python_cuda_graphs_conditional_nodes_supported,
+     cu_call,
+-    run_nvrtc,
+     with_conditional_node,
+ )
+ from nemo.utils import logging
+@@ -266,7 +265,7 @@
+         self.max_symbols = max_symbols_per_step
+         self.preserve_alignments = preserve_alignments
+         self._SOS = self._blank_index
+-        self.allow_cuda_graphs = allow_cuda_graphs
++        self.allow_cuda_graphs = False
+ 
+         if self.preserve_alignments:
+             raise NotImplementedError("Preserve alignments is not supported")
+@@ -723,22 +722,7 @@
+ 
+     @classmethod
+     def _create_loop_body_kernel(cls):
+-        """
+-        Creates a kernel that evaluates whether to enter the outer loop body (not all hypotheses are decoded).
+-        Condition: while(active_mask_any).
+-        """
+-        kernel_string = r"""\
+-        typedef __device_builtin__ unsigned long long cudaGraphConditionalHandle;
+-
+-        extern "C" __device__ __cudart_builtin__ void cudaGraphSetConditional(cudaGraphConditionalHandle handle, unsigned int value);
+-
+-        extern "C" __global__
+-        void loop_conditional(cudaGraphConditionalHandle handle, const bool *active_mask_any)
+-        {
+-         cudaGraphSetConditional(handle, *active_mask_any);
+-        }
+-        """
+-        return run_nvrtc(kernel_string, b"loop_conditional", cls.CUDA_PROGRAM_NAME)
++        raise RuntimeError("CUDA graph decoding requires a GPU build of NeMo")
+ 
+     def _graph_reinitialize(
+         self,
+diff --git a/nemo/collections/asr/parts/submodules/tdt_malsd_batched_computer.py b/nemo/collections/asr/parts/submodules/tdt_malsd_batched_computer.py
+--- a/nemo/collections/asr/parts/submodules/tdt_malsd_batched_computer.py
++++ b/nemo/collections/asr/parts/submodules/tdt_malsd_batched_computer.py
+@@ -32,7 +32,6 @@
+     NeMoCUDAPythonException,
+     check_cuda_python_cuda_graphs_conditional_nodes_supported,
+     cu_call,
+-    run_nvrtc,
+     with_conditional_node,
+ )
+ from nemo.utils import logging
+@@ -279,7 +278,7 @@
+         self.preserve_alignments = preserve_alignments
+         self._SOS = self._blank_index
+         self.durations = durations
+-        self.allow_cuda_graphs = allow_cuda_graphs
++        self.allow_cuda_graphs = False
+ 
+         if self.preserve_alignments:
+             raise NotImplementedError("Preserve alignments is not supported")
+@@ -802,22 +801,7 @@
+ 
+     @classmethod
+     def _create_loop_body_kernel(cls):
+-        """
+-        Creates a kernel that evaluates whether to enter the outer loop body (not all hypotheses are decoded).
+-        Condition: while(active_mask_any).
+-        """
+-        kernel_string = r"""\
+-        typedef __device_builtin__ unsigned long long cudaGraphConditionalHandle;
+-
+-        extern "C" __device__ __cudart_builtin__ void cudaGraphSetConditional(cudaGraphConditionalHandle handle, unsigned int value);
+-
+-        extern "C" __global__
+-        void loop_conditional(cudaGraphConditionalHandle handle, const bool *active_mask_any)
+-        {
+-         cudaGraphSetConditional(handle, *active_mask_any);
+-        }
+-        """
+-        return run_nvrtc(kernel_string, b"loop_conditional", cls.CUDA_PROGRAM_NAME)
++        raise RuntimeError("CUDA graph decoding requires a GPU build of NeMo")
+ 
+     def _graph_reinitialize(
+         self,
+diff --git a/nemo/collections/asr/parts/submodules/transducer_decoding/rnnt_label_looping.py b/nemo/collections/asr/parts/submodules/transducer_decoding/rnnt_label_looping.py
+--- a/nemo/collections/asr/parts/submodules/transducer_decoding/rnnt_label_looping.py
++++ b/nemo/collections/asr/parts/submodules/transducer_decoding/rnnt_label_looping.py
+@@ -30,7 +30,7 @@
+ )
+ from nemo.collections.asr.parts.utils import rnnt_utils
+ from nemo.collections.asr.parts.utils.asr_confidence_utils import ConfidenceMethodMixin
+-from nemo.core.utils.cuda_python_utils import NeMoCUDAPythonException, cu_call, run_nvrtc, with_conditional_node
++from nemo.core.utils.cuda_python_utils import NeMoCUDAPythonException, cu_call, with_conditional_node
+ from nemo.utils import logging
+ 
+ try:
+@@ -251,7 +251,7 @@
+                     allow_cuda_graphs = False
+                     break
+ 
+-        self.allow_cuda_graphs = allow_cuda_graphs
++        self.allow_cuda_graphs = False
+ 
+         self.state = None
+         self.full_graph = None
+@@ -778,41 +778,11 @@
+ 
+     @classmethod
+     def _create_outer_while_loop_kernel(cls):
+-        """
+-        Creates a kernel that evaluates whether to enter the outer loop body (not all hypotheses are decoded).
+-        Condition: while(active_mask_any).
+-        """
+-        kernel_string = r"""\
+-        typedef __device_builtin__ unsigned long long cudaGraphConditionalHandle;
+-
+-        extern "C" __device__ __cudart_builtin__ void cudaGraphSetConditional(cudaGraphConditionalHandle handle, unsigned int value);
+-
+-        extern "C" __global__
+-        void outer_label_looping_conditional(cudaGraphConditionalHandle handle, const bool *active_mask_any)
+-        {
+-         cudaGraphSetConditional(handle, *active_mask_any);
+-        }
+-        """
+-        return run_nvrtc(kernel_string, b"outer_label_looping_conditional", cls.CUDA_PROGRAM_NAME)
++        raise RuntimeError("CUDA graph decoding requires a GPU build of NeMo")
+ 
+     @classmethod
+     def _create_inner_while_loop_kernel(cls):
+-        """
+-        Creates a kernel that evaluates whether to enter the inner loop body (not all non-blank labels found).
+-        Condition: while(advance_mask_any).
+-        """
+-        kernel_string = r"""\
+-        typedef __device_builtin__ unsigned long long cudaGraphConditionalHandle;
+-
+-        extern "C" __device__ __cudart_builtin__ void cudaGraphSetConditional(cudaGraphConditionalHandle handle, unsigned int value);
+-
+-        extern "C" __global__
+-        void inner_find_non_blank_conditional(cudaGraphConditionalHandle handle, const bool *advance_mask_any)
+-        {
+-         cudaGraphSetConditional(handle, *advance_mask_any);
+-        }
+-        """
+-        return run_nvrtc(kernel_string, b"inner_find_non_blank_conditional", cls.CUDA_PROGRAM_NAME)
++        raise RuntimeError("CUDA graph decoding requires a GPU build of NeMo")
+ 
+     def _graph_reinitialize(
+         self,
+diff --git a/nemo/collections/asr/parts/submodules/transducer_decoding/tdt_label_looping.py b/nemo/collections/asr/parts/submodules/transducer_decoding/tdt_label_looping.py
+--- a/nemo/collections/asr/parts/submodules/transducer_decoding/tdt_label_looping.py
++++ b/nemo/collections/asr/parts/submodules/transducer_decoding/tdt_label_looping.py
+@@ -30,7 +30,7 @@
+ )
+ from nemo.collections.asr.parts.utils import rnnt_utils
+ from nemo.collections.asr.parts.utils.asr_confidence_utils import ConfidenceMethodMixin
+-from nemo.core.utils.cuda_python_utils import NeMoCUDAPythonException, cu_call, run_nvrtc, with_conditional_node
++from nemo.core.utils.cuda_python_utils import NeMoCUDAPythonException, cu_call, with_conditional_node
+ from nemo.utils import logging
+ 
+ try:
+@@ -278,7 +278,7 @@
+                     allow_cuda_graphs = False
+                     break
+ 
+-        self.allow_cuda_graphs = allow_cuda_graphs
++        self.allow_cuda_graphs = False
+ 
+         self.state = None
+         self.full_graph = None
+@@ -848,41 +848,11 @@
+ 
+     @classmethod
+     def _create_outer_while_loop_kernel(cls):
+-        """
+-        Creates a kernel that evaluates whether to enter the outer loop body (not all hypotheses are decoded).
+-        Condition: while(active_mask_any).
+-        """
+-        kernel_string = r"""\
+-        typedef __device_builtin__ unsigned long long cudaGraphConditionalHandle;
+-
+-        extern "C" __device__ __cudart_builtin__ void cudaGraphSetConditional(cudaGraphConditionalHandle handle, unsigned int value);
+-
+-        extern "C" __global__
+-        void outer_label_looping_conditional(cudaGraphConditionalHandle handle, const bool *active_mask_any)
+-        {
+-         cudaGraphSetConditional(handle, *active_mask_any);
+-        }
+-        """
+-        return run_nvrtc(kernel_string, b"outer_label_looping_conditional", cls.CUDA_PROGRAM_NAME)
++        raise RuntimeError("CUDA graph decoding requires a GPU build of NeMo")
+ 
+     @classmethod
+     def _create_inner_while_loop_kernel(cls):
+-        """
+-        Creates a kernel that evaluates whether to enter the inner loop body (not all non-blank labels found).
+-        Condition: while(advance_mask_any).
+-        """
+-        kernel_string = r"""\
+-        typedef __device_builtin__ unsigned long long cudaGraphConditionalHandle;
+-
+-        extern "C" __device__ __cudart_builtin__ void cudaGraphSetConditional(cudaGraphConditionalHandle handle, unsigned int value);
+-
+-        extern "C" __global__
+-        void inner_find_non_blank_conditional(cudaGraphConditionalHandle handle, const bool *advance_mask_any)
+-        {
+-         cudaGraphSetConditional(handle, *advance_mask_any);
+-        }
+-        """
+-        return run_nvrtc(kernel_string, b"inner_find_non_blank_conditional", cls.CUDA_PROGRAM_NAME)
++        raise RuntimeError("CUDA graph decoding requires a GPU build of NeMo")
+ 
+     def _graph_reinitialize(
+         self,
+diff --git a/nemo/collections/asr/parts/submodules/rnnt_greedy_decoding.py b/nemo/collections/asr/parts/submodules/rnnt_greedy_decoding.py
+--- a/nemo/collections/asr/parts/submodules/rnnt_greedy_decoding.py
++++ b/nemo/collections/asr/parts/submodules/rnnt_greedy_decoding.py
+@@ -627,7 +627,7 @@
+             confidence_method_cfg=confidence_method_cfg,
+         )
+ 
+-        self.use_cuda_graph_decoder = use_cuda_graph_decoder
++        self.use_cuda_graph_decoder = False
+         self.loop_labels = loop_labels
+ 
+         # Depending on availability of `blank_as_pad` support

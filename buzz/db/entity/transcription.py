@@ -19,6 +19,8 @@ class Transcription(Entity):
     hugging_face_model_id: str | None = None
     word_level_timings: int | None = None
     extract_speech: int | None = None
+    use_default_model: bool = False
+    use_default_language: bool = False
     language: str | None = None
     id: str = field(default_factory=lambda: str(uuid.uuid4()))
     error_message: str | None = None

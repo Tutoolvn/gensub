@@ -30,9 +30,10 @@ dependencies = [
     "bitsandbytes>=0.45.0",
     "polib>=1.2.0,<2",
     "srt-equalizer>=0.1.10,<0.2",
-    "ctranslate2>=4.6.2,<5; sys_platform == 'darwin'",
+    # Windows 4.6.2 imports cuDNN at load time, even for CPU inference.
+    "ctranslate2==4.9.0; sys_platform == 'win32'",
+    "ctranslate2>=4.6.2,<5; sys_platform != 'win32'",
     # For Linux/Windows - use CPU versions from pytorch index
-    "ctranslate2>=4.6.2,<5; sys_platform != 'darwin'",
     "torch==2.8.0+cpu; sys_platform != 'darwin'",
     "torchaudio==2.8.0+cpu; sys_platform != 'darwin'",
     # For ARM Mac - use regular PyPI torch

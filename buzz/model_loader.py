@@ -256,6 +256,7 @@ ISO_639_1_TO_3 = {
     "sq": "sqi", "uz": "uzn", "zu": "zul", "am": "amh", "jw": "jav",
     "la": "lat", "so": "som", "su": "sun", "tt": "tat", "yo": "yor",
 }
+ISO_639_3_TO_1 = {three: two for two, three in ISO_639_1_TO_3.items()}
 
 
 def map_language_to_mms(language_code: str) -> str:
@@ -269,6 +270,10 @@ def map_language_to_mms(language_code: str) -> str:
     if len(language_code) == 3:
         return language_code  # Already ISO 639-3
     return ISO_639_1_TO_3.get(language_code, language_code)
+
+
+def map_language_from_mms(language_code: str) -> str:
+    return ISO_639_3_TO_1.get(language_code, language_code)
 
 
 def is_mms_model(model_id: str) -> bool:
@@ -288,8 +293,12 @@ def is_mms_model(model_id: str) -> bool:
     # For cached/downloaded models, check config.json
     try:
         import json
-        config_path = huggingface_hub.hf_hub_download(
-            model_id, "config.json", local_files_only=True, cache_dir=model_root_dir
+        config_path = (
+            os.path.join(model_id, "config.json")
+            if os.path.isdir(model_id)
+            else huggingface_hub.hf_hub_download(
+                model_id, "config.json", local_files_only=True, cache_dir=model_root_dir
+            )
         )
         with open(config_path) as f:
             config = json.load(f)
@@ -496,29 +505,42 @@ class TranscriptionModel:
         self.open_path(path=os.path.dirname(model_path))
 
     @staticmethod
-    def default():
+    def default(for_translation: bool = False):
         default_type_env = os.getenv("BUZZ_DEFAULT_MODEL_TYPE")
         default_size_env = os.getenv("BUZZ_DEFAULT_MODEL_SIZE")
+
+        if ModelType.FASTER_WHISPER.is_available():
+            model_type = ModelType.FASTER_WHISPER
+        else:
+            model_type = next(mt for mt in ModelType if mt.is_available())
 
         if default_type_env:
             try:
                 model_type = ModelType(default_type_env)
             except ValueError:
                 logging.warning("Unknown BUZZ_DEFAULT_MODEL_TYPE=%r, using default", default_type_env)
-                model_type = next(mt for mt in ModelType if mt.is_available())
-        else:
-            model_type = next(mt for mt in ModelType if mt.is_available())
 
+        model_size = (
+            WhisperModelSize.LARGEV3TURBO
+            if model_type == ModelType.FASTER_WHISPER
+            else WhisperModelSize.TINY
+        )
         if default_size_env:
             try:
                 model_size = WhisperModelSize(default_size_env)
             except ValueError:
-                logging.warning("Unknown BUZZ_DEFAULT_MODEL_SIZE=%r, using default", default_size_env)
+                logging.warning("Unknown BUZZ_DEFAULT_MODEL_SIZE=%r, using Tiny", default_size_env)
                 model_size = WhisperModelSize.TINY
-        else:
-            model_size = WhisperModelSize.TINY
 
-        return TranscriptionModel(model_type=model_type, whisper_model_size=model_size)
+        model = TranscriptionModel(model_type=model_type, whisper_model_size=model_size)
+        if for_translation and model.is_whisper_turbo():
+            model.whisper_model_size = WhisperModelSize.SMALL
+        return model
+
+    def is_whisper_turbo(self) -> bool:
+        return self.whisper_model_size == WhisperModelSize.LARGEV3TURBO and self.model_type in (
+            ModelType.WHISPER, ModelType.WHISPER_CPP, ModelType.FASTER_WHISPER,
+        )
 
     @staticmethod
     def open_path(path: str):

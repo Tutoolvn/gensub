@@ -17,16 +17,16 @@
 AppId={{574290A2-EF7C-4845-85F3-BFF2F011A580}
 AppName={#AppName}
 AppVersion={#AppVersion}
-DefaultDirName={autopf}\{#AppName}
+DefaultDirName={code:GetDefaultInstallDir}
+ArchitecturesAllowed=x64compatible
+ArchitecturesInstallIn64BitMode=x64compatible
 DisableProgramGroupPage=yes
-; Uncomment the following line to run in non administrative install mode (install for current user only.)
-;PrivilegesRequired=lowest
-PrivilegesRequiredOverridesAllowed=dialog
+PrivilegesRequired=lowest
 OutputDir={#OutputDir}
 OutputBaseFilename={#AppName}-{#AppVersion}-windows
 SetupIconFile={#AppIconPath}
 UninstallDisplayIcon={app}\{#AppExeName}
-Compression=lzma
+Compression=lzma2/fast
 SolidCompression=yes
 WizardStyle=modern
 
@@ -37,11 +37,13 @@ Name: "english"; MessagesFile: "compiler:Default.isl"
 Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{cm:AdditionalIcons}"; Flags: unchecked
 
 [Files]
-Source: {#AppSourcePath}; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
+Source: {#AppSourcePath}; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs; Excludes: "\_internal\torch\lib\*.lib"
 ; Ship the OpenSSL pair next to Buzz.exe so a system OpenSSL on PATH can't shadow libcrypto
 ; while libssl is still loaded from the bundle (mismatched pair => "CRYPTO_calloc not found").
 Source: "dist\Buzz\_internal\libssl-3-x64.dll"; DestDir: "{app}"; Flags: ignoreversion skipifsourcedoesntexist
 Source: "dist\Buzz\_internal\libcrypto-3-x64.dll"; DestDir: "{app}"; Flags: ignoreversion skipifsourcedoesntexist
+Source: "dist\Buzz\_internal\libssl-3.dll"; DestDir: "{app}"; Flags: ignoreversion skipifsourcedoesntexist
+Source: "dist\Buzz\_internal\libcrypto-3.dll"; DestDir: "{app}"; Flags: ignoreversion skipifsourcedoesntexist
 ; DotLocal redirection: forces the loader to prefer {app} for DLL resolution.
 Source: "buzz\assets\Buzz.exe.local"; DestDir: "{app}"; Flags: ignoreversion
 ; NOTE: Don't use "Flags: ignoreversion" on any shared system files
@@ -57,6 +59,16 @@ Filename: "{app}\{#AppExeName}"; Description: "{cm:LaunchProgram,{#StringChange(
 Root: HKCU; Subkey: "{#AppRegKey}"
 
 [Code]
+function GetDefaultInstallDir(Param: string): string;
+var
+  AppData: string;
+begin
+  AppData := GetEnv('LOCALAPPDATA');
+  if AppData = '' then
+    AppData := ExpandConstant('{localappdata}');
+  Result := AddBackslash(AppData) + 'Programs\{#AppName}';
+end;
+
 procedure DeleteFileOrFolder(FilePath: string);
 begin
   if FileExists(FilePath) then

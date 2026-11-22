@@ -7,6 +7,7 @@ from PyQt6.QtWidgets import (
     QVBoxLayout,
     QPushButton,
     QGroupBox,
+    QMessageBox,
 )
 
 from buzz.dialogs import show_model_download_error_dialog
@@ -160,6 +161,12 @@ class FileTranscriberWidget(QWidget):
         self.speaker_identification_options = options
 
     def on_click_run(self):
+        try:
+            self.transcription_options.validate_model_for_task()
+        except ValueError as error:
+            QMessageBox.warning(self, self.windowTitle(), str(error))
+            return
+
         self.run_button.setDisabled(True)
 
         model_path = self.transcription_options.model.get_local_model_path()
