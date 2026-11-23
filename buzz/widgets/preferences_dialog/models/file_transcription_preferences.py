@@ -70,7 +70,12 @@ class FileTranscriptionPreferences:
             else bool(enable_llm_translation_value)
         llm_model = settings.value("llm_model", "")
         llm_prompt = settings.value("llm_prompt", "")
-        output_formats = settings.value("output_formats", []) or []
+        # First run: SRT is ticked, as in the approved design. A saved empty
+        # choice stays empty.
+        if settings.contains("output_formats"):
+            output_formats = settings.value("output_formats", []) or []
+        else:
+            output_formats = [OutputFormat.SRT.value]
         return FileTranscriptionPreferences(
             language=language,
             task=task,
