@@ -6,8 +6,8 @@ from PyQt6.QtCore import pyqtSignal
 from PyQt6.QtGui import QAction, QKeySequence
 from PyQt6.QtWidgets import QMenuBar, QWidget
 
+from buzz import branding
 from buzz.locale import _
-from buzz.settings.settings import APP_NAME
 from buzz.settings.shortcut import Shortcut
 from buzz.settings.shortcuts import Shortcuts
 from buzz.widgets.about_dialog import AboutDialog
@@ -55,7 +55,7 @@ class MenuBar(QMenuBar):
         self.quit_action.triggered.connect(self.quit_action_triggered)
 
         about_label = _("About")
-        about_action = QAction(f'{about_label} {APP_NAME}', self)
+        about_action = QAction(f'{about_label} {branding.APP_NAME}', self)
         about_action.triggered.connect(self.on_about_action_triggered)
         about_action.setMenuRole(QAction.MenuRole.AboutRole)
 
@@ -66,6 +66,7 @@ class MenuBar(QMenuBar):
         help_label = _("Help")
         help_action = QAction(f'{help_label}', self)
         help_action.triggered.connect(self.on_help_action_triggered)
+        help_action.setVisible(bool(branding.REPOSITORY_URL))
 
         self.plugins_action = QAction(_("Plugins..."), self)
         self.plugins_action.triggered.connect(self.on_plugins_action_triggered)
@@ -113,7 +114,8 @@ class MenuBar(QMenuBar):
             self.preferences_changed.emit(updated_preferences)
 
     def on_help_action_triggered(self):
-        webbrowser.open("https://chidiwilliams.github.io/buzz/docs")
+        if branding.REPOSITORY_URL:
+            webbrowser.open(f"{branding.REPOSITORY_URL.rstrip('/')}#readme")
 
     def on_plugins_action_triggered(self):
         from buzz.widgets.plugins_dialog.plugins_dialog import PluginsDialog

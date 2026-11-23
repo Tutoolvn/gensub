@@ -6,6 +6,7 @@ import tempfile
 from PyQt6.QtSql import QSqlDatabase
 from platformdirs import user_data_dir
 
+from buzz.branding import APP_ID
 from buzz.db.helpers import (
     run_sqlite_migrations,
     copy_transcriptions_from_json_to_sqlite,
@@ -14,9 +15,9 @@ from buzz.db.helpers import (
 
 
 def setup_app_db() -> QSqlDatabase:
-    data_dir = user_data_dir("Buzz")
+    data_dir = user_data_dir(APP_ID)
     os.makedirs(data_dir, exist_ok=True)
-    return _setup_db(os.path.join(data_dir, "Buzz.sqlite"))
+    return _setup_db(os.path.join(data_dir, f"{APP_ID}.sqlite"))
 
 
 def setup_test_db() -> QSqlDatabase:

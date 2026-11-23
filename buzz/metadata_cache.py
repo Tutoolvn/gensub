@@ -1,9 +1,9 @@
 """Cache of data gathered while transcribing, kept per transcription.
 
 Transcription engines and speaker identification produce more than the
-segments Buzz saves, e.g. word probabilities, ``no_speech_prob`` or the
+segments GenSub saves, e.g. word probabilities, ``no_speech_prob`` or the
 diarization turns. That data is kept as JSON files in
-``<user_cache_dir>/Buzz/metadata/<transcription id>/<name>.json`` so plugins and
+``<user_cache_dir>/GenSub/metadata/<transcription id>/<name>.json`` so plugins and
 other parts of the app can use it later. See ``buzz/plugins/AGENTS.md`` for the
 files that are written.
 
@@ -27,6 +27,8 @@ from uuid import UUID
 
 from platformdirs import user_cache_dir
 
+from buzz.branding import APP_ID
+
 METADATA_DIR_ENV = "BUZZ_METADATA_DIR"
 
 WHISPER_CPP = "whisper_cpp"
@@ -47,7 +49,7 @@ TranscriptionId = Union[UUID, str]
 def metadata_root() -> str:
     """Folder that holds the metadata folders of all transcriptions."""
     return os.environ.get(METADATA_DIR_ENV) or os.path.join(
-        user_cache_dir("Buzz"), "metadata"
+        user_cache_dir(APP_ID), "metadata"
     )
 
 

@@ -13,11 +13,11 @@ from PyQt6.QtSvg import QSvgRenderer
 from PyQt6.QtWidgets import QApplication, QStyleFactory, QWidget
 
 from buzz.assets import get_path
+from buzz.branding import APP_NAME as DISPLAY_APP_NAME
 from buzz.ffmpeg_utils import audio_stream_duration, find_ffprobe
 from buzz.locale import _
 from buzz.model_loader import ModelType, WhisperModelSize
 
-DISPLAY_APP_NAME = "Gen✓Sub"
 DISPLAY_APP_MARKUP = 'Gen<span style="color:#A74428;">✓</span>Sub'
 
 COLORS = {

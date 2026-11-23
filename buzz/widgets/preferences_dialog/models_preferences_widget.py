@@ -16,6 +16,7 @@ from PyQt6.QtWidgets import (
     QFileDialog,
 )
 
+from buzz import branding
 from buzz.locale import _
 from buzz.paths import resolve_document_portal_path
 from buzz.model_loader import (
@@ -96,9 +97,13 @@ class ModelsPreferencesWidget(QWidget):
         info_button = QToolButton()
         info_button.setIcon(QIcon.fromTheme("dialog-information"))
         info_button.setToolTip(_("What model should I use?"))
-        info_button.clicked.connect(lambda: QDesktopServices.openUrl(
-            QUrl("https://chidiwilliams.github.io/buzz/docs/faq#4-what-model-should-i-use")
-        ))
+        if branding.REPOSITORY_URL:
+            docs_url = f"{branding.REPOSITORY_URL.rstrip('/')}/blob/HEAD/docs/docs/faq.md"
+            info_button.clicked.connect(lambda: QDesktopServices.openUrl(
+                QUrl(f"{docs_url}#4-what-model-should-i-use")
+            ))
+        else:
+            info_button.hide()
 
         group_layout = QHBoxLayout()
         group_layout.addWidget(model_type_combo_box)

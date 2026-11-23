@@ -58,8 +58,8 @@ msgid "Live Transcript Presentation"
 msgstr "ライブ文字起こしプレゼンテーション"
 
 #: buzz/widgets/system_tray.py
-msgid "Show Buzz"
-msgstr "Buzzを表示"
+msgid "Show {app_name}"
+msgstr "{app_name}を表示"
 
 #: buzz/widgets/system_tray.py buzz/widgets/menu_bar.py
 msgid "Quit"
@@ -173,10 +173,10 @@ msgstr "閉じるときにシステムトレイに格納"
 
 #: buzz/widgets/preferences_dialog/general_preferences_widget.py
 msgid ""
-"Keep Buzz running when the main window is closed. Use Quit in the tray menu "
+"Keep {app_name} running when the main window is closed. Use Quit in the tray menu "
 "to exit."
 msgstr ""
-"メインウィンドウを閉じてもBuzzを実行し続けます。終了するにはトレイメニューの"
+"メインウィンドウを閉じても{app_name}を実行し続けます。終了するにはトレイメニューの"
 "「終了」を使用してください。"
 
 #: buzz/widgets/preferences_dialog/general_preferences_widget.py
@@ -247,10 +247,10 @@ msgid "Use only CPU and disable GPU acceleration"
 msgstr "CPUのみを使用してGPUアクセラレーションを無効にする"
 
 #: buzz/widgets/preferences_dialog/general_preferences_widget.py
-msgid "Set this if larger models do not fit your GPU memory and Buzz crashes"
+msgid "Set this if larger models do not fit your GPU memory and {app_name} crashes"
 msgstr ""
-"大きなモデルがGPUメモリに収まらずBuzzがクラッシュする場合に設定大きなモデルが"
-"GPUメモリに収まらずBuzzがクラッシュする場合に設定してください"
+"大きなモデルがGPUメモリに収まらず{app_name}がクラッシュする場合に設定大きなモデルが"
+"GPUメモリに収まらず{app_name}がクラッシュする場合に設定してください"
 
 #: buzz/widgets/preferences_dialog/general_preferences_widget.py
 msgid "Disable GPU"
@@ -266,10 +266,10 @@ msgstr "OpenAI APIキー テスト"
 
 #: buzz/widgets/preferences_dialog/general_preferences_widget.py
 msgid ""
-"Your API key is valid. Buzz will use this key to perform Whisper API "
+"Your API key is valid. {app_name} will use this key to perform Whisper API "
 "transcriptions and AI translations."
 msgstr ""
-"あなたのAPIキーは有効です。Buzzはこのキーを使ってWhisper APIの書き起こしとAI"
+"あなたのAPIキーは有効です。{app_name}はこのキーを使ってWhisper APIの書き起こしとAI"
 "翻訳を行います。"
 
 #: buzz/widgets/preferences_dialog/general_preferences_widget.py
@@ -816,20 +816,20 @@ msgstr "Nvidia GPU アクセラレーションをインストールしますか�
 
 #: buzz/widgets/cuda_installer_widget.py
 msgid ""
-"Installing GPU acceleration for Nvidia GPUS allows Buzz to transcribe audio "
+"Installing GPU acceleration for Nvidia GPUS allows {app_name} to transcribe audio "
 "significantly faster using CUDA. For other GPU brands this acceleration will "
 "have no effect. CUDA is not needed to run whisper.cpp.\n"
 "\n"
-"This will download and install PyTorch with CUDA support (~8 GB). Buzz must "
+"This will download and install PyTorch with CUDA support (~8 GB). {app_name} must "
 "be restarted after installation."
 msgstr ""
 "Nvidia GPU 向けの GPU アクセラレーションをインストールすると、CUDA を使用し"
-"て Buzz が音声をはるかに高速に文字起こしできるようになります。他の GPU ブラン"
+"て {app_name} が音声をはるかに高速に文字起こしできるようになります。他の GPU ブラン"
 "ドではこのアクセラレーションは効果がありません。CUDA は whisper.cpp の実行に"
 "は必要ありません。\n"
 "\n"
 "CUDA サポート付きの PyTorch がダウンロード・インストールされます（約 8 GB）。"
-"インストール後、Buzz を再起動する必要があります。"
+"インストール後、{app_name} を再起動する必要があります。"
 
 #: buzz/widgets/cuda_installer_widget.py
 msgid "Install GPU Support"
@@ -840,9 +840,9 @@ msgid "Not Now"
 msgstr "後で"
 
 #: buzz/widgets/cuda_installer_widget.py
-msgid "Installation complete! Restart Buzz to enable GPU acceleration."
+msgid "Installation complete! Restart {app_name} to enable GPU acceleration."
 msgstr ""
-"インストール完了！GPU アクセラレーションを有効にするには Buzz を再起動してく"
+"インストール完了！GPU アクセラレーションを有効にするには {app_name} を再起動してく"
 "ださい。"
 
 #: buzz/widgets/cuda_installer_widget.py buzz/widgets/about_dialog.py
@@ -1010,8 +1010,8 @@ msgid "Plugin not available."
 msgstr "プラグインは利用できません。"
 
 #: buzz/widgets/update_dialog.py
-msgid "A new version of Buzz is available!"
-msgstr "Buzzの新しいバージョンが利用可能です！"
+msgid "A new version of {app_name} is available!"
+msgstr "{app_name}の新しいバージョンが利用可能です！"
 
 #: buzz/widgets/update_dialog.py
 msgid "Current version:"

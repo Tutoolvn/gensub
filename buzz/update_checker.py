@@ -7,6 +7,7 @@ from dataclasses import dataclass
 
 from PyQt6.QtCore import QObject, pyqtSignal, QUrl
 from PyQt6.QtNetwork import QNetworkAccessManager, QNetworkRequest, QNetworkReply
+from buzz import branding
 from buzz.__version__ import VERSION
 from buzz.settings.settings import Settings
 
@@ -19,8 +20,6 @@ class UpdateInfo:
 
 class UpdateChecker(QObject):
     update_available = pyqtSignal(object)
-
-    VERSION_JSON_URL = "https://github.com/chidiwilliams/buzz/releases/latest/download/version_info.json"
 
     CHECK_INTERVAL_DAYS = 7
 
@@ -41,6 +40,8 @@ class UpdateChecker(QObject):
 
     def should_check_for_updates(self) -> bool:
         """Check if we are on Windows/macOS and if 7 days passed"""
+        if not branding.REPOSITORY_URL:
+            return False
         system = platform.system()
         if system not in ("Windows", "Darwin"):
             logging.debug("Skipping update check on linux")
@@ -73,7 +74,8 @@ class UpdateChecker(QObject):
 
         logging.info("Checking for updates...")
 
-        url = QUrl(self.VERSION_JSON_URL)
+        repository_url = branding.REPOSITORY_URL.rstrip("/")
+        url = QUrl(f"{repository_url}/releases/latest/download/version_info.json")
         request = QNetworkRequest(url)
         self.network_manager.get(request)
 

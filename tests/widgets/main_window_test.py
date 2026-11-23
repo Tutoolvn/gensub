@@ -21,7 +21,7 @@ from PyQt6.QtWidgets import (
 )
 from pytestqt.qtbot import QtBot
 
-from buzz import metadata_cache
+from buzz import branding, metadata_cache
 from buzz.locale import _
 from buzz.db.entity.transcription import Transcription
 from buzz.db.service.transcription_service import TranscriptionService
@@ -111,9 +111,10 @@ class TestMainWindow:
         assert window.stacked_widget.currentWidget() is window.jobs_page
         window.close()
 
-    def test_sidebar_menu_exposes_help_and_available_update(
+    def test_sidebar_menu_exposes_configured_help_and_available_update(
         self, qtbot, transcription_service, monkeypatch
     ):
+        monkeypatch.setattr(branding, "REPOSITORY_URL", "")
         window = MainWindow(transcription_service)
         qtbot.addWidget(window)
         visible_actions = {}
@@ -127,11 +128,14 @@ class TestMainWindow:
         monkeypatch.setattr(QMenu, "exec", inspect_menu)
         menu_event = Mock(globalPos=Mock(return_value=window.pos()))
         window.sidebar.contextMenuEvent(menu_event)
-        assert _("Help") in visible_actions
+        assert _("Help") not in visible_actions
         assert _("View update") not in visible_actions
+
+        monkeypatch.setattr(branding, "REPOSITORY_URL", "https://example.test/GenSub/")
+        window.sidebar.contextMenuEvent(menu_event)
         with patch("buzz.widgets.menu_bar.webbrowser.open") as open_url:
             visible_actions[_("Help")].trigger()
-            open_url.assert_called_once_with("https://chidiwilliams.github.io/buzz/docs")
+            open_url.assert_called_once_with("https://example.test/GenSub#readme")
 
         update = UpdateInfo("99.0", "", [])
         window.update_checker.update_available.emit(update)

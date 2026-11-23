@@ -7,7 +7,6 @@ from typing import Optional
 
 from PyQt6.QtCore import Qt, QUrl
 from PyQt6.QtWidgets import QApplication
-from PyQt6.QtGui import QIcon
 from PyQt6.QtNetwork import QNetworkAccessManager, QNetworkRequest, QNetworkReply
 from PyQt6.QtWidgets import (
     QDialog,
@@ -22,9 +21,10 @@ from PyQt6.QtWidgets import (
 )
 
 from buzz.__version__ import VERSION
+from buzz.branding import APP_NAME
 from buzz.locale import _
 from buzz.update_checker import UpdateInfo
-from buzz.widgets.icon import BUZZ_ICON_PATH
+from buzz.widgets.theme import app_icon
 
 class UpdateDialog(QDialog):
     """Dialog shows when an update is available"""
@@ -51,7 +51,7 @@ class UpdateDialog(QDialog):
 
     def _setup_ui(self):
         self.setWindowTitle(_("Update Available"))
-        self.setWindowIcon(QIcon(BUZZ_ICON_PATH))
+        self.setWindowIcon(app_icon())
         self.setMinimumWidth(450)
 
         layout = QVBoxLayout(self)
@@ -59,7 +59,7 @@ class UpdateDialog(QDialog):
 
         #header
         header_label = QLabel(
-            _("A new version of Buzz is available!")
+            _("A new version of {app_name} is available!").format(app_name=APP_NAME)
         )
 
         header_label.setStyleSheet("font-size: 16px; font-weight: bold;")

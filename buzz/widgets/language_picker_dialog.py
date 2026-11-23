@@ -6,6 +6,7 @@ from PyQt6.QtWidgets import (
     QVBoxLayout,
 )
 
+from buzz.branding import APP_NAME
 from buzz.locale import FIRST_RUN_LANGUAGES
 from buzz.settings.settings import DEFAULT_UI_LOCALE
 
@@ -13,7 +14,7 @@ from buzz.settings.settings import DEFAULT_UI_LOCALE
 class LanguagePickerDialog(QDialog):
     def __init__(self):
         super().__init__()
-        self.setWindowTitle("Buzz")
+        self.setWindowTitle(APP_NAME)
 
         label = QLabel("&Choose your language", self)
         self.languages = QComboBox(self)

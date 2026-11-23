@@ -1,5 +1,5 @@
 [project]
-name = "buzz-captions"
+name = "gensub"
 # Change also in Makefile and buzz/__version__.py
 version = "1.4.6"
 description = ""
@@ -73,8 +73,6 @@ dependencies = [
     "torchcodec>=0.16.0",
     "datasets>=5.0.1",
 ]
-repository = "https://github.com/chidiwilliams/buzz"
-documentation = "https://chidiwilliams.github.io/buzz/docs"
 
 [project.scripts]
 buzz = "buzz.buzz:main"

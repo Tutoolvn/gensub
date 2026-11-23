@@ -5,6 +5,8 @@ from PyQt6.QtGui import QTextCursor
 from PyQt6.QtWidgets import QWidget, QVBoxLayout, QTextBrowser
 from platformdirs import user_cache_dir
 
+from buzz.branding import APP_ID
+
 from buzz.locale import _
 from buzz.settings.settings import Settings
 
@@ -181,7 +183,7 @@ class PresentationWindow(QWidget):
 
     def get_css_file_path(self) -> str:
         """Get path to custom CSS file"""
-        cache_dir = user_cache_dir("Buzz")
+        cache_dir = user_cache_dir(APP_ID)
         os.makedirs(cache_dir, exist_ok=True)
 
         return os.path.join(cache_dir, "presentation_window_style.css")

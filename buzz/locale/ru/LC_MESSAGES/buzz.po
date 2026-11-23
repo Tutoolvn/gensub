@@ -60,8 +60,8 @@ msgid "Live Transcript Presentation"
 msgstr "Презентация транскрипции в реальном времени"
 
 #: buzz/widgets/system_tray.py
-msgid "Show Buzz"
-msgstr "Показать Buzz"
+msgid "Show {app_name}"
+msgstr "Показать {app_name}"
 
 #: buzz/widgets/system_tray.py buzz/widgets/menu_bar.py
 msgid "Quit"
@@ -175,10 +175,10 @@ msgstr "Закрывать в системный трей"
 
 #: buzz/widgets/preferences_dialog/general_preferences_widget.py
 msgid ""
-"Keep Buzz running when the main window is closed. Use Quit in the tray menu "
+"Keep {app_name} running when the main window is closed. Use Quit in the tray menu "
 "to exit."
 msgstr ""
-"Продолжать работу Buzz после закрытия главного окна. Для выхода используйте "
+"Продолжать работу {app_name} после закрытия главного окна. Для выхода используйте "
 "пункт «Выход» в меню трея."
 
 #: buzz/widgets/preferences_dialog/general_preferences_widget.py
@@ -249,10 +249,10 @@ msgid "Use only CPU and disable GPU acceleration"
 msgstr "Использовать только CPU и отключить ускорение GPU"
 
 #: buzz/widgets/preferences_dialog/general_preferences_widget.py
-msgid "Set this if larger models do not fit your GPU memory and Buzz crashes"
+msgid "Set this if larger models do not fit your GPU memory and {app_name} crashes"
 msgstr ""
-"Установите это, если большие модели не помещаются в память GPU и Buzz "
-"вылетаетВключите это, если большие модели не помещаются в память GPU и Buzz "
+"Установите это, если большие модели не помещаются в память GPU и {app_name} "
+"вылетаетВключите это, если большие модели не помещаются в память GPU и {app_name} "
 "вылетает"
 
 #: buzz/widgets/preferences_dialog/general_preferences_widget.py
@@ -270,10 +270,10 @@ msgstr "Проверка API-ключа OpenAI"
 
 #: buzz/widgets/preferences_dialog/general_preferences_widget.py
 msgid ""
-"Your API key is valid. Buzz will use this key to perform Whisper API "
+"Your API key is valid. {app_name} will use this key to perform Whisper API "
 "transcriptions and AI translations."
 msgstr ""
-"Ваш API-ключ действителен. Buzz будет использовать этот ключ для "
+"Ваш API-ключ действителен. {app_name} будет использовать этот ключ для "
 "транскрипции через Whisper API и перевода с помощью ИИ."
 
 #: buzz/widgets/preferences_dialog/general_preferences_widget.py
@@ -826,20 +826,20 @@ msgstr "Установить ускорение Nvidia GPU?"
 
 #: buzz/widgets/cuda_installer_widget.py
 msgid ""
-"Installing GPU acceleration for Nvidia GPUS allows Buzz to transcribe audio "
+"Installing GPU acceleration for Nvidia GPUS allows {app_name} to transcribe audio "
 "significantly faster using CUDA. For other GPU brands this acceleration will "
 "have no effect. CUDA is not needed to run whisper.cpp.\n"
 "\n"
-"This will download and install PyTorch with CUDA support (~8 GB). Buzz must "
+"This will download and install PyTorch with CUDA support (~8 GB). {app_name} must "
 "be restarted after installation."
 msgstr ""
-"Установка ускорения GPU для видеокарт Nvidia позволяет Buzz значительно "
+"Установка ускорения GPU для видеокарт Nvidia позволяет {app_name} значительно "
 "быстрее транскрибировать аудио с помощью CUDA. Для видеокарт других "
 "производителей это ускорение не даст эффекта. CUDA не требуется для работы "
 "whisper.cpp.\n"
 "\n"
 "Будет загружен и установлен PyTorch с поддержкой CUDA (~8 ГБ). После "
-"установки Buzz необходимо перезапустить."
+"установки {app_name} необходимо перезапустить."
 
 #: buzz/widgets/cuda_installer_widget.py
 msgid "Install GPU Support"
@@ -850,8 +850,8 @@ msgid "Not Now"
 msgstr "Не сейчас"
 
 #: buzz/widgets/cuda_installer_widget.py
-msgid "Installation complete! Restart Buzz to enable GPU acceleration."
-msgstr "Установка завершена! Перезапустите Buzz, чтобы включить ускорение GPU."
+msgid "Installation complete! Restart {app_name} to enable GPU acceleration."
+msgstr "Установка завершена! Перезапустите {app_name}, чтобы включить ускорение GPU."
 
 #: buzz/widgets/cuda_installer_widget.py buzz/widgets/about_dialog.py
 msgid "Close"
@@ -1018,8 +1018,8 @@ msgid "Plugin not available."
 msgstr "Плагин недоступен."
 
 #: buzz/widgets/update_dialog.py
-msgid "A new version of Buzz is available!"
-msgstr "Доступна новая версия Buzz!"
+msgid "A new version of {app_name} is available!"
+msgstr "Доступна новая версия {app_name}!"
 
 #: buzz/widgets/update_dialog.py
 msgid "Current version:"

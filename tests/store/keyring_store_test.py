@@ -23,7 +23,7 @@ from buzz.store.keyring_store import (
     set_password,
     delete_password,
 )
-from buzz.settings.settings import APP_NAME
+from buzz.branding import APP_ID
 
 
 class TestKey:
@@ -369,7 +369,7 @@ class TestGetPassword:
 
         assert result == "keyring_password"
         mock_keyring.get_password.assert_called_once_with(
-            APP_NAME, username=Key.OPENAI_API_KEY.value
+            APP_ID, username=Key.OPENAI_API_KEY.value
         )
 
     @patch("buzz.store.keyring_store._is_linux")
@@ -393,6 +393,10 @@ class TestGetPassword:
         result = get_password(Key.OPENAI_API_KEY)
 
         assert result == ""
+        mock_keyring.get_password.assert_called_once_with(
+            "GenSub", username=Key.OPENAI_API_KEY.value
+        )
+        mock_keyring.set_password.assert_not_called()
 
     @patch("buzz.store.keyring_store._is_linux")
     @patch("buzz.store.keyring_store.keyring")
@@ -434,7 +438,7 @@ class TestSetPassword:
         set_password(Key.OPENAI_API_KEY, "test_password")
 
         mock_keyring.set_password.assert_called_once_with(
-            APP_NAME, Key.OPENAI_API_KEY.value, "test_password"
+            APP_ID, Key.OPENAI_API_KEY.value, "test_password"
         )
 
     @patch("buzz.store.keyring_store._is_linux")
@@ -445,7 +449,7 @@ class TestSetPassword:
         set_password(Key.OPENAI_API_KEY, "test_password")
 
         mock_keyring.set_password.assert_called_once_with(
-            APP_NAME, Key.OPENAI_API_KEY.value, "test_password"
+            APP_ID, Key.OPENAI_API_KEY.value, "test_password"
         )
 
 
@@ -463,7 +467,7 @@ class TestDeletePassword:
 
         mock_delete_portal.assert_called_once_with(Key.OPENAI_API_KEY)
         mock_keyring.delete_password.assert_called_once_with(
-            APP_NAME, Key.OPENAI_API_KEY.value
+            APP_ID, Key.OPENAI_API_KEY.value
         )
 
     @patch("buzz.store.keyring_store._is_linux")
@@ -474,7 +478,7 @@ class TestDeletePassword:
         delete_password(Key.OPENAI_API_KEY)
 
         mock_keyring.delete_password.assert_called_once_with(
-            APP_NAME, Key.OPENAI_API_KEY.value
+            APP_ID, Key.OPENAI_API_KEY.value
         )
 
     @patch("buzz.store.keyring_store._is_linux")

@@ -108,7 +108,9 @@ class TestCudaInstallerDialog:
         dialog = CudaInstallerDialog()
         qtbot.add_widget(dialog)
         dialog._on_finished()
-        expected = _("Installation complete! Restart Buzz to enable GPU acceleration.")
+        expected = _("Installation complete! Restart {app_name} to enable GPU acceleration.").format(
+            app_name="Gen✓Sub"
+        )
         assert dialog.status_label.text() == expected or "complete" in dialog.status_label.text().lower() or "restart" in dialog.status_label.text().lower()
 
     def test_on_error_shows_error_message(self, qtbot: QtBot):

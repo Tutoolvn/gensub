@@ -13,7 +13,6 @@ from buzz import cuda_setup  # noqa: F401
 import platform
 
 from buzz.transcriber.cuda_device import cuda_works
-from platformdirs import user_cache_dir
 from multiprocessing.connection import Connection
 from threading import Lock, Thread
 from time import perf_counter
@@ -25,7 +24,7 @@ from PyQt6.QtCore import QObject
 from buzz import metadata_cache, whisper_audio
 from buzz.conn import ConnWriter, pipe_stderr
 from buzz.ffmpeg_utils import find_ffprobe
-from buzz.model_loader import ModelType, map_language_to_mms
+from buzz.model_loader import ModelType, get_model_root_dir, map_language_to_mms
 from buzz.pip_utils import subprocess_hide_window_kwargs
 from buzz.transcriber.file_transcriber import FileTranscriber
 from buzz.transcriber.transcriber import FileTranscriptionTask, Segment, Task, DEFAULT_WHISPER_TEMPERATURE
@@ -338,9 +337,6 @@ class WhisperFileTranscriber(FileTranscriber):
                 "Check BUZZ_MODEL_ROOT and download the model into that cache first."
             )
 
-        model_root_dir = user_cache_dir("Buzz")
-        model_root_dir = os.path.join(model_root_dir, "models")
-        model_root_dir = os.getenv("BUZZ_MODEL_ROOT", model_root_dir)
         force_cpu = os.getenv("BUZZ_FORCE_CPU", "false")
         if force_cpu != "false":
             os.environ["CUDA_VISIBLE_DEVICES"] = ""
@@ -374,7 +370,7 @@ class WhisperFileTranscriber(FileTranscriber):
 
         model = faster_whisper.WhisperModel(
             model_size_or_path=model_size_or_path,
-            download_root=model_root_dir,
+            download_root=get_model_root_dir(),
             device=device,
             compute_type=compute_type,
             cpu_threads=(os.cpu_count() or 8)//2,

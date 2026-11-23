@@ -18,6 +18,7 @@ import platform
 import sys
 from pathlib import Path
 
+from buzz.branding import APP_NAME
 
 logger = logging.getLogger(__name__)
 
@@ -67,10 +68,11 @@ def _is_abi_compatible(cuda_target: Path) -> bool:
     logger.warning(
         "Ignoring CUDA packages in %s: torch there was built for a different "
         "Python version (found %s, running %s). Reinstall CUDA support from "
-        "Help - About Buzz to use GPU acceleration.",
+        "Help - About %s to use GPU acceleration.",
         cuda_target,
         ", ".join(sorted(m.name for m in ext_modules)),
         expected,
+        APP_NAME,
     )
     return False
 

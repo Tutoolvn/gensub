@@ -109,9 +109,6 @@ class TextColorIcon(Icon):
         super().__init__(get_path("assets/icons/gui-text-color.svg"), parent)
 
 
-BUZZ_ICON_PATH = get_path("assets/buzz.ico")
-BUZZ_LARGE_ICON_PATH = get_path("assets/buzz-icon-1024.png")
-
 INFO_ICON_PATH = get_path("assets/info-circle.svg")
 RECORD_ICON_PATH = get_path("assets/mic_FILL0_wght700_GRAD0_opsz48.svg")
 EXPAND_ICON_PATH = get_path("assets/open_in_full_FILL0_wght700_GRAD0_opsz48.svg")

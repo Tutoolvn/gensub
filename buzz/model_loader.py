@@ -51,6 +51,7 @@ from PyQt6.QtCore import QObject, pyqtSignal, QRunnable
 from platformdirs import user_cache_dir
 from huggingface_hub.errors import LocalEntryNotFoundError
 
+from buzz.branding import APP_ID
 from buzz.locale import _
 
 # Configure huggingface_hub HTTP backend.
@@ -116,9 +117,11 @@ if sys.platform == "win32":
         logging.warning(f"Failed to patch huggingface_hub for Windows: {e}")
 
 
-model_root_dir = user_cache_dir("Buzz")
-model_root_dir = os.path.join(model_root_dir, "models")
-model_root_dir = os.getenv("BUZZ_MODEL_ROOT", model_root_dir)
+def get_model_root_dir() -> str:
+    return os.getenv("BUZZ_MODEL_ROOT", os.path.join(user_cache_dir(APP_ID), "models"))
+
+
+model_root_dir = get_model_root_dir()
 os.makedirs(model_root_dir, exist_ok=True)
 
 logging.debug("Model root directory: %s", model_root_dir)

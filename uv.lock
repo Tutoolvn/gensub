@@ -311,7 +311,7 @@ wheels = [
 ]
 
 [[package]]
-name = "buzz-captions"
+name = "gensub"
 version = "1.4.6"
 source = { editable = "." }
 default-groups = ["build", "dev"]

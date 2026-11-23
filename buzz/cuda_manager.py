@@ -10,6 +10,10 @@ import sys
 from pathlib import Path
 from typing import Any
 
+from platformdirs import user_data_dir
+
+from buzz.branding import APP_ID, APP_NAME
+
 logger = logging.getLogger(__name__)
 
 # Pinned versions matching uv.lock for the cu129 build of PyTorch.
@@ -147,11 +151,11 @@ def is_nvidia_gpu_present() -> bool:
 
 
 def get_cuda_root_dir() -> Path:
-    """Return the writable Buzz-owned directory that holds the CUDA install.
+    """Return the writable directory that holds the CUDA install.
 
     Snap and Flatpak have their own per-sandbox data directories. Everywhere
-    else this is Buzz's platform data directory (on Windows a subdirectory of
-    %LOCALAPPDATA%\\Buzz, which the uninstaller offers to delete), so the
+    else this is the platform data directory (on Windows a subdirectory of
+    %LOCALAPPDATA%\\GenSub, which the uninstaller offers to delete), so the
     multi-gigabyte CUDA install never lands in a shared site-packages and goes
     away with the app.
     """
@@ -164,9 +168,7 @@ def get_cuda_root_dir() -> Path:
         xdg_data = os.environ.get("XDG_DATA_HOME", str(Path.home() / ".local" / "share"))
         return Path(xdg_data) / "buzz"
 
-    from platformdirs import user_data_dir
-
-    return Path(user_data_dir("Buzz"))
+    return Path(user_data_dir(APP_ID))
 
 
 def get_cuda_env_dir() -> Path:
@@ -292,7 +294,7 @@ def install_cuda(progress_callback=None):
         progress_callback=report,
     )
 
-    report("CUDA installation complete. Please restart Buzz to enable GPU acceleration.")
+    report(f"CUDA installation complete. Please restart {APP_NAME} to enable GPU acceleration.")
 
 
 def get_python_version() -> str:

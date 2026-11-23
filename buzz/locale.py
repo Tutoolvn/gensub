@@ -3,7 +3,6 @@ from collections.abc import Callable
 
 from buzz.assets import get_path
 from buzz.settings.settings import (
-    APP_NAME,
     DEFAULT_TRANSCRIPTION_LANGUAGE,
     DEFAULT_UI_LOCALE,
     Settings,
@@ -58,7 +57,7 @@ def load_ui_translation(locale: str) -> None:
     global translation, _active_ui_locale
     locale = locale or DEFAULT_UI_LOCALE
     translation = gettext.translation(
-        APP_NAME.lower(), locale_dir, languages=[locale], fallback=True
+        "buzz", locale_dir, languages=[locale], fallback=True
     )
     _active_ui_locale = locale
 

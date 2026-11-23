@@ -1,7 +1,7 @@
 """
 Discovery, download and dynamic loading of Buzz plugins.
 
-Plugins live as folders under ``<user_cache_dir>/Buzz/plugins/<plugin_id>/`` and
+Plugins live as folders under ``<user_cache_dir>/GenSub/plugins/<plugin_id>/`` and
 are loaded by importing their ``plugin.py`` entry module and locating the single
 :class:`BuzzPlugin` subclass it defines. A bundled test plugin shipped in the
 ``buzz/plugins`` source tree is copied into the user-writable folder on first
@@ -23,6 +23,7 @@ from urllib.request import urlopen
 from platformdirs import user_cache_dir
 
 from buzz.assets import get_path
+from buzz.branding import APP_ID
 from buzz.plugins.base import BuzzPlugin
 
 logger = logging.getLogger(__name__)
@@ -46,7 +47,7 @@ class PluginLoadError(Exception):
 
 
 def get_plugins_dir() -> str:
-    path = os.path.join(user_cache_dir("Buzz"), "plugins")
+    path = os.path.join(user_cache_dir(APP_ID), "plugins")
     os.makedirs(path, exist_ok=True)
     return path
 
@@ -62,7 +63,7 @@ def get_plugins_deps_dir() -> str:
     and in every spawned transcription process.
     """
     path = os.path.join(
-        user_cache_dir("Buzz"),
+        user_cache_dir(APP_ID),
         "plugins_deps",
         f"py{sys.version_info.major}.{sys.version_info.minor}",
     )

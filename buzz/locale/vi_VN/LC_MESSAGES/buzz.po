@@ -62,8 +62,8 @@ msgid "Live Transcript Presentation"
 msgstr "Trình chiếu bản chép lời trực tiếp"
 
 #: buzz/widgets/system_tray.py
-msgid "Show Buzz"
-msgstr "Hiện Buzz"
+msgid "Show {app_name}"
+msgstr "Hiện {app_name}"
 
 #: buzz/widgets/system_tray.py buzz/widgets/menu_bar.py
 msgid "Quit"
@@ -177,10 +177,10 @@ msgstr "Đóng vào khay hệ thống"
 
 #: buzz/widgets/preferences_dialog/general_preferences_widget.py
 msgid ""
-"Keep Buzz running when the main window is closed. Use Quit in the tray menu "
+"Keep {app_name} running when the main window is closed. Use Quit in the tray menu "
 "to exit."
 msgstr ""
-"Giữ Buzz chạy nền khi đóng cửa sổ chính. Chọn Thoát ở menu khay để đóng hoàn"
+"Giữ {app_name} chạy nền khi đóng cửa sổ chính. Chọn Thoát ở menu khay để đóng hoàn"
 " toàn."
 
 #: buzz/widgets/preferences_dialog/general_preferences_widget.py
@@ -251,9 +251,9 @@ msgid "Use only CPU and disable GPU acceleration"
 msgstr "Chỉ dùng CPU và tắt tăng tốc GPU"
 
 #: buzz/widgets/preferences_dialog/general_preferences_widget.py
-msgid "Set this if larger models do not fit your GPU memory and Buzz crashes"
+msgid "Set this if larger models do not fit your GPU memory and {app_name} crashes"
 msgstr ""
-"Bật tùy chọn này nếu mô hình lớn không vừa bộ nhớ GPU và làm Buzz bị văng"
+"Bật tùy chọn này nếu mô hình lớn không vừa bộ nhớ GPU và làm {app_name} bị văng"
 
 #: buzz/widgets/preferences_dialog/general_preferences_widget.py
 msgid "Disable GPU"
@@ -269,10 +269,10 @@ msgstr "Kiểm tra khóa OpenAI API"
 
 #: buzz/widgets/preferences_dialog/general_preferences_widget.py
 msgid ""
-"Your API key is valid. Buzz will use this key to perform Whisper API "
+"Your API key is valid. {app_name} will use this key to perform Whisper API "
 "transcriptions and AI translations."
 msgstr ""
-"Khóa API hợp lệ. Buzz sẽ dùng khóa này để chép lời qua Whisper API và dịch "
+"Khóa API hợp lệ. {app_name} sẽ dùng khóa này để chép lời qua Whisper API và dịch "
 "bằng AI."
 
 #: buzz/widgets/preferences_dialog/general_preferences_widget.py
@@ -823,13 +823,13 @@ msgstr "Cài đặt tăng tốc GPU Nvidia?"
 
 #: buzz/widgets/cuda_installer_widget.py
 msgid ""
-"Installing GPU acceleration for Nvidia GPUS allows Buzz to transcribe audio significantly faster using CUDA. For other GPU brands this acceleration will have no effect. CUDA is not needed to run whisper.cpp.\n"
+"Installing GPU acceleration for Nvidia GPUS allows {app_name} to transcribe audio significantly faster using CUDA. For other GPU brands this acceleration will have no effect. CUDA is not needed to run whisper.cpp.\n"
 "\n"
-"This will download and install PyTorch with CUDA support (~8 GB). Buzz must be restarted after installation."
+"This will download and install PyTorch with CUDA support (~8 GB). {app_name} must be restarted after installation."
 msgstr ""
-"Cài đặt tăng tốc GPU cho Nvidia giúp Buzz chép lời nhanh hơn đáng kể nhờ CUDA. Tính năng này không có tác dụng với GPU hãng khác. Không cần CUDA để chạy whisper.cpp.\n"
+"Cài đặt tăng tốc GPU cho Nvidia giúp {app_name} chép lời nhanh hơn đáng kể nhờ CUDA. Tính năng này không có tác dụng với GPU hãng khác. Không cần CUDA để chạy whisper.cpp.\n"
 "\n"
-"Quá trình sẽ tải và cài đặt PyTorch hỗ trợ CUDA (~8 GB). Cần khởi động lại Buzz sau khi cài."
+"Quá trình sẽ tải và cài đặt PyTorch hỗ trợ CUDA (~8 GB). Cần khởi động lại {app_name} sau khi cài."
 
 #: buzz/widgets/cuda_installer_widget.py
 msgid "Install GPU Support"
@@ -840,8 +840,8 @@ msgid "Not Now"
 msgstr "Để sau"
 
 #: buzz/widgets/cuda_installer_widget.py
-msgid "Installation complete! Restart Buzz to enable GPU acceleration."
-msgstr "Cài đặt hoàn tất! Khởi động lại Buzz để bật tăng tốc GPU."
+msgid "Installation complete! Restart {app_name} to enable GPU acceleration."
+msgstr "Cài đặt hoàn tất! Khởi động lại {app_name} để bật tăng tốc GPU."
 
 #: buzz/widgets/cuda_installer_widget.py buzz/widgets/about_dialog.py
 msgid "Close"
@@ -1008,8 +1008,8 @@ msgid "Plugin not available."
 msgstr "Tiện ích không khả dụng."
 
 #: buzz/widgets/update_dialog.py
-msgid "A new version of Buzz is available!"
-msgstr "Đã có phiên bản Buzz mới!"
+msgid "A new version of {app_name} is available!"
+msgstr "Đã có phiên bản {app_name} mới!"
 
 #: buzz/widgets/update_dialog.py
 msgid "Current version:"
@@ -2459,3 +2459,6 @@ msgstr "Âm thanh sẽ được gửi đến {server}."
 
 msgid "Audio will be sent to the configured API server."
 msgstr "Âm thanh sẽ được gửi đến máy chủ API đã cấu hình."
+
+msgid "Based on Buzz by Chidi Williams"
+msgstr "Dựa trên Buzz của Chidi Williams"

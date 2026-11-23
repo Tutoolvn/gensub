@@ -4,18 +4,19 @@ import uuid
 
 from PyQt6.QtCore import QSettings
 
-APP_NAME = "Buzz"
+from buzz.branding import APP_ID, APP_NAME as APP_NAME
+
 DEFAULT_TRANSCRIPTION_LANGUAGE = "vi"
 DEFAULT_UI_LOCALE = "vi_VN"
 
 
 class Settings:
     def __init__(self, application=""):
-        # Same store as QSettings(APP_NAME, application), which always uses the
+        # Same store as QSettings(APP_ID, application), which always uses the
         # native format. Going through defaultFormat() lets tests swap it for
         # files in a temporary folder, away from the user's own settings.
         self.settings = QSettings(
-            QSettings.defaultFormat(), QSettings.Scope.UserScope, APP_NAME, application
+            QSettings.defaultFormat(), QSettings.Scope.UserScope, APP_ID, application
         )
         self.settings.sync()
 

@@ -6,11 +6,12 @@ from typing import List
 
 from platformdirs import user_cache_dir
 
+from buzz.branding import APP_ID
 from buzz.transcriber.transcriber import FileTranscriptionTask
 
 
 class TasksCache:
-    def __init__(self, cache_dir=user_cache_dir("Buzz")):
+    def __init__(self, cache_dir=user_cache_dir(APP_ID)):
         os.makedirs(cache_dir, exist_ok=True)
         self.cache_dir = cache_dir
         self.pickle_cache_file_path = os.path.join(cache_dir, "tasks")

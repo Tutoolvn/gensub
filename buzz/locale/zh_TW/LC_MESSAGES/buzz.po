@@ -62,8 +62,8 @@ msgid "Live Transcript Presentation"
 msgstr "即時轉錄簡報"
 
 #: buzz/widgets/system_tray.py
-msgid "Show Buzz"
-msgstr "顯示 Buzz"
+msgid "Show {app_name}"
+msgstr "顯示 {app_name}"
 
 #: buzz/widgets/system_tray.py buzz/widgets/menu_bar.py
 msgid "Quit"
@@ -177,9 +177,9 @@ msgstr "關閉到系統匣"
 
 #: buzz/widgets/preferences_dialog/general_preferences_widget.py
 msgid ""
-"Keep Buzz running when the main window is closed. Use Quit in the tray menu "
+"Keep {app_name} running when the main window is closed. Use Quit in the tray menu "
 "to exit."
-msgstr "關閉主視窗時保持 Buzz 執行。使用系統匣選單中的「結束」來離開。"
+msgstr "關閉主視窗時保持 {app_name} 執行。使用系統匣選單中的「結束」來離開。"
 
 #: buzz/widgets/preferences_dialog/general_preferences_widget.py
 msgid "Test"
@@ -247,8 +247,8 @@ msgid "Use only CPU and disable GPU acceleration"
 msgstr "僅使用 CPU 並停用 GPU 加速"
 
 #: buzz/widgets/preferences_dialog/general_preferences_widget.py
-msgid "Set this if larger models do not fit your GPU memory and Buzz crashes"
-msgstr "若較大的模型無法放入 GPU 記憶體且 Buzz 當機，請啟用此選項"
+msgid "Set this if larger models do not fit your GPU memory and {app_name} crashes"
+msgstr "若較大的模型無法放入 GPU 記憶體且 {app_name} 當機，請啟用此選項"
 
 #: buzz/widgets/preferences_dialog/general_preferences_widget.py
 msgid "Disable GPU"
@@ -264,9 +264,9 @@ msgstr "OpenAI API 金鑰測試"
 
 #: buzz/widgets/preferences_dialog/general_preferences_widget.py
 msgid ""
-"Your API key is valid. Buzz will use this key to perform Whisper API "
+"Your API key is valid. {app_name} will use this key to perform Whisper API "
 "transcriptions and AI translations."
-msgstr "您的 API 金鑰有效。Buzz 將使用此金鑰執行 Whisper API 轉錄和 AI 翻譯。"
+msgstr "您的 API 金鑰有效。{app_name} 將使用此金鑰執行 Whisper API 轉錄和 AI 翻譯。"
 
 #: buzz/widgets/preferences_dialog/general_preferences_widget.py
 msgid "Invalid API key"
@@ -806,17 +806,17 @@ msgstr "是否安裝 Nvidia GPU 加速？"
 
 #: buzz/widgets/cuda_installer_widget.py
 msgid ""
-"Installing GPU acceleration for Nvidia GPUS allows Buzz to transcribe audio "
+"Installing GPU acceleration for Nvidia GPUS allows {app_name} to transcribe audio "
 "significantly faster using CUDA. For other GPU brands this acceleration will "
 "have no effect. CUDA is not needed to run whisper.cpp.\n"
 "\n"
-"This will download and install PyTorch with CUDA support (~8 GB). Buzz must "
+"This will download and install PyTorch with CUDA support (~8 GB). {app_name} must "
 "be restarted after installation."
 msgstr ""
-"為 Nvidia GPU 安裝 GPU 加速後，Buzz 可以使用 CUDA 大幅提升音訊轉錄速度。對於"
+"為 Nvidia GPU 安裝 GPU 加速後，{app_name} 可以使用 CUDA 大幅提升音訊轉錄速度。對於"
 "其他品牌的 GPU，此加速將不起作用。執行 whisper.cpp 不需要 CUDA。\n"
 "\n"
-"這將下載並安裝支援 CUDA 的 PyTorch（約 8 GB）。安裝完成後必須重新啟動 Buzz。"
+"這將下載並安裝支援 CUDA 的 PyTorch（約 8 GB）。安裝完成後必須重新啟動 {app_name}。"
 
 #: buzz/widgets/cuda_installer_widget.py
 msgid "Install GPU Support"
@@ -827,8 +827,8 @@ msgid "Not Now"
 msgstr "暫不安裝"
 
 #: buzz/widgets/cuda_installer_widget.py
-msgid "Installation complete! Restart Buzz to enable GPU acceleration."
-msgstr "安裝完成！請重新啟動 Buzz 以啟用 GPU 加速。"
+msgid "Installation complete! Restart {app_name} to enable GPU acceleration."
+msgstr "安裝完成！請重新啟動 {app_name} 以啟用 GPU 加速。"
 
 #: buzz/widgets/cuda_installer_widget.py buzz/widgets/about_dialog.py
 msgid "Close"
@@ -991,8 +991,8 @@ msgid "Plugin not available."
 msgstr "外掛無法使用。"
 
 #: buzz/widgets/update_dialog.py
-msgid "A new version of Buzz is available!"
-msgstr "Buzz 有新版本可用！"
+msgid "A new version of {app_name} is available!"
+msgstr "{app_name} 有新版本可用！"
 
 #: buzz/widgets/update_dialog.py
 msgid "Current version:"

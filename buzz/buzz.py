@@ -7,10 +7,11 @@ import sys
 from typing import TextIO
 
 # Set up CUDA library paths before any torch imports
-# This must happen before platformdirs or any other imports that might indirectly load torch
+# This must happen before any imports that might indirectly load torch.
 import buzz.cuda_setup  # noqa: F401
 
 from platformdirs import user_log_dir, user_cache_dir, user_data_dir
+from buzz.branding import APP_ID
 
 # Will download all Huggingface data to the app cache directory.
 # When BUZZ_MODEL_ROOT is set, derive HF_HOME from it so that HuggingFace
@@ -19,7 +20,7 @@ _model_root = os.environ.get("BUZZ_MODEL_ROOT")
 if _model_root:
     os.environ.setdefault("HF_HOME", os.path.dirname(_model_root))
 else:
-    os.environ.setdefault("HF_HOME", user_cache_dir("Buzz"))
+    os.environ.setdefault("HF_HOME", user_cache_dir(APP_ID))
 
 from buzz.assets import APP_BASE_DIR
 
@@ -63,7 +64,7 @@ def main():
     # https://stackoverflow.com/a/33979091
     multiprocessing.freeze_support()
 
-    log_dir = user_log_dir(appname="Buzz")
+    log_dir = user_log_dir(appname=APP_ID)
     os.makedirs(log_dir, exist_ok=True)
 
     log_format = (
@@ -99,8 +100,8 @@ def main():
 
     logging.debug("app_dir: %s", APP_BASE_DIR)
     logging.debug("log_dir: %s", log_dir)
-    logging.debug("cache_dir: %s", user_cache_dir("Buzz"))
-    logging.debug("data_dir: %s", user_data_dir("Buzz"))
+    logging.debug("cache_dir: %s", user_cache_dir(APP_ID))
+    logging.debug("data_dir: %s", user_data_dir(APP_ID))
 
     app = Application(sys.argv, initialize_language=True)
     from buzz.cli import parse_command_line

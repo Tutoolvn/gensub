@@ -42,3 +42,4 @@ benchmarks.json
 /nemo_msdd_configs
 
 .cache/
+.buzz-build/

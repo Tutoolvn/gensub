@@ -8,7 +8,7 @@ import sys
 
 import keyring
 
-from buzz.settings.settings import APP_NAME
+from buzz.branding import APP_ID
 
 
 class Key(enum.Enum):
@@ -23,7 +23,7 @@ def _get_secrets_file_path() -> str:
     """Get the path to the local encrypted secrets file."""
     from platformdirs import user_data_dir
 
-    data_dir = user_data_dir(APP_NAME)
+    data_dir = user_data_dir(APP_ID)
     os.makedirs(data_dir, exist_ok=True)
     return os.path.join(data_dir, ".secrets.json")
 
@@ -157,7 +157,7 @@ def _derive_key(master_secret: bytes, key_name: str) -> bytes:
     return hashlib.pbkdf2_hmac(
         "sha256",
         master_secret,
-        f"{APP_NAME}:{key_name}".encode(),
+        f"{APP_ID}:{key_name}".encode(),
         100000,
         dklen=32,
     )
@@ -264,7 +264,7 @@ def get_password(key: Key) -> str | None:
 
     # Fall back to keyring (cross-platform, uses Secret Service on Linux)
     try:
-        password = keyring.get_password(APP_NAME, username=key.value)
+        password = keyring.get_password(APP_ID, username=key.value)
         if password is None:
             return ""
         return password
@@ -280,7 +280,7 @@ def set_password(username: Key, password: str) -> None:
             return
 
     # Fall back to keyring (cross-platform, uses Secret Service on Linux)
-    keyring.set_password(APP_NAME, username.value, password)
+    keyring.set_password(APP_ID, username.value, password)
 
 
 def delete_password(key: Key) -> None:
@@ -291,7 +291,7 @@ def delete_password(key: Key) -> None:
 
     # Delete from keyring
     try:
-        keyring.delete_password(APP_NAME, key.value)
+        keyring.delete_password(APP_ID, key.value)
     except keyring.errors.PasswordDeleteError:
         pass  # Password doesn't exist, ignore
     except Exception as exc:
@@ -343,7 +343,7 @@ def get_secret(name: str) -> str:
         if result is not None:
             return result
     try:
-        password = keyring.get_password(APP_NAME, username=name)
+        password = keyring.get_password(APP_ID, username=name)
         return password if password is not None else ""
     except Exception as exc:
         logging.warning("Unable to read from keyring: %s", exc)
@@ -355,7 +355,7 @@ def set_secret(name: str, password: str) -> None:
     if _is_linux():
         if _set_portal_secret_by_name(name, password):
             return
-    keyring.set_password(APP_NAME, name, password)
+    keyring.set_password(APP_ID, name, password)
 
 
 def delete_secret(name: str) -> None:
@@ -366,7 +366,7 @@ def delete_secret(name: str) -> None:
             del secrets[name]
             _save_local_secrets(secrets)
     try:
-        keyring.delete_password(APP_NAME, name)
+        keyring.delete_password(APP_ID, name)
     except keyring.errors.PasswordDeleteError:
         pass
     except Exception as exc:

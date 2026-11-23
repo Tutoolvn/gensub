@@ -1,8 +1,9 @@
 from PyQt6.QtCore import QEvent, QObject, QTimer, Qt
 from PyQt6.QtWidgets import QApplication, QMainWindow, QMenu, QSystemTrayIcon
 
+from buzz.branding import APP_NAME
 from buzz.locale import _
-from buzz.settings.settings import APP_NAME, Settings
+from buzz.settings.settings import Settings
 
 
 def is_minimize_to_tray_supported() -> bool:
@@ -32,7 +33,7 @@ class SystemTray(QObject):
         self.icon = QSystemTrayIcon(window.windowIcon(), self)
         self.icon.setToolTip(APP_NAME)
         self.menu = QMenu(window)
-        self.show_action = self.menu.addAction(_("Show Buzz"))
+        self.show_action = self.menu.addAction(_("Show {app_name}").format(app_name=APP_NAME))
         self.show_action.triggered.connect(self.restore_window)
         self.quit_action = self.menu.addAction(_("Quit"))
         self.quit_action.triggered.connect(self.quit)

@@ -18,8 +18,9 @@ from PyQt6.QtWidgets import (
     QStyle,
 )
 
+from buzz.branding import APP_NAME
 from buzz.locale import _
-from buzz.widgets.icon import BUZZ_ICON_PATH
+from buzz.widgets.theme import app_icon
 from PyQt6.QtGui import QIcon
 
 logger = logging.getLogger(__name__)
@@ -52,7 +53,7 @@ class CudaInstallerDialog(QDialog):
     def __init__(self, parent: Optional[QWidget] = None):
         super().__init__(parent)
         self.setWindowTitle(_("Nvidia GPU Acceleration"))
-        self.setWindowIcon(QIcon(BUZZ_ICON_PATH))
+        self.setWindowIcon(app_icon())
         self.setMinimumWidth(600)
         self.setMinimumHeight(400)
         self.setWindowFlags(self.windowFlags() | Qt.WindowType.WindowStaysOnTopHint)
@@ -66,13 +67,13 @@ class CudaInstallerDialog(QDialog):
 
         desc = QLabel(
             _(
-                "Installing GPU acceleration for Nvidia GPUS allows Buzz "
+                "Installing GPU acceleration for Nvidia GPUS allows {app_name} "
                 "to transcribe audio significantly faster using CUDA. "
                 "For other GPU brands this acceleration will have no effect. "
                 "CUDA is not needed to run whisper.cpp.\n\n"
                 "This will download and install PyTorch with CUDA support (~8 GB). "
-                "Buzz must be restarted after installation."
-            )
+                "{app_name} must be restarted after installation."
+            ).format(app_name=APP_NAME)
         )
         desc.setWordWrap(True)
         layout.addWidget(desc)
@@ -133,7 +134,7 @@ class CudaInstallerDialog(QDialog):
         self.progress_bar.setVisible(False)
         self.status_label.setVisible(True)
         self.status_label.setText(
-            _("Installation complete! Restart Buzz to enable GPU acceleration.")
+            _("Installation complete! Restart {app_name} to enable GPU acceleration.").format(app_name=APP_NAME)
         )
         self.install_button.setText(_("Close"))
         self.install_button.setIcon(QIcon())

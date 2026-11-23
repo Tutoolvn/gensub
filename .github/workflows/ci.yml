@@ -329,7 +329,7 @@ jobs:
         with:
           name: Buzz-${{ runner.os }}-${{ runner.arch }}
           path: |
-            dist/Buzz*-windows.exe
+            dist/GenSub-*-windows.exe
             dist/Buzz*-mac.dmg
             dist/Buzz*.AppImage
 
@@ -445,6 +445,6 @@ jobs:
         with:
           files: |
             Buzz*-unix.tar.gz
-            Buzz*.exe
+            GenSub-*-windows.exe
             Buzz*.dmg
             Buzz*.AppImage

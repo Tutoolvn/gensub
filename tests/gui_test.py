@@ -94,14 +94,38 @@ def clear_settings():
 
 
 class TestAboutDialog:
-    def test_should_check_for_updates(self, qtbot: QtBot):
+    def test_no_project_link_or_update_without_a_repository(self, qtbot, monkeypatch):
+        from PyQt6.QtWidgets import QLabel
+        from buzz import branding
+
+        monkeypatch.setattr(branding, "REPOSITORY_URL", "")
+        manager = MockNetworkAccessManager(reply=MockNetworkReply(data={}))
+        manager.get = Mock()
+        dialog = AboutDialog(network_access_manager=manager)
+        qtbot.add_widget(dialog)
+        dialog.show()
+
+        assert dialog.windowTitle().endswith(branding.APP_NAME)
+        assert not dialog.windowIcon().isNull()
+        assert dialog.check_updates_button.isHidden()
+        dialog.on_click_check_for_updates()
+        manager.get.assert_not_called()
+        links = [label.text() for label in dialog.findChildren(QLabel) if "href=" in label.text()]
+        assert len(links) == 1
+        assert branding.UPSTREAM_CREDIT_URL in links[0]
+        assert _("Based on Buzz by Chidi Williams") in links[0]
+
+    def test_should_check_for_updates(self, qtbot: QtBot, monkeypatch):
+        from buzz import branding
+
+        monkeypatch.setattr(branding, "REPOSITORY_URL", "https://github.com/example/GenSub")
         reply = MockNetworkReply(data={"name": "v" + VERSION})
         manager = MockNetworkAccessManager(reply=reply)
         dialog = AboutDialog(network_access_manager=manager)
         qtbot.add_widget(dialog)
 
         mock_message_box_information = Mock()
-        QMessageBox.information = mock_message_box_information
+        monkeypatch.setattr(QMessageBox, "information", mock_message_box_information)
 
         with qtbot.wait_signal(dialog.network_access_manager.finished):
             dialog.check_updates_button.click()
@@ -130,7 +154,7 @@ class TestAdvancedSettingsDialog:
         assert dialog.initial_prompt_text_edit.toPlainText() == "prompt"
         assert dialog.enable_llm_translation_checkbox.isChecked() is False
         assert dialog.llm_model_line_edit.text() == ""
-        assert dialog.llm_model_line_edit.placeholderText() == "add-model-id-here"
+        assert dialog.llm_model_line_edit.placeholderText() == _("add-model-id-here")
 
         default_llm_prompt = _("Please translate each text sent to you from English to Spanish. Translation will be used in an automated system, please do not add any comments or notes, just the translation.")
         assert dialog.llm_prompt_text_edit.toPlainText() == default_llm_prompt

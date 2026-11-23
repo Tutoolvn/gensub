@@ -54,8 +54,8 @@ msgid "Live Transcript Presentation"
 msgstr "लाइव ट्रांसक्रिप्ट प्रस्तुति"
 
 #: buzz/widgets/system_tray.py
-msgid "Show Buzz"
-msgstr "बज़ दिखाएँ"
+msgid "Show {app_name}"
+msgstr "{app_name} दिखाएँ"
 
 #: buzz/widgets/system_tray.py buzz/widgets/menu_bar.py
 msgid "Quit"
@@ -169,10 +169,10 @@ msgstr "बंद करने पर सिस्टम ट्रे में 
 
 #: buzz/widgets/preferences_dialog/general_preferences_widget.py
 msgid ""
-"Keep Buzz running when the main window is closed. Use Quit in the tray menu "
+"Keep {app_name} running when the main window is closed. Use Quit in the tray menu "
 "to exit."
 msgstr ""
-"मुख्य विंडो बंद होने पर भी Buzz चलता रहे। ऐप बंद करने के लिए ट्रे मेनू में "
+"मुख्य विंडो बंद होने पर भी {app_name} चलता रहे। ऐप बंद करने के लिए ट्रे मेनू में "
 "«बाहर निकलें» चुनें।"
 
 #: buzz/widgets/preferences_dialog/general_preferences_widget.py
@@ -243,9 +243,9 @@ msgid "Use only CPU and disable GPU acceleration"
 msgstr "केवल सीपीयू का उपयोग करें और जीपीयू त्वरण अक्षम करें"
 
 #: buzz/widgets/preferences_dialog/general_preferences_widget.py
-msgid "Set this if larger models do not fit your GPU memory and Buzz crashes"
+msgid "Set this if larger models do not fit your GPU memory and {app_name} crashes"
 msgstr ""
-"अगर बड़े मॉडल GPU मेमोरी में नहीं समाते और Buzz बंद हो जाता है, तो यह विकल्प"
+"अगर बड़े मॉडल GPU मेमोरी में नहीं समाते और {app_name} बंद हो जाता है, तो यह विकल्प"
 " चालू करें।"
 
 #: buzz/widgets/preferences_dialog/general_preferences_widget.py
@@ -262,10 +262,10 @@ msgstr "ओपनएआई एपीआई कुंजी परीक्षण
 
 #: buzz/widgets/preferences_dialog/general_preferences_widget.py
 msgid ""
-"Your API key is valid. Buzz will use this key to perform Whisper API "
+"Your API key is valid. {app_name} will use this key to perform Whisper API "
 "transcriptions and AI translations."
 msgstr ""
-"आपकी एपीआई कुंजी मान्य है. बज़ इस कुंजी का उपयोग व्हिस्पर एपीआई "
+"आपकी एपीआई कुंजी मान्य है. {app_name} इस कुंजी का उपयोग व्हिस्पर एपीआई "
 "ट्रांसक्रिप्शन और एआई अनुवाद करने के लिए करेगा।"
 
 #: buzz/widgets/preferences_dialog/general_preferences_widget.py
@@ -826,13 +826,13 @@ msgstr "एनवीडिया जीपीयू एक्सेलेरे�
 
 #: buzz/widgets/cuda_installer_widget.py
 msgid ""
-"Installing GPU acceleration for Nvidia GPUS allows Buzz to transcribe audio significantly faster using CUDA. For other GPU brands this acceleration will have no effect. CUDA is not needed to run whisper.cpp.\n"
+"Installing GPU acceleration for Nvidia GPUS allows {app_name} to transcribe audio significantly faster using CUDA. For other GPU brands this acceleration will have no effect. CUDA is not needed to run whisper.cpp.\n"
 "\n"
-"This will download and install PyTorch with CUDA support (~8 GB). Buzz must be restarted after installation."
+"This will download and install PyTorch with CUDA support (~8 GB). {app_name} must be restarted after installation."
 msgstr ""
-"NVIDIA GPU के लिए त्वरण इंस्टॉल करने से Buzz, CUDA की मदद से ऑडियो का प्रतिलेखन काफ़ी तेज़ी से कर सकता है। अन्य ब्रांड के GPU पर इसका असर नहीं होगा। Whisper.cpp चलाने के लिए CUDA की ज़रूरत नहीं है।\n"
+"NVIDIA GPU के लिए त्वरण इंस्टॉल करने से {app_name}, CUDA की मदद से ऑडियो का प्रतिलेखन काफ़ी तेज़ी से कर सकता है। अन्य ब्रांड के GPU पर इसका असर नहीं होगा। Whisper.cpp चलाने के लिए CUDA की ज़रूरत नहीं है।\n"
 "\n"
-"इससे CUDA समर्थन वाला PyTorch (लगभग 8 GB) डाउनलोड और इंस्टॉल होगा। इंस्टॉल होने पर Buzz को फिर से खोलें।"
+"इससे CUDA समर्थन वाला PyTorch (लगभग 8 GB) डाउनलोड और इंस्टॉल होगा। इंस्टॉल होने पर {app_name} को फिर से खोलें।"
 
 #: buzz/widgets/cuda_installer_widget.py
 msgid "Install GPU Support"
@@ -843,8 +843,8 @@ msgid "Not Now"
 msgstr "अभी नहीं"
 
 #: buzz/widgets/cuda_installer_widget.py
-msgid "Installation complete! Restart Buzz to enable GPU acceleration."
-msgstr "स्थापना पूर्ण! GPU त्वरण को सक्षम करने के लिए बज़ को पुनरारंभ करें।"
+msgid "Installation complete! Restart {app_name} to enable GPU acceleration."
+msgstr "स्थापना पूर्ण! GPU त्वरण को सक्षम करने के लिए {app_name} को पुनरारंभ करें।"
 
 #: buzz/widgets/cuda_installer_widget.py buzz/widgets/about_dialog.py
 msgid "Close"
@@ -1010,8 +1010,8 @@ msgid "Plugin not available."
 msgstr "प्लगइन उपलब्ध नहीं है."
 
 #: buzz/widgets/update_dialog.py
-msgid "A new version of Buzz is available!"
-msgstr "बज़ का एक नया संस्करण उपलब्ध है!"
+msgid "A new version of {app_name} is available!"
+msgstr "{app_name} का एक नया संस्करण उपलब्ध है!"
 
 #: buzz/widgets/update_dialog.py
 msgid "Current version:"

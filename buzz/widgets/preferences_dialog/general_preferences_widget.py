@@ -3,6 +3,8 @@ import requests
 from typing import Optional
 from platformdirs import user_documents_dir
 
+from buzz.branding import APP_NAME
+
 from PyQt6.QtCore import QRunnable, QObject, pyqtSignal, QThreadPool
 from PyQt6.QtWidgets import (
     QWidget,
@@ -124,7 +126,7 @@ class GeneralPreferencesWidget(QWidget):
         )
         self.close_to_tray_checkbox.setEnabled(tray_available)
         self.close_to_tray_checkbox.setToolTip(
-            _("Keep Buzz running when the main window is closed. Use Quit in the tray menu to exit.")
+            _("Keep {app_name} running when the main window is closed. Use Quit in the tray menu to exit.").format(app_name=APP_NAME)
         )
         self.close_to_tray_checkbox.toggled.connect(
             lambda enabled: self.settings.set_value(Settings.Key.CLOSE_TO_TRAY, enabled)
@@ -250,7 +252,9 @@ class GeneralPreferencesWidget(QWidget):
         self.force_cpu_checkbox = QCheckBox(_("Use only CPU and disable GPU acceleration"))
         self.force_cpu_checkbox.setChecked(self.force_cpu_enabled)
         self.force_cpu_checkbox.setObjectName("ForceCPUCheckbox")
-        self.force_cpu_checkbox.setToolTip(_("Set this if larger models do not fit your GPU memory and Buzz crashes"))
+        self.force_cpu_checkbox.setToolTip(
+            _("Set this if larger models do not fit your GPU memory and {app_name} crashes").format(app_name=APP_NAME)
+        )
         self.force_cpu_checkbox.stateChanged.connect(self.on_force_cpu_changed)
         layout.addRow(_("Disable GPU"), self.force_cpu_checkbox)
 
@@ -293,7 +297,7 @@ class GeneralPreferencesWidget(QWidget):
         QMessageBox.information(
             self,
             _("OpenAI API Key Test"),
-            _("Your API key is valid. Buzz will use this key to perform Whisper API transcriptions and AI translations."),
+            _("Your API key is valid. {app_name} will use this key to perform Whisper API transcriptions and AI translations.").format(app_name=APP_NAME),
         )
 
     def on_test_openai_api_key_failure(self, error: str):

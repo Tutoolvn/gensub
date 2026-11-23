@@ -14,6 +14,7 @@ from PyQt6.QtWidgets import (
     QWidget,
 )
 
+from buzz import branding
 from buzz.locale import _
 from buzz.widgets.theme import COLORS, DISPLAY_APP_MARKUP, svg_pixmap
 
@@ -248,7 +249,8 @@ class SidebarWidget(QFrame):
         menu.addSeparator()
         menu.addAction(_("Preferences..."), self.preferences_requested.emit)
         menu.addAction(_("Plugins..."), self.plugins_requested.emit)
-        menu.addAction(_("Help"), self.help_requested.emit)
+        if branding.REPOSITORY_URL:
+            menu.addAction(_("Help"), self.help_requested.emit)
         menu.addAction(self.update_action)
         menu.addAction(_("About"), self.about_requested.emit)
         menu.exec(event.globalPos())

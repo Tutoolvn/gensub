@@ -14,12 +14,14 @@ from packaging.utils import canonicalize_name
 from PyInstaller.utils.hooks import collect_data_files, collect_dynamic_libs, copy_metadata
 
 from buzz.__version__ import VERSION
+from buzz.branding import APP_ID, APP_NAME
 
 WINDOWS = platform.system() == "Windows"
+BUNDLE_NAME = APP_ID if WINDOWS else "Buzz"
 CPU_INSTALLER = WINDOWS and os.environ.get("BUZZ_WINDOWS_CPU_INSTALLER") == "1"
 if CPU_INSTALLER:
     if "+cpu" not in version("torch"):
-        raise SystemExit("Build Buzz for Windows with the CPU wheel of PyTorch.")
+        raise SystemExit(f"Build {APP_ID} for Windows with the CPU wheel of PyTorch.")
     if version("ctranslate2") != "4.9.0+buzzcpu":
         raise SystemExit("Build the locked CPU CTranslate2 wheel with scripts/build_windows_installer.py.")
     cpu_sources = os.environ["BUZZ_CPU_PACKAGE_SOURCES"]
@@ -300,9 +302,9 @@ exe = EXE(
     pyz,
     a.scripts,
     options,
-    icon="./buzz/assets/buzz.ico",
+    icon="./buzz/assets/gensub.ico",
     exclude_binaries=True,
-    name="Buzz",
+    name=BUNDLE_NAME,
     debug=DEBUG,
     bootloader_ignore_signals=False,
     strip=False,
@@ -322,7 +324,7 @@ coll = COLLECT(
     strip=False,
     upx=False,
     upx_exclude=[],
-    name="Buzz",
+    name=BUNDLE_NAME,
 )
 app = BUNDLE(
     coll,
@@ -331,8 +333,9 @@ app = BUNDLE(
     bundle_identifier="com.chidiwilliams.buzz",
     version=VERSION,
     info_plist={
+        "CFBundleDisplayName": APP_NAME,
         "NSPrincipalClass": "NSApplication",
         "NSHighResolutionCapable": "True",
-        "NSMicrophoneUsageDescription": "Allow Buzz to record audio from your microphone.",
+        "NSMicrophoneUsageDescription": f"Allow {APP_NAME} to record audio from your microphone.",
     },
 )

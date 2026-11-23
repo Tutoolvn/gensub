@@ -6,6 +6,7 @@ import pytest
 from pytestqt.qtbot import QtBot
 
 from buzz.__version__ import VERSION
+from buzz import branding
 from buzz.settings.settings import Settings
 from buzz.update_checker import UpdateChecker, UpdateInfo
 from tests.mock_qt import MockNetworkAccessManager, MockNetworkReply
@@ -23,12 +24,27 @@ VERSION_INFO = {
 
 
 @pytest.fixture()
+def configured_repository(monkeypatch):
+    monkeypatch.setattr(branding, "REPOSITORY_URL", "https://github.com/example/GenSub")
+
+
+@pytest.fixture()
 def checker(settings: Settings) -> UpdateChecker:
     reply = MockNetworkReply(data=VERSION_INFO)
     manager = MockNetworkAccessManager(reply=reply)
     return UpdateChecker(settings=settings, network_manager=manager)
 
 
+def test_empty_repository_never_requests_an_update(checker, monkeypatch, settings):
+    monkeypatch.setattr(branding, "REPOSITORY_URL", "")
+    monkeypatch.setattr(platform, "system", lambda: "Windows")
+    with patch.object(checker.network_manager, "get") as request:
+        checker.check_for_updates()
+    request.assert_not_called()
+    assert not settings.contains(Settings.Key.LAST_UPDATE_CHECK)
+
+
+@pytest.mark.usefixtures("configured_repository")
 class TestShouldCheckForUpdates:
     def test_returns_false_on_linux(self, checker: UpdateChecker):
         with patch.object(platform, "system", return_value="Linux"):
@@ -130,6 +146,7 @@ class TestGetDownloadUrl:
             assert urls == ["https://example.com/a.exe"]
 
 
+@pytest.mark.usefixtures("configured_repository")
 class TestCheckForUpdates:
     def _make_checker(self, settings: Settings, version_data: dict) -> UpdateChecker:
         settings.set_value(Settings.Key.LAST_UPDATE_CHECK, "")
@@ -144,9 +161,13 @@ class TestCheckForUpdates:
 
         with patch.object(platform, "system", return_value="Windows"), \
              patch.object(platform, "machine", return_value="x86_64"), \
-             patch("buzz.update_checker.VERSION", "1.0.0"):
+             patch("buzz.update_checker.VERSION", "1.0.0"), \
+             patch.object(checker.network_manager, "get", wraps=checker.network_manager.get) as request:
             checker.check_for_updates()
 
+        assert request.call_args.args[0].url().toString() == (
+            "https://github.com/example/GenSub/releases/latest/download/version_info.json"
+        )
         assert len(received) == 1
         update_info: UpdateInfo = received[0]
         assert update_info.version == "99.0.0"

@@ -17,8 +17,9 @@ from PyQt6.QtGui import QFont, QKeySequence
 from PyQt6.QtWidgets import QApplication, QStyleFactory
 
 from buzz.__version__ import VERSION
+from buzz.branding import APP_NAME
 from buzz.locale import load_ui_translation, select_initial_ui_locale
-from buzz.settings.settings import APP_NAME, Settings
+from buzz.settings.settings import Settings
 
 if TYPE_CHECKING:
     from buzz.transcriber.transcriber import FileTranscriptionTask
@@ -75,6 +76,7 @@ class Application(QApplication):
         self.installEventFilter(self.close_window_shortcut_filter)
 
         self.setApplicationName(APP_NAME)
+        self.setApplicationDisplayName(APP_NAME)
         self.setApplicationVersion(VERSION)
         self.hide_main_window = False
 
@@ -147,7 +149,7 @@ class Application(QApplication):
             })
             threading.Thread(target=posthog.shutdown, daemon=True).start()
 
-        logging.debug(f"Launching Buzz: {VERSION}, " 
+        logging.debug(f"Launching {APP_NAME}: {VERSION}, "
                       f"locale: {locale.getlocale()}, "
                       f"system: {platform.system()}, "
                       f"release: {platform.release()}, "

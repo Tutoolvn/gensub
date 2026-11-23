@@ -59,8 +59,8 @@ msgid "Live Transcript Presentation"
 msgstr "Canlı Deşifre Sunumu"
 
 #: buzz/widgets/system_tray.py
-msgid "Show Buzz"
-msgstr "Buzz'ı Göster"
+msgid "Show {app_name}"
+msgstr "{app_name}'ı Göster"
 
 #: buzz/widgets/system_tray.py buzz/widgets/menu_bar.py
 msgid "Quit"
@@ -174,10 +174,10 @@ msgstr "Sistem tepsisine kapat"
 
 #: buzz/widgets/preferences_dialog/general_preferences_widget.py
 msgid ""
-"Keep Buzz running when the main window is closed. Use Quit in the tray menu "
+"Keep {app_name} running when the main window is closed. Use Quit in the tray menu "
 "to exit."
 msgstr ""
-"Ana pencere kapatıldığında Buzz'ı çalışır durumda tut. Çıkmak için tepsi "
+"Ana pencere kapatıldığında {app_name}'ı çalışır durumda tut. Çıkmak için tepsi "
 "menüsündeki Çık seçeneğini kullanın."
 
 #: buzz/widgets/preferences_dialog/general_preferences_widget.py
@@ -248,9 +248,9 @@ msgid "Use only CPU and disable GPU acceleration"
 msgstr "Yalnızca CPU kullan ve GPU hızlandırmasını devre dışı bırak"
 
 #: buzz/widgets/preferences_dialog/general_preferences_widget.py
-msgid "Set this if larger models do not fit your GPU memory and Buzz crashes"
+msgid "Set this if larger models do not fit your GPU memory and {app_name} crashes"
 msgstr ""
-"Büyük modeller GPU belleğinize sığmıyorsa ve Buzz çöküyorsa bunu "
+"Büyük modeller GPU belleğinize sığmıyorsa ve {app_name} çöküyorsa bunu "
 "etkinleştirin"
 
 #: buzz/widgets/preferences_dialog/general_preferences_widget.py
@@ -267,10 +267,10 @@ msgstr "OpenAI API Anahtarı Testi"
 
 #: buzz/widgets/preferences_dialog/general_preferences_widget.py
 msgid ""
-"Your API key is valid. Buzz will use this key to perform Whisper API "
+"Your API key is valid. {app_name} will use this key to perform Whisper API "
 "transcriptions and AI translations."
 msgstr ""
-"API anahtarınız geçerli. Buzz bu anahtarı Whisper API deşifreleri ve yapay "
+"API anahtarınız geçerli. {app_name} bu anahtarı Whisper API deşifreleri ve yapay "
 "zekâ çevirileri için kullanacak."
 
 #: buzz/widgets/preferences_dialog/general_preferences_widget.py
@@ -818,19 +818,19 @@ msgstr "Nvidia GPU Hızlandırması yüklensin mi?"
 
 #: buzz/widgets/cuda_installer_widget.py
 msgid ""
-"Installing GPU acceleration for Nvidia GPUS allows Buzz to transcribe audio "
+"Installing GPU acceleration for Nvidia GPUS allows {app_name} to transcribe audio "
 "significantly faster using CUDA. For other GPU brands this acceleration will "
 "have no effect. CUDA is not needed to run whisper.cpp.\n"
 "\n"
-"This will download and install PyTorch with CUDA support (~8 GB). Buzz must "
+"This will download and install PyTorch with CUDA support (~8 GB). {app_name} must "
 "be restarted after installation."
 msgstr ""
-"Nvidia GPU'lar için GPU hızlandırmasını yüklemek, Buzz'ın CUDA kullanarak "
+"Nvidia GPU'lar için GPU hızlandırmasını yüklemek, {app_name}'ın CUDA kullanarak "
 "sesi çok daha hızlı deşifre etmesini sağlar. Diğer GPU markalarında bu "
 "hızlandırmanın etkisi olmaz. whisper.cpp'yi çalıştırmak için CUDA gerekmez.\n"
 "\n"
 "Bu işlem CUDA destekli PyTorch'u indirip yükler (~8 GB). Yüklemeden sonra "
-"Buzz yeniden başlatılmalıdır."
+"{app_name} yeniden başlatılmalıdır."
 
 #: buzz/widgets/cuda_installer_widget.py
 msgid "Install GPU Support"
@@ -841,9 +841,9 @@ msgid "Not Now"
 msgstr "Şimdi Değil"
 
 #: buzz/widgets/cuda_installer_widget.py
-msgid "Installation complete! Restart Buzz to enable GPU acceleration."
+msgid "Installation complete! Restart {app_name} to enable GPU acceleration."
 msgstr ""
-"Yükleme tamamlandı! GPU hızlandırmasını etkinleştirmek için Buzz'ı yeniden "
+"Yükleme tamamlandı! GPU hızlandırmasını etkinleştirmek için {app_name}'ı yeniden "
 "başlatın."
 
 #: buzz/widgets/cuda_installer_widget.py buzz/widgets/about_dialog.py
@@ -1011,8 +1011,8 @@ msgid "Plugin not available."
 msgstr "Eklenti kullanılamıyor."
 
 #: buzz/widgets/update_dialog.py
-msgid "A new version of Buzz is available!"
-msgstr "Buzz'ın yeni bir sürümü mevcut!"
+msgid "A new version of {app_name} is available!"
+msgstr "{app_name}'ın yeni bir sürümü mevcut!"
 
 #: buzz/widgets/update_dialog.py
 msgid "Current version:"

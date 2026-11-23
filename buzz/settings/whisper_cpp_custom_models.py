@@ -1,11 +1,11 @@
 """Registry for user-defined Whisper.cpp custom models.
 
-Older Buzz versions supported a single custom Whisper.cpp model stored at a fixed
+Older versions supported a single custom Whisper.cpp model stored at a fixed
 path (``ggml-model-whisper-custom.bin``). This module lets users register any
 number of custom Whisper.cpp models, each with its own name and model file, while
 keeping full backward compatibility with the legacy single-model layout.
 
-The registry is persisted as a JSON list in the existing Buzz ``QSettings`` store,
+The registry is persisted as a JSON list in the application's ``QSettings`` store,
 so no new configuration file or storage mechanism is introduced.
 """
 
@@ -18,12 +18,12 @@ from typing import List, Optional
 
 from PyQt6.QtCore import QSettings
 
-APP_NAME = "Buzz"
+from buzz.branding import APP_ID
 
 # QSettings key holding the JSON-encoded list of custom Whisper.cpp models.
 _SETTINGS_KEY = "transcriber/whisper-cpp-custom-models"
 
-# The single custom model supported by older Buzz versions was stored at this
+# The single custom model supported by older versions was stored at this
 # fixed filename inside the model root. Keeping a stable id lets us surface it in
 # the new list without moving or re-downloading it.
 LEGACY_CUSTOM_MODEL_ID = "legacy-custom"
@@ -54,7 +54,7 @@ def _settings() -> QSettings:
     # defaultFormat() so tests can keep this away from the user's settings,
     # see Settings.__init__
     return QSettings(
-        QSettings.defaultFormat(), QSettings.Scope.UserScope, APP_NAME, ""
+        QSettings.defaultFormat(), QSettings.Scope.UserScope, APP_ID, ""
     )
 
 
@@ -97,7 +97,7 @@ def _legacy_model(model_root_dir: str) -> Optional[CustomWhisperCppModel]:
 def get_custom_models(model_root_dir: str) -> List[CustomWhisperCppModel]:
     """All registered custom Whisper.cpp models, including the legacy single model.
 
-    The legacy ``ggml-model-whisper-custom.bin`` file used by older Buzz versions
+    The legacy ``ggml-model-whisper-custom.bin`` file used by older versions
     is surfaced automatically (without being copied or moved) so that upgrading
     users keep their existing custom model. If a user has explicitly registered an
     entry with the legacy id, that entry takes precedence.

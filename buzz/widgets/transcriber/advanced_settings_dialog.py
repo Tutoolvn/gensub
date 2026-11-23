@@ -19,6 +19,7 @@ from PyQt6.QtWidgets import (
     QToolButton,
 )
 
+from buzz import branding
 from buzz.locale import _
 from buzz.paths import resolve_document_portal_path
 from buzz.transcriber.transcriber import TranscriptionOptions
@@ -101,6 +102,7 @@ class AdvancedSettingsDialog(QDialog):
         self.llm_model_info_button.setCursor(self.llm_model_info_button.cursor())
         self.llm_model_info_button.setAutoRaise(True)
         self.llm_model_info_button.clicked.connect(self.on_llm_model_info_clicked)
+        self.llm_model_info_button.setVisible(bool(branding.REPOSITORY_URL))
         self.llm_model_info_button.setEnabled(self.transcription_options.enable_llm_translation)
 
         llm_model_row = QHBoxLayout()
@@ -285,9 +287,11 @@ class AdvancedSettingsDialog(QDialog):
         self.llm_prompt_text_edit.setEnabled(enabled)
 
     def on_llm_model_info_clicked(self):
-        QDesktopServices.openUrl(
-            QUrl("https://chidiwilliams.github.io/buzz/docs/usage/translations")
-        )
+        if branding.REPOSITORY_URL:
+            docs_url = f"{branding.REPOSITORY_URL.rstrip('/')}/blob/HEAD/docs/docs"
+            QDesktopServices.openUrl(
+                QUrl(f"{docs_url}/usage/3_translations.md")
+            )
 
     def on_llm_model_changed(self, text: str):
         self.transcription_options.llm_model = text

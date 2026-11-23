@@ -10,7 +10,6 @@ import tempfile
 import threading
 import subprocess
 from typing import Optional
-from platformdirs import user_cache_dir
 
 # Preload CUDA libraries before importing torch
 from buzz import cuda_setup  # noqa: F401
@@ -28,7 +27,7 @@ from PyQt6.QtCore import QObject, pyqtSignal
 from buzz import whisper_audio
 from buzz.locale import _
 from buzz.assets import APP_BASE_DIR
-from buzz.model_loader import ModelType, map_language_to_mms
+from buzz.model_loader import ModelType, get_model_root_dir, map_language_to_mms
 from buzz.settings.settings import Settings
 from buzz.transcriber.transcriber import TranscriptionOptions, Task, DEFAULT_WHISPER_TEMPERATURE
 from buzz.settings.recording_transcriber_mode import RecordingTranscriberMode
@@ -220,10 +219,6 @@ class RecordingTranscriber(QObject):
         if self.transcription_options.model.model_type == ModelType.FASTER_WHISPER:
             import faster_whisper
 
-            model_root_dir = user_cache_dir("Buzz")
-            model_root_dir = os.path.join(model_root_dir, "models")
-            model_root_dir = os.getenv("BUZZ_MODEL_ROOT", model_root_dir)
-
             device = "auto"
             if not cuda_works():
                 logging.debug("CUDA not available or not functional, using CPU")
@@ -255,7 +250,7 @@ class RecordingTranscriber(QObject):
 
             return faster_whisper.WhisperModel(
                 model_size_or_path=model_path,
-                download_root=model_root_dir,
+                download_root=get_model_root_dir(),
                 device=device,
                 compute_type=compute_type,
                 cpu_threads=(os.cpu_count() or 8) // 2,

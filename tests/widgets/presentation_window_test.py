@@ -309,7 +309,7 @@ class TestPresentationWindowGetCssFilePath:
         css_path = window.get_css_file_path()
 
         assert css_path.endswith("presentation_window_style.css")
-        assert "Buzz" in css_path
+        assert "GenSub" in css_path
         window.close()
 
     def test_get_css_file_path_creates_directory(self, qtbot: QtBot):

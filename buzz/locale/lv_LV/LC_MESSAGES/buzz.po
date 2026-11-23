@@ -62,8 +62,8 @@ msgid "Live Transcript Presentation"
 msgstr "Dzīvais ieraksts"
 
 #: buzz/widgets/system_tray.py
-msgid "Show Buzz"
-msgstr "Rādīt Buzz"
+msgid "Show {app_name}"
+msgstr "Rādīt {app_name}"
 
 #: buzz/widgets/system_tray.py buzz/widgets/menu_bar.py
 msgid "Quit"
@@ -177,9 +177,9 @@ msgstr "Aizverot atstāt paziņojumu joslā"
 
 #: buzz/widgets/preferences_dialog/general_preferences_widget.py
 msgid ""
-"Keep Buzz running when the main window is closed. Use Quit in the tray menu "
+"Keep {app_name} running when the main window is closed. Use Quit in the tray menu "
 "to exit."
-msgstr "Turpināt darbināt Buzz, kad galvenais logs ir aizvērts."
+msgstr "Turpināt darbināt {app_name}, kad galvenais logs ir aizvērts."
 
 #: buzz/widgets/preferences_dialog/general_preferences_widget.py
 msgid "Test"
@@ -225,7 +225,7 @@ msgid ""
 "Note: Live recording export settings will be moved to the Advanced Settings "
 "in the Live Recording screen in a future version."
 msgstr ""
-"Piezīme: Dzīvā ieraksta iestatījumi nākotnes Buzz versijās tiks pārvietoti "
+"Piezīme: Dzīvā ieraksta iestatījumi nākotnes versijās tiks pārvietoti "
 "uz Papildu iestatījumu sadaļu Dzīvā ieraksta logā."
 
 #: buzz/widgets/preferences_dialog/general_preferences_widget.py
@@ -249,10 +249,10 @@ msgid "Use only CPU and disable GPU acceleration"
 msgstr "Izmantot tikai CPU un deaktivēt GPU paātrināšanu"
 
 #: buzz/widgets/preferences_dialog/general_preferences_widget.py
-msgid "Set this if larger models do not fit your GPU memory and Buzz crashes"
+msgid "Set this if larger models do not fit your GPU memory and {app_name} crashes"
 msgstr ""
-"Iestatiet, ja lielāki modeļi neietilpst GPU atmiņā un Buzz avarēAktivizējiet "
-"šo, ja lielāki modeļi neietilpst jūsu video kartes atmiņā un Buzz avarē"
+"Iestatiet, ja lielāki modeļi neietilpst GPU atmiņā un {app_name} avarēAktivizējiet "
+"šo, ja lielāki modeļi neietilpst jūsu video kartes atmiņā un {app_name} avarē"
 
 #: buzz/widgets/preferences_dialog/general_preferences_widget.py
 msgid "Disable GPU"
@@ -268,10 +268,10 @@ msgstr "OpenAI API atslēgas pārbaude"
 
 #: buzz/widgets/preferences_dialog/general_preferences_widget.py
 msgid ""
-"Your API key is valid. Buzz will use this key to perform Whisper API "
+"Your API key is valid. {app_name} will use this key to perform Whisper API "
 "transcriptions and AI translations."
 msgstr ""
-"Jūsu API atslēga ir derīga. Buzz izmantos to runas atpazīšanai ar Whisper "
+"Jūsu API atslēga ir derīga. {app_name} izmantos to runas atpazīšanai ar Whisper "
 "API un tulkošanai."
 
 #: buzz/widgets/preferences_dialog/general_preferences_widget.py
@@ -819,19 +819,19 @@ msgstr "Instalēt Nvidia GPU paātrināšanu"
 
 #: buzz/widgets/cuda_installer_widget.py
 msgid ""
-"Installing GPU acceleration for Nvidia GPUS allows Buzz to transcribe audio "
+"Installing GPU acceleration for Nvidia GPUS allows {app_name} to transcribe audio "
 "significantly faster using CUDA. For other GPU brands this acceleration will "
 "have no effect. CUDA is not needed to run whisper.cpp.\n"
 "\n"
-"This will download and install PyTorch with CUDA support (~8 GB). Buzz must "
+"This will download and install PyTorch with CUDA support (~8 GB). {app_name} must "
 "be restarted after installation."
 msgstr ""
-"GPU paātrinājuma instalēšana Nvidia GPU kartēm ļauj Buzz ievērojami ātrāk "
+"GPU paātrinājuma instalēšana Nvidia GPU kartēm ļauj {app_name} ievērojami ātrāk "
 "atpazīt audio, izmantojot CUDA. Citu GPU ražotāju kartēm šim paātrinājumam "
 "nebūs nekādas ietekmes. CUDA nav nepieciešams, lai darbinātu whisper.cpp.\n"
 "\n"
 "Tiks lejupielādēts un instalēts PyTorch ar CUDA atbalstu (~8 GB). Pēc "
-"instalēšanas Buzz ir jārestartē."
+"instalēšanas {app_name} ir jārestartē."
 
 #: buzz/widgets/cuda_installer_widget.py
 msgid "Install GPU Support"
@@ -842,9 +842,9 @@ msgid "Not Now"
 msgstr "Ne tagad"
 
 #: buzz/widgets/cuda_installer_widget.py
-msgid "Installation complete! Restart Buzz to enable GPU acceleration."
+msgid "Installation complete! Restart {app_name} to enable GPU acceleration."
 msgstr ""
-"Instalēšana pabeigta! Restartējiet Buzz, lai aktivizētu GPU paātrinājumu."
+"Instalēšana pabeigta! Restartējiet {app_name}, lai aktivizētu GPU paātrinājumu."
 
 #: buzz/widgets/cuda_installer_widget.py buzz/widgets/about_dialog.py
 msgid "Close"
@@ -1011,8 +1011,8 @@ msgid "Plugin not available."
 msgstr "Spraudnis nav pieejams."
 
 #: buzz/widgets/update_dialog.py
-msgid "A new version of Buzz is available!"
-msgstr "Pieejama jauna Buzz versija!"
+msgid "A new version of {app_name} is available!"
+msgstr "Pieejama jauna {app_name} versija!"
 
 #: buzz/widgets/update_dialog.py
 msgid "Current version:"

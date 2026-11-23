@@ -54,8 +54,8 @@ msgid "Live Transcript Presentation"
 msgstr "Presentasi Transkrip Langsung"
 
 #: buzz/widgets/system_tray.py
-msgid "Show Buzz"
-msgstr "Tampilkan Buzz"
+msgid "Show {app_name}"
+msgstr "Tampilkan {app_name}"
 
 #: buzz/widgets/system_tray.py buzz/widgets/menu_bar.py
 msgid "Quit"
@@ -169,10 +169,10 @@ msgstr "Tetap di baki sistem saat ditutup"
 
 #: buzz/widgets/preferences_dialog/general_preferences_widget.py
 msgid ""
-"Keep Buzz running when the main window is closed. Use Quit in the tray menu "
+"Keep {app_name} running when the main window is closed. Use Quit in the tray menu "
 "to exit."
 msgstr ""
-"Biarkan Buzz tetap berjalan saat jendela utama ditutup. Pilih Keluar di menu"
+"Biarkan {app_name} tetap berjalan saat jendela utama ditutup. Pilih Keluar di menu"
 " baki untuk keluar."
 
 #: buzz/widgets/preferences_dialog/general_preferences_widget.py
@@ -243,9 +243,9 @@ msgid "Use only CPU and disable GPU acceleration"
 msgstr "Gunakan hanya CPU dan nonaktifkan akselerasi GPU"
 
 #: buzz/widgets/preferences_dialog/general_preferences_widget.py
-msgid "Set this if larger models do not fit your GPU memory and Buzz crashes"
+msgid "Set this if larger models do not fit your GPU memory and {app_name} crashes"
 msgstr ""
-"Aktifkan jika model yang lebih besar tidak muat di memori GPU sehingga Buzz "
+"Aktifkan jika model yang lebih besar tidak muat di memori GPU sehingga {app_name} "
 "berhenti mendadak."
 
 #: buzz/widgets/preferences_dialog/general_preferences_widget.py
@@ -262,10 +262,10 @@ msgstr "Tes Kunci API OpenAI"
 
 #: buzz/widgets/preferences_dialog/general_preferences_widget.py
 msgid ""
-"Your API key is valid. Buzz will use this key to perform Whisper API "
+"Your API key is valid. {app_name} will use this key to perform Whisper API "
 "transcriptions and AI translations."
 msgstr ""
-"Kunci API Anda valid. Buzz akan menggunakan kunci ini untuk melakukan "
+"Kunci API Anda valid. {app_name} akan menggunakan kunci ini untuk melakukan "
 "transkripsi Whisper API dan terjemahan AI."
 
 #: buzz/widgets/preferences_dialog/general_preferences_widget.py
@@ -828,13 +828,13 @@ msgstr "Instal Akselerasi GPU Nvidia?"
 
 #: buzz/widgets/cuda_installer_widget.py
 msgid ""
-"Installing GPU acceleration for Nvidia GPUS allows Buzz to transcribe audio significantly faster using CUDA. For other GPU brands this acceleration will have no effect. CUDA is not needed to run whisper.cpp.\n"
+"Installing GPU acceleration for Nvidia GPUS allows {app_name} to transcribe audio significantly faster using CUDA. For other GPU brands this acceleration will have no effect. CUDA is not needed to run whisper.cpp.\n"
 "\n"
-"This will download and install PyTorch with CUDA support (~8 GB). Buzz must be restarted after installation."
+"This will download and install PyTorch with CUDA support (~8 GB). {app_name} must be restarted after installation."
 msgstr ""
-"Memasang akselerasi GPU untuk GPU Nvidia memungkinkan Buzz menyalin audio lebih cepat secara signifikan menggunakan CUDA. Untuk merek GPU lain akselerasi ini tidak akan berpengaruh. CUDA tidak diperlukan untuk menjalankan Whisper.cpp.\n"
+"Memasang akselerasi GPU untuk GPU Nvidia memungkinkan {app_name} menyalin audio lebih cepat secara signifikan menggunakan CUDA. Untuk merek GPU lain akselerasi ini tidak akan berpengaruh. CUDA tidak diperlukan untuk menjalankan Whisper.cpp.\n"
 "\n"
-"Ini akan mengunduh dan menginstal PyTorch dengan dukungan CUDA (~8 GB). Buzz harus dimulai ulang setelah instalasi."
+"Ini akan mengunduh dan menginstal PyTorch dengan dukungan CUDA (~8 GB). {app_name} harus dimulai ulang setelah instalasi."
 
 #: buzz/widgets/cuda_installer_widget.py
 msgid "Install GPU Support"
@@ -845,9 +845,9 @@ msgid "Not Now"
 msgstr "Tidak Sekarang"
 
 #: buzz/widgets/cuda_installer_widget.py
-msgid "Installation complete! Restart Buzz to enable GPU acceleration."
+msgid "Installation complete! Restart {app_name} to enable GPU acceleration."
 msgstr ""
-"Instalasi selesai! Mulai ulang Buzz untuk mengaktifkan akselerasi GPU."
+"Instalasi selesai! Mulai ulang {app_name} untuk mengaktifkan akselerasi GPU."
 
 #: buzz/widgets/cuda_installer_widget.py buzz/widgets/about_dialog.py
 msgid "Close"
@@ -1014,8 +1014,8 @@ msgid "Plugin not available."
 msgstr "Plugin tidak tersedia."
 
 #: buzz/widgets/update_dialog.py
-msgid "A new version of Buzz is available!"
-msgstr "Buzz versi baru telah tersedia!"
+msgid "A new version of {app_name} is available!"
+msgstr "{app_name} versi baru telah tersedia!"
 
 #: buzz/widgets/update_dialog.py
 msgid "Current version:"

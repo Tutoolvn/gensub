@@ -154,7 +154,7 @@ def prepare_ctc(stage: Path) -> Path:
 def prepare_package(stage: Path, package: str) -> None:
     spec = importlib.util.find_spec(package)
     if spec is None or spec.origin is None:
-        raise SystemExit(f"Install {package} from uv.lock before building Buzz.")
+        raise SystemExit(f"Install {package} from uv.lock before building GenSub.")
     ignored = ["__pycache__"]
     if package == "nemo":
         ignored.append("cuda_graph_rnnt_greedy_decoding.py")
@@ -223,7 +223,7 @@ def main() -> None:
     build_whisper()
     os.environ["BUZZ_WINDOWS_CPU_INSTALLER"] = "1"
     os.environ.setdefault("PYINSTALLER_CONFIG_DIR", str(BUILD_DIR / "pyinstaller-cache"))
-    internal = ROOT / "dist" / "Buzz" / "_internal"
+    internal = ROOT / "dist" / "GenSub" / "_internal"
     with tempfile.TemporaryDirectory(prefix="sources-", dir=BUILD_DIR) as directory:
         stage = Path(directory)
         extension = prepare_ctc(stage)

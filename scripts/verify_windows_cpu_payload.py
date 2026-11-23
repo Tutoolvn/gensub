@@ -99,7 +99,7 @@ def audit_bundle(app: Path) -> dict:
     ct2_extensions = list((internal / "ctranslate2").glob("_ext*.pyd"))
     if len(ct2_extensions) != 1:
         raise SystemExit(f"Expected one CTranslate2 extension, found {ct2_extensions}")
-    pyz = CArchiveReader(str(app / "Buzz.exe")).open_embedded_archive("PYZ.pyz")
+    pyz = CArchiveReader(str(app / "GenSub.exe")).open_embedded_archive("PYZ.pyz")
     problems = []
     qt_media = Path("_internal/PyQt6/Qt6/plugins/multimedia/ffmpegmediaplugin.dll")
     for module in pyz.toc:

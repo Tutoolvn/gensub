@@ -261,7 +261,7 @@ class TestGetCudaEnvDir:
         monkeypatch.setenv("XDG_DATA_HOME", str(tmp_path))
         assert get_cuda_env_dir() == tmp_path / "buzz" / "cuda_env"
 
-    def test_falls_back_to_the_buzz_data_dir(self, monkeypatch):
+    def test_falls_back_to_the_gensub_data_dir(self, monkeypatch):
         # Never a shared site-packages: an uninstall has to be able to take the
         # multi-gigabyte install with it.
         monkeypatch.delenv("SNAP", raising=False)
@@ -269,11 +269,23 @@ class TestGetCudaEnvDir:
         monkeypatch.delenv("FLATPAK_ID", raising=False)
         from platformdirs import user_data_dir
 
-        assert get_cuda_root_dir() == Path(user_data_dir("Buzz"))
+        assert get_cuda_root_dir() == Path(user_data_dir("GenSub"))
         assert get_cuda_env_dir().name == "cuda_env"
 
 
 class TestGetCudaEnvSitePackages:
+    def test_ignores_cuda_installed_for_buzz(self, tmp_path, monkeypatch):
+        monkeypatch.setattr(sys, "platform", "win32")
+        monkeypatch.delenv("SNAP_NAME", raising=False)
+        monkeypatch.delenv("FLATPAK_ID", raising=False)
+        monkeypatch.setattr(
+            "buzz.cuda_manager.user_data_dir", lambda name: str(tmp_path / name)
+        )
+        buzz_site_packages = tmp_path / "Buzz" / "cuda_env" / "Lib" / "site-packages"
+        buzz_site_packages.mkdir(parents=True)
+
+        assert get_cuda_env_site_packages() is None
+
     def test_finds_posix_layout(self, tmp_path, monkeypatch):
         monkeypatch.setattr(sys, "platform", "linux")
         site_packages = tmp_path / "lib" / "python3.13" / "site-packages"
