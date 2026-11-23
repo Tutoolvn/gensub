@@ -37,7 +37,9 @@ Name: "english"; MessagesFile: "compiler:Default.isl"
 Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{cm:AdditionalIcons}"; Flags: unchecked
 
 [Files]
-Source: {#AppSourcePath}; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs; Excludes: "\_internal\torch\lib\*.lib"
+Source: {#AppSourcePath}; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs; Excludes: "\_internal\torch\lib\*.lib,\_internal\licenses\LICENSE,\_internal\licenses\THIRD_PARTY_NOTICES.md"
+Source: "dist\Buzz\_internal\licenses\LICENSE"; DestDir: "{app}"; Flags: ignoreversion
+Source: "dist\Buzz\_internal\licenses\THIRD_PARTY_NOTICES.md"; DestDir: "{app}"; Flags: ignoreversion
 ; Ship the OpenSSL pair next to Buzz.exe so a system OpenSSL on PATH can't shadow libcrypto
 ; while libssl is still loaded from the bundle (mismatched pair => "CRYPTO_calloc not found").
 Source: "dist\Buzz\_internal\libssl-3-x64.dll"; DestDir: "{app}"; Flags: ignoreversion skipifsourcedoesntexist

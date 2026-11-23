@@ -1,115 +1,63 @@
-[[简体中文](readme/README.zh_CN.md)] <- 点击查看中文页面。
+Dựa trên [Buzz](https://github.com/chidiwilliams/buzz) của Chidi Williams
 
-# Buzz
+# Gen✓Sub
 
-[Documentation](https://chidiwilliams.github.io/buzz/)
+**Gen✓Sub: giọng nói thành chữ và phụ đề, offline, miễn phí**
 
-Transcribe and translate audio offline on your personal computer. Powered by
-OpenAI's [Whisper](https://github.com/openai/whisper).
+Gen✓Sub chạy trên máy tính của bạn. Sau khi tải mô hình, bạn có thể chép lời tệp có sẵn hoặc ghi âm mà không cần Internet.
 
-![MIT License](https://img.shields.io/badge/license-MIT-green)
-[![CI](https://github.com/chidiwilliams/buzz/actions/workflows/ci.yml/badge.svg)](https://github.com/chidiwilliams/buzz/actions/workflows/ci.yml)
-[![codecov](https://codecov.io/github/chidiwilliams/buzz/branch/main/graph/badge.svg?token=YJSB8S2VEP)](https://codecov.io/github/chidiwilliams/buzz)
-![GitHub release (latest by date)](https://img.shields.io/github/v/release/chidiwilliams/buzz)
-[![Github all releases](https://img.shields.io/github/downloads/chidiwilliams/buzz/total.svg)](https://GitHub.com/chidiwilliams/buzz/releases/)
+- Chép lời từ tệp âm thanh, video hoặc micrô.
+- Xuất phụ đề SRT, VTT hoặc văn bản TXT.
+- Dịch lời nói sang tiếng Anh. Khi muốn phân biệt nhiều người trong bản chép lời, bật **Nhận diện người nói**.
+- Chọn giao diện tiếng Việt, Anh, Hindi, Indonesia, Bồ Đào Nha (Brasil) hoặc Tây Ban Nha.
 
-![Buzz](https://raw.githubusercontent.com/chidiwilliams/buzz/refs/heads/main/buzz/assets/buzz-banner.jpg)
+## Cài đặt trên Windows
 
-## Features
-- Transcribe audio and video files or Youtube links
-- Live realtime audio transcription from microphone
-  - Presentation window for easy accessibility during events and presentations
-- Speech separation before transcription for better accuracy on noisy audio
-- Speaker identification in transcribed media
-- Multiple whisper backend support
-  - CUDA acceleration support for Nvidia GPUs
-  - Apple Silicon support for Macs
-  - Vulkan acceleration support for Whisper.cpp on most GPUs, including integrated GPUs
-- Multiple Transformer model family support via Huggingface whisper type 
-- Export transcripts to TXT, SRT, and VTT
-- Advanced Transcription Viewer with search, playback controls, and speed adjustment
-- Keyboard shortcuts for efficient navigation
-- Watch folder for automatic transcription of new files
-- Command-Line Interface for scripting and automation
-- Plugin system with plugins like AI summary generation and automated transcript resizing
+Bạn cần Windows 10 hoặc 11 64-bit (x64). Khuyến nghị RAM từ 8 GB và vài GB dung lượng trống. Bản cài chỉ cần CPU.
 
-## Installation
+1. Mở trang GitHub của Gen✓Sub và chọn **Releases**. Mở bản phát hành mới nhất, kéo xuống **Assets** và tải tệp cài đặt có đuôi `.exe`.
+2. Mở tệp vừa tải. Nếu Windows SmartScreen hiện cảnh báo, hãy kiểm tra bạn đã tải từ mục **Releases** chính thức của Gen✓Sub, rồi bấm **Thêm thông tin** (*More info*) → **Vẫn chạy** (*Run anyway*).
+3. Làm theo hướng dẫn trên màn hình. Mở ứng dụng từ menu **Bắt đầu** (*Start*) và chọn ngôn ngữ giao diện.
+4. Thêm một tệp hoặc mở chức năng ghi âm để bắt đầu. Lần đầu chép lời, giữ kết nối Internet để tải mô hình mặc định, khoảng **1,62 GB**. Khi tải xong, bạn có thể dùng lại mô hình khi ngoại tuyến. Bạn có thể chọn mô hình nhỏ hơn để giảm dung lượng tải.
 
-### macOS
+## Ảnh chụp và kết quả quét
 
-Download the `.dmg` from the [SourceForge](https://sourceforge.net/projects/buzz-captions/files/).
+- Ảnh chụp màn hình sẽ được thêm tại `share/screenshots/gensub-vi.png`.
+- Liên kết kết quả quét bộ cài trên VirusTotal sẽ được thêm cùng bản phát hành.
 
-> **Intel Macs:** Buzz now requires Apple silicon. The last version to support
-> Intel Macs is **1.4.5**.
+## Ủng hộ
 
-### Windows
+- Liên kết GitHub Sponsors sẽ được bổ sung.
+- Mã QR ủng hộ sẽ được bổ sung tại `share/sponsors/gensub-qr.png`.
 
-Get the installation files from the [SourceForge](https://sourceforge.net/projects/buzz-captions/files/).
+## Giấy phép và ghi nguồn
 
-App is not signed, you will get a warning when you install it. Select `More info` -> `Run anyway`.
+Buzz và các sửa đổi Gen✓Sub trong kho này dùng giấy phép MIT. Bản phân phối ứng dụng đi kèm PyQt6 chịu GPL v3. Xem [LICENSE](LICENSE), [thông báo giấy phép bên thứ ba](THIRD_PARTY_NOTICES.md) và [README gốc của Buzz](README.buzz.md).
 
-### Linux
+## English
 
-Buzz is available as a [Flatpak](https://flathub.org/apps/io.github.chidiwilliams.Buzz), [Snap](https://snapcraft.io/buzz) or [Appimage](https://sourceforge.net/projects/buzz-captions/files/). 
+Gen✓Sub turns speech into text and subtitles on your computer. It is free and works offline for local files and microphone recordings once the model is downloaded.
 
-To install flatpak, run:
-```shell
-flatpak install flathub io.github.chidiwilliams.Buzz
-```
+- Transcribe audio or video files and record from a microphone.
+- Export SRT or VTT subtitles and plain text (TXT).
+- Translate speech into English and identify speakers in transcripts.
+- Use the interface in Vietnamese, English, Hindi, Indonesian, Brazilian Portuguese or Spanish.
 
-[![Download on Flathub](https://flathub.org/api/badge?svg&locale=en)](https://flathub.org/en/apps/io.github.chidiwilliams.Buzz)
+### Install on Windows
 
-To install snap, run:
-```shell
-sudo apt-get install libportaudio2 libcanberra-gtk-module libcanberra-gtk3-module
-sudo snap install buzz
-```
+Use 64-bit Windows 10 or 11 (x64). We recommend at least 8 GB of RAM and several GB of free storage. The app runs on the CPU.
 
-[![Get it from the Snap Store](https://snapcraft.io/static/images/badges/en/snap-store-black.svg)](https://snapcraft.io/buzz)
+1. On the Gen✓Sub GitHub page, open **Releases**, select the latest release and download the `.exe` installer under **Assets**.
+2. Open the installer. If Windows SmartScreen displays a warning, confirm you downloaded the file from the official Gen✓Sub release, then choose **More info** → **Run anyway**.
+3. Follow the setup prompts. Open the app from the **Start** menu and choose your interface language.
+4. Add a file or start a recording. Keep your Internet connection on while the default transcription model downloads on first use, about **1.62 GB**. You can then reuse it offline or choose a smaller model to reduce the download size.
 
-### PyPI
+### Screenshots, scan results and support
 
-Install [ffmpeg](https://www.ffmpeg.org/download.html)
+- The screenshot will be added at `share/screenshots/gensub-en.png`.
+- The VirusTotal installer scan link will be added with the release.
+- The GitHub Sponsors link and QR code will be added. The QR code path is `share/sponsors/gensub-qr.png`.
 
-Ensure you use Python 3.12 environment.
+### Licenses and credits
 
-Install Buzz
-
-```shell
-pip install buzz-captions
-python -m buzz
-```
-
-**GPU support for PyPI**
-
-To have GPU support for Nvidia GPUs on Windows, for PyPI installed version ensure, CUDA support for [torch](https://pytorch.org/get-started/locally/) 
-
-```
-pip3 install -U torch==2.8.0+cu129 torchaudio==2.8.0+cu129 --index-url https://download.pytorch.org/whl/cu129
-pip3 install nvidia-cublas-cu12==12.9.1.4 nvidia-cuda-cupti-cu12==12.9.79 nvidia-cuda-runtime-cu12==12.9.79 --extra-index-url https://pypi.nvidia.com
-```
-
-### Latest development version
-
-For info on how to get latest development version with latest features and bug fixes see [FAQ](https://chidiwilliams.github.io/buzz/docs/faq#9-where-can-i-get-latest-development-version).
-
-### Nvidia CUDA GPU acceleration
-
-If you are on Buzz version `1.4.6` (once it is released) or later and have a Nvidia GPU, go to `Help -> About Buzz` and install CUDA Acceleration.
-
-### Support Buzz
-
-You can help the Buzz by starring 🌟 the repo and sharing it with your friends.
-
-### Screenshots
-
-<div style="display: flex; flex-wrap: wrap;">
-    <img alt="File import" src="https://github.com/chidiwilliams/buzz/raw/main/share/screenshots/buzz-1-import.png" style="max-width: 18%; margin-right: 1%;" />
-    <img alt="Main screen" src="https://github.com/chidiwilliams/buzz/raw/main/share/screenshots/buzz-2-main_screen.png" style="max-width: 18%; margin-right: 1%; height:auto;" />
-    <img alt="Preferences" src="https://github.com/chidiwilliams/buzz/raw/main/share/screenshots/buzz-3-preferences.png" style="max-width: 18%; margin-right: 1%; height:auto;" />
-    <img alt="Model preferences" src="https://github.com/chidiwilliams/buzz/raw/main/share/screenshots/buzz-3.2-model-preferences.png" style="max-width: 18%; margin-right: 1%; height:auto;" />
-    <img alt="Transcript" src="https://github.com/chidiwilliams/buzz/raw/main/share/screenshots/buzz-4-transcript.png" style="max-width: 18%; margin-right: 1%; height:auto;" />
-    <img alt="Live recording" src="https://github.com/chidiwilliams/buzz/raw/main/share/screenshots/buzz-5-live_recording.png" style="max-width: 18%; margin-right: 1%; height:auto;" />
-    <img alt="Resize" src="https://github.com/chidiwilliams/buzz/raw/main/share/screenshots/buzz-6-resize.png" style="max-width: 18%;" />
-</div>
-
+Gen✓Sub is based on Buzz by Chidi Williams. Buzz and this repository's Gen✓Sub changes are MIT-licensed. The application distribution with PyQt6 is subject to GPL v3. See the [MIT license](LICENSE), the [third-party notices](THIRD_PARTY_NOTICES.md) and the [original Buzz README](README.buzz.md).

@@ -16,12 +16,9 @@ Options:
   -t, --task <task>              The task to perform. Allowed: translate,
                                  transcribe. Default: transcribe.
   -m, --model-type <model-type>  Model type. Allowed: whisper, whispercpp,
-                                 huggingface, fasterwhisper, openaiapi. Default:
-                                 whisper.
+                                 huggingface, fasterwhisper, openaiapi.
   -s, --model-size <model-size>  Model size. Use only when --model-type is
-                                 whisper, whispercpp, or fasterwhisper. Allowed:
-                                 tiny, base, small, medium, large. Default:
-                                 tiny.
+                                 whisper, whispercpp, or fasterwhisper.
   --hfid <id>                    Hugging Face model ID. Use only when
                                  --model-type is huggingface. Example:
                                  "openai/whisper-tiny"
@@ -85,6 +82,13 @@ Options:
 Arguments:
   files or urls                  Input file paths or urls.
 ```
+
+Without model options, `buzz add` uses the saved file-transcription model if
+available. On a new Windows profile, it uses Faster Whisper `large-v3-turbo`
+for transcription and Faster Whisper `small` for `--task translate`.
+When you pass a model option, the CLI fills in omitted model type and size with
+`whisper` and `tiny` respectively. Pass both `--model-type` and `--model-size`
+to select a specific Whisper model.
 
 **Examples**:
 

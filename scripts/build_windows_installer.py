@@ -4,26 +4,20 @@ Use 64-bit Python 3.13 and initialize the submodules with
 `git submodule update --init --recursive`. Install Visual Studio Build Tools
 with the Desktop development with C++ workload and Windows SDK, then open
 an x64 Native Tools command prompt. Add Inno Setup's ISCC.exe directory
-to PATH. Set BUZZ_CPU_FFMPEG_DIR to the directory containing a matching pair
-of standalone Windows x64 FFmpeg and FFprobe binaries without CUDA.
-For example, build FFmpeg n8.1 with MinGW-w64, GNU Make, and the static
-LAME, zlib, x264, Opus and dav1d development libraries on the compiler
-and pkg-config search paths:
-    ./configure --target-os=mingw32 --arch=x86_64 --disable-autodetect \
-        --disable-hwaccels --disable-ffplay --disable-shared --enable-static \
-        --enable-libmp3lame --enable-zlib --enable-schannel --enable-gpl \
-        --enable-libx264 --enable-libopus --enable-libdav1d --pkg-config-flags=--static
-    make -j8 ffmpeg.exe ffprobe.exe
-Use --disable-x86asm if NASM is unavailable. Point BUZZ_CPU_FFMPEG_DIR
-at that build directory. Run the installer build from the repository root:
+to PATH. From the repository root, install the locked build dependencies.
     uv sync --locked --group build --no-install-project --no-install-package ctranslate2
+
+From MSYS2 UCRT64, build the LGPL CPU media binaries and their source receipt.
+    uv run --no-sync bash scripts/build_windows_cpu_ffmpeg.sh
+
+Back in the x64 Native Tools prompt, set BUZZ_CPU_FFMPEG_DIR to
+`build/windows-cpu/media/ffmpeg-8.1` under the repository root. Verify the
+pair against its source receipt, then build the installer from the root.
+    uv run --no-sync python scripts/build_windows_installer.py --check-ffmpeg
     uv run --no-sync python scripts/build_windows_installer.py
 
 CMake and the Python dependencies come from uv.lock. This script builds and
 installs the separately pinned CPU CTranslate2 4.9.0+buzzcpu wheel from source.
-From MSYS2 UCRT64 after sync, run
-`uv run --no-sync bash scripts/build_windows_cpu_ffmpeg.sh` to build the CPU
-media binaries into `build/windows-cpu/media/ffmpeg-8.1`, as used on CI.
 To use Zig 0.17.1, put Ninja on PATH and set CMAKE_GENERATOR=Ninja. Set
 CMAKE_TOOLCHAIN_FILE to an absolute path to a file containing:
 
@@ -67,6 +61,7 @@ from build_ctc_forced_aligner import (
     ALIGNER_DIR, DIARIZATION_DIR, apply_patches, build as build_ctc,
 )
 from build_windows_cpu_wheels import build_ctranslate2, build_editdistance, fetch_verified, run, sha256
+from collect_windows_cpu_ffmpeg_sources import verified_lgpl_receipt
 from verify_windows_cpu_payload import audit_bundle
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -172,27 +167,23 @@ def prepare_package(stage: Path, package: str) -> None:
 
 
 def ffmpeg_binaries(directory: Path) -> tuple[Path, Path]:
+    try:
+        receipt = verified_lgpl_receipt(directory)
+    except (OSError, ValueError, subprocess.CalledProcessError) as exc:
+        raise SystemExit(f"FFmpeg release verification failed: {exc}") from exc
     pair = (directory / "ffmpeg.exe", directory / "ffprobe.exe")
-    configurations = []
     forbidden = re.compile(r"cuda|cuvid|nvenc|nvdec|ffnvcodec|nvidia|libnpp", re.IGNORECASE)
-    for binary in pair:
-        if not binary.is_file():
-            raise SystemExit(f"Missing CPU media binary: {binary}")
-        output = subprocess.check_output([str(binary), "-hide_banner", "-buildconf"], text=True)
-        flags = [line.strip() for line in output.splitlines() if line.lstrip().startswith("--")]
-        if not flags or any(
-            flag.startswith("--enable-") and forbidden.search(flag) for flag in flags
-        ):
-            raise SystemExit(f"CUDA was enabled or build configuration is missing: {binary}")
-        configurations.append(flags)
-    if configurations[0] != configurations[1]:
-        raise SystemExit("FFmpeg and FFprobe must come from the same CPU build.")
+    if any(flag.startswith("--enable-") and forbidden.search(flag)
+           for flag in receipt["build_configuration"]):
+        raise SystemExit("CUDA was enabled in the FFmpeg/FFprobe build.")
     for option in ("-hwaccels", "-encoders", "-decoders", "-filters"):
         output = subprocess.check_output([str(pair[0]), "-hide_banner", option], text=True)
         if forbidden.search(output):
             raise SystemExit(f"CUDA capability listed by {pair[0]} {option}")
         if option == "-encoders":
-            missing = [codec for codec in ("libx264", "libopus") if not re.search(rf"\b{codec}\b", output)]
+            missing = []
+            if not re.search(r"\blibopus\b", output):
+                missing.append("libopus")
             if not re.search(r"\b(?:libmp3lame|libshine)\b", output):
                 missing.append("MP3")
             if missing:
@@ -200,13 +191,14 @@ def ffmpeg_binaries(directory: Path) -> tuple[Path, Path]:
         if option == "-decoders" and not re.search(r"\b(?:libdav1d|libaom-av1)\b", output):
             raise SystemExit("FFmpeg needs a software AV1 decoder for video playback.")
     for binary in pair:
-        print(f"Verified CPU media binary {binary} SHA-256 {sha256(binary)}", flush=True)
+        print(f"Verified CPU media binary {binary} SHA-256 {receipt['binaries'][binary.name]}", flush=True)
     return pair
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("--check-ffmpeg", action="store_true", help="Verify the CPU FFmpeg/FFprobe pair and exit")
+    parser.add_argument("--check-ffmpeg", action="store_true",
+                        help="Verify the CPU FFmpeg/FFprobe pair against its LGPL source receipt and exit")
     args = parser.parse_args()
     if sys.platform != "win32":
         raise SystemExit("The installer build requires Windows.")
