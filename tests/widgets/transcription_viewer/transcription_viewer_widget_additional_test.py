@@ -259,23 +259,47 @@ class TestTranscriptionViewerWidgetAdditional:
         viewer.close()
 
     def test_minimum_width_fits_visible_controls(self, qtbot: QtBot, transcription, transcription_service, shortcuts):
-        """Narrowing the window must not crop the playback controls row"""
+        transcription.name = "A long recording title " * 12
         widget = TranscriptionViewerWidget(
             transcription, transcription_service, shortcuts
         )
         qtbot.add_widget(widget)
         widget.show()
 
-        widget.loop_controls_frame.show()
+        widget.hide_loop_controls()
+        qtbot.waitUntil(lambda: widget.minimumWidth() == widget.MINIMUM_WIDTH)
+        widget.resize(widget.MINIMUM_WIDTH, 700)
+
+        assert "…" in widget.title_label.text()
+        assert widget.title_label.accessibleName() == transcription.name.strip()
+
+        for container, controls in (
+            (widget.review_header, (
+                widget.header_search_box, widget.translate_btn,
+                widget.export_btn, widget.review_options_button,
+            )),
+            (widget.player_bar, (
+                widget.prev_segment_button, widget.play_toggle_button,
+                widget.next_segment_button, widget.waveform_bar, widget.player_speed_combo,
+            )),
+        ):
+            for control in controls:
+                assert control.isVisible()
+                bounds = control.rect().translated(control.mapTo(container, control.rect().topLeft()))
+                assert container.rect().contains(bounds)
+
+        widget.show_loop_controls()
+        margins = widget.layout().contentsMargins()
+        loop_minimum = widget.loop_controls_frame.minimumSizeHint().width()
         qtbot.waitUntil(
-            lambda: widget.minimumWidth() >= widget.loop_controls_frame.minimumSizeHint().width()
+            lambda: widget.minimumWidth() >= loop_minimum + margins.left() + margins.right()
         )
         widget.resize(widget.MINIMUM_WIDTH, widget.height())
         qtbot.waitUntil(
-            lambda: widget.loop_controls_frame.width() >= widget.loop_controls_frame.minimumSizeHint().width()
+            lambda: widget.loop_controls_frame.width() >= loop_minimum
         )
 
-        widget.loop_controls_frame.hide()
+        widget.hide_loop_controls()
         qtbot.waitUntil(lambda: widget.minimumWidth() == widget.MINIMUM_WIDTH)
 
         widget.close()
@@ -1515,19 +1539,20 @@ class TestTranscriptionViewerWidgetAdditional:
         widget.close()
 
     def test_on_segment_selected(self, qtbot: QtBot, transcription, transcription_service, shortcuts):
-        """on_segment_selected stores the segment and shows its text."""
+        """Selecting a card marks its row and seeks to its start."""
         widget = TranscriptionViewerWidget(transcription, transcription_service, shortcuts)
         qtbot.add_widget(widget)
         widget.show()
-
-        record = widget.table_widget.model().record(0)
-        widget.on_segment_selected(record)
-
-        # The highlight path may re-emit selection with a fresh QSqlRecord, so
-        # compare by id value rather than object identity.
+        widget.on_loop_toggle_changed(False)
+        table = widget.table_widget
+        record = table.model().record(1)
+        index = table.model().index(1, Column.TEXT.value)
+        with patch.object(widget.current_media_player, "set_position") as seek:
+            qtbot.mouseClick(table.viewport(), Qt.MouseButton.LeftButton, pos=table.visualRect(index).center())
+            seek.assert_called_once_with(record.value("start_time"))
         assert widget.currently_selected_segment.value("id") == record.value("id")
-        assert not widget.current_segment_frame.isHidden()
-        assert widget.current_segment_text.text() == record.value("text")
+        assert table.card_delegate.active_row == 1
+        assert index.data() == record.value("text")
 
         widget.close()
 

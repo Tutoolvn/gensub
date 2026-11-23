@@ -5,18 +5,21 @@ from unittest.mock import MagicMock, patch
 import pytest
 from pytestqt.qtbot import QtBot
 from PyQt6.QtCore import QSignalBlocker, Qt
-from PyQt6.QtWidgets import QAbstractItemView, QFrame, QTextEdit
+from PyQt6.QtGui import QColor
+from PyQt6.QtWidgets import QAbstractItemView, QTextEdit
 
 from buzz.locale import _
 from buzz.db.entity.transcription import Transcription
 from buzz.db.entity.transcription_segment import TranscriptionSegment
 from buzz.model_loader import ModelType, WhisperModelSize
 from buzz.transcriber.transcriber import Segment, Task
+from buzz.widgets.theme import COLORS
 from buzz.widgets.transcription_viewer.transcription_view_mode_tool_button import (
     TranscriptionViewModeToolButton,
     ViewMode
 )
 from buzz.widgets.transcription_viewer.transcription_segments_editor_widget import (
+    Column,
     TranscriptionSegmentsEditorWidget,
 )
 from buzz.widgets.transcription_viewer.transcription_viewer_widget import (
@@ -861,27 +864,21 @@ class TestTranscriptionViewerWidget:
     def test_current_segment_display_improvements(
             self, qtbot: QtBot, transcription, transcription_service, shortcuts
     ):
-        """Test the improvements made to current segment display"""
+        """Playback highlights the matching segment in the transcript list."""
         widget = TranscriptionViewerWidget(
             transcription, transcription_service, shortcuts
         )
         qtbot.add_widget(widget)
+        widget.show()
+        table = widget.table_widget
+        assert table.isVisible() and table.card_mode
 
-        # Test that current segment frame has no frame border
-        assert widget.current_segment_frame.frameStyle() == QFrame.Shape.NoFrame
-
-        # Test that current segment text is centered (no header label anymore)
-        alignment = widget.current_segment_text.alignment()
-        assert alignment & Qt.AlignmentFlag.AlignHCenter
-        assert alignment & Qt.AlignmentFlag.AlignTop
-
-        # Test that current segment text has appropriate styling
-        assert "color: #666" in widget.current_segment_text.styleSheet()
-        assert "line-height: 1.2" in widget.current_segment_text.styleSheet()
-
-        # Test that scroll area is properly set up
-        assert hasattr(widget, 'current_segment_scroll_area')
-        assert widget.current_segment_scroll_area.widget() == widget.current_segment_text
+        for position, row, text in [(100, 0, "Bien"), (299, 1, "venue dans")]:
+            widget.on_audio_player_position_ms_changed(position)
+            assert table.card_delegate.active_row == row
+            index = table.model().index(row, Column.TEXT.value)
+            assert index.data() == text
+            assert table.viewport().rect().contains(table.visualRect(index).center())
 
         widget.close()
 
@@ -968,36 +965,22 @@ class TestTranscriptionViewerWidget:
     def test_layout_optimizations(
             self, qtbot: QtBot, transcription, transcription_service, shortcuts
     ):
-        """Test that layout optimizations are properly applied"""
+        """The transcript sits between the header and player, beside the speakers."""
         widget = TranscriptionViewerWidget(
             transcription, transcription_service, shortcuts
         )
         qtbot.add_widget(widget)
+        widget.table_widget.assign_speaker_to_rows([0], "Host")
+        widget.show()
 
-        # Test that main layout has proper structure
-        # Table widget should be in the media_splitter (not directly in main layout)
-        main_layout = widget.layout()
-
-        # Find the media_splitter in the layout
-        splitter_index = None
-        for i in range(main_layout.count()):
-            if main_layout.itemAt(i).widget() == widget.media_splitter:
-                splitter_index = i
-                break
-
-        assert splitter_index is not None, "Media splitter should be in main layout"
-
-        # Verify table_widget is inside the splitter
-        assert widget.media_splitter.indexOf(widget.table_widget) != -1, "Table widget should be in media splitter"
-
-        # Test that current segment frame has minimal stretch
-        current_segment_index = None
-        for i in range(main_layout.count()):
-            if main_layout.itemAt(i).widget() == widget.current_segment_frame:
-                current_segment_index = i
-                break
-
-        assert current_segment_index is not None, "Current segment frame should be in main layout"
+        assert widget.media_splitter.indexOf(widget.table_widget) >= 0
+        assert widget.media_splitter.indexOf(widget.media_player_stack) >= 0
+        list_top = widget.media_splitter.mapTo(widget, widget.media_splitter.rect().topLeft())
+        list_bottom = widget.media_splitter.mapTo(widget, widget.media_splitter.rect().bottomRight())
+        assert widget.review_header.geometry().bottom() < list_top.y()
+        assert list_bottom.y() < widget.player_bar.geometry().top()
+        assert widget.speakers_panel.isVisible()
+        assert widget.speakers_panel.geometry().left() > list_bottom.x()
 
         widget.close()
 
@@ -1149,33 +1132,35 @@ class TestTranscriptionViewerWidget:
     def test_current_segment_display_styling(
             self, qtbot: QtBot, transcription, transcription_service, shortcuts
     ):
-        """Test that current segment display has proper styling and constraints"""
+        """Only the active card gets the playback background and accent."""
         widget = TranscriptionViewerWidget(
             transcription, transcription_service, shortcuts
         )
         qtbot.add_widget(widget)
+        widget.show()
+        widget.set_preview_playback_state(299)
+        table = widget.table_widget
+        delegate = table.card_delegate
+        assert delegate.active_row == 1
+        assert delegate.is_playing
 
-        # Test that current segment frame exists and has proper styling
-        assert hasattr(widget, 'current_segment_frame')
-        assert hasattr(widget, 'current_segment_text')
-        assert hasattr(widget, 'current_segment_scroll_area')
+        viewport = table.viewport().grab()
+        image = viewport.toImage()
+        scale = viewport.devicePixelRatio()
+        for row, accent, background in [
+            (0, "white", "white"),
+            (1, "active_segment_bar", "active_segment_bg"),
+        ]:
+            cell = table.visualRect(table.model().index(row, Column.TEXT.value))
+            accent_x = cell.left() + delegate.PAD_X + 1
+            background_x = cell.center().x()
+            y = round((cell.bottom() - delegate.PAD_Y - 8) * scale)
+            assert image.pixelColor(round(accent_x * scale), y) == QColor(COLORS[accent])
+            assert image.pixelColor(round(background_x * scale), y) == QColor(COLORS[background])
 
-        # Test frame styling
-        assert widget.current_segment_frame.frameStyle() == QFrame.Shape.NoFrame
-
-        # Test text styling
-        stylesheet = widget.current_segment_text.styleSheet()
-        assert "color: #666" in stylesheet
-        assert "line-height: 1.2" in stylesheet
-        assert "margin: 0" in stylesheet
-        assert "padding: 4px" in stylesheet
-
-        # Test text alignment
-        assert widget.current_segment_text.alignment() & Qt.AlignmentFlag.AlignHCenter
-        assert widget.current_segment_text.alignment() & Qt.AlignmentFlag.AlignTop
-
-        # Test scroll area setup
-        assert widget.current_segment_scroll_area.widget() == widget.current_segment_text
+        widget.set_preview_playback_state(299, playing=False)
+        assert delegate.active_row == 1
+        assert not delegate.is_playing
 
         widget.close()
 
@@ -1624,19 +1609,26 @@ class TestTranscriptionViewerWidget:
     def test_toolbar_creation_exists(
             self, qtbot: QtBot, transcription, transcription_service, shortcuts
     ):
-        """Test that toolbar creation exists"""
-        widget = TranscriptionViewerWidget(
-            transcription, transcription_service, shortcuts
-        )
-        qtbot.add_widget(widget)
+        """The review header exposes working search, translation and export controls."""
+        with patch.object(TranscriptionViewerWidget, "on_translate_button_clicked") as translate:
+            widget = TranscriptionViewerWidget(
+                transcription, transcription_service, shortcuts
+            )
+            qtbot.add_widget(widget)
+            widget.show()
+            qtbot.mouseClick(widget.translate_btn, Qt.MouseButton.LeftButton)
+            translate.assert_called_once()
 
-        # Test toolbar
-        assert hasattr(widget, 'layout')
-        layout = widget.layout()
-        assert layout is not None
+        assert widget.header_search_box.isVisible()
+        widget.header_search_box.setText("venue")
+        assert widget.table_widget.isRowHidden(0)
+        assert not widget.table_widget.isRowHidden(1)
 
-        # Test that toolbar is added to layout
-        menu_bar = layout.menuBar()
-        assert menu_bar is not None
+        assert widget.export_btn.isVisible()
+        menu = widget.export_btn.menu()
+        assert menu is widget.export_transcription_menu
+        assert {action.text().split(" - ")[0] for action in menu.actions() if action.isVisible()} >= {
+            "SRT", "VTT", "TXT"
+        }
 
         widget.close()

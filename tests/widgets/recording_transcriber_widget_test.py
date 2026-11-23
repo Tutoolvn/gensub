@@ -1,7 +1,6 @@
 import os
 import time
 import pytest
-import platform
 
 import tempfile
 
@@ -12,6 +11,7 @@ from PyQt6.QtWidgets import QColorDialog
 from PyQt6.QtGui import QColor
 
 from buzz.locale import _, get_active_ui_locale, load_ui_translation, select_initial_ui_locale
+from buzz.model_loader import ModelType, TranscriptionModel, WhisperModelSize
 from buzz.settings.recording_transcriber_mode import RecordingTranscriberMode
 from buzz.widgets.recording_transcriber_widget import RecordingTranscriberWidget
 from buzz.widgets.presentation_window import PresentationWindow
@@ -101,84 +101,51 @@ class TestRecordingTranscriberWidget:
 
             widget.close()
 
-    @pytest.mark.skipif(
-        platform.system() == "Darwin" and platform.mac_ver()[0].startswith('13.'),
-        reason="Does not pick up mock sound device")
-    def test_should_transcribe(self, qtbot):
-        with (patch(
-                  "buzz.transcriber.recording_transcriber.RecordingTranscriber.get_device_sample_rate",
-                  return_value=16_000)):
-
-            widget = RecordingTranscriberWidget(
-                custom_sounddevice=MockSoundDevice()
-            )
-            widget.device_sample_rate = 16_000
-            qtbot.add_widget(widget)
-
-            assert len(widget.transcription_text_box.toPlainText()) == 0
-
-            def assert_text_box_contains_text():
-                assert len(widget.transcription_text_box.toPlainText()) > 0
-
-            widget.record_button.click()
-            qtbot.wait_until(callback=assert_text_box_contains_text, timeout=60 * 1000)
-
-            with qtbot.wait_signal(widget.transcription_stopped, timeout=60 * 1000):
-                widget.stop_recording()
-
-            assert len(widget.transcription_text_box.toPlainText()) > 0
-            widget.close()
-
-    @pytest.mark.skipif(
-        platform.system() == "Darwin" and platform.mac_ver()[0].startswith('13.'),
-        reason="Does not pick up mock sound device")
-    def test_should_transcribe_and_export(self, qtbot):
+    @pytest.fixture()
+    def recording_widget(self, qtbot, monkeypatch, tmp_path):
         settings = Settings()
+        settings.settings = QSettings(str(tmp_path / "recording.ini"), QSettings.Format.IniFormat)
+        # Exercise real recognition on the French mock stream with a small model.
         settings.set_value(
-            Settings.Key.RECORDING_TRANSCRIBER_EXPORT_FOLDER,
-            tempfile.gettempdir(),
+            Settings.Key.RECORDING_TRANSCRIBER_MODEL,
+            TranscriptionModel(model_type=ModelType.WHISPER, whisper_model_size=WhisperModelSize.TINY),
         )
+        settings.set_value(Settings.Key.RECORDING_TRANSCRIBER_LANGUAGE, "fr")
+        settings.set_value(Settings.Key.RECORDING_TRANSCRIBER_EXPORT_FOLDER, str(tmp_path))
+        monkeypatch.setattr(
+            "buzz.widgets.recording_transcriber_widget.Settings",
+            MagicMock(return_value=settings, Key=Settings.Key),
+        )
+        monkeypatch.setattr(
+            "buzz.transcriber.recording_transcriber.RecordingTranscriber.get_device_sample_rate",
+            lambda device: 16_000,
+        )
+        # Keep the amplitude listener on the stream stub from conftest.
+        widget = RecordingTranscriberWidget(custom_sounddevice=MockSoundDevice())
+        qtbot.add_widget(widget)
+        return widget
 
-        try:
-            os.remove(os.path.join(tempfile.gettempdir(), 'mock-export-file.txt'))
-        except FileNotFoundError:
-            pass
+    @staticmethod
+    def record_until_transcribed(qtbot, widget):
+        assert widget.transcription_text_box.toPlainText() == ""
+        widget.record_button.click()
+        qtbot.waitUntil(lambda: bool(widget.transcription_text_box.toPlainText()), timeout=60_000)
+        with qtbot.waitSignal(widget.transcription_stopped, timeout=60_000):
+            widget.stop_recording()
+        assert widget.transcription_text_box.toPlainText().strip()
 
-        with (patch(
-                  "buzz.transcriber.recording_transcriber.RecordingTranscriber.get_device_sample_rate",
-                  return_value=16_000),
-              patch(
-                  'buzz.settings.settings.Settings.get_default_export_file_template',
-                  return_value='mock-export-file'),
-              patch("sounddevice.query_devices", side_effect=MockSoundDevice().query_devices),
-              patch("sounddevice.check_input_settings", side_effect=MockSoundDevice().check_input_settings),
-              patch("sounddevice.InputStream", side_effect=MockSoundDevice().InputStream)):
+    def test_should_transcribe(self, qtbot, recording_widget):
+        self.record_until_transcribed(qtbot, recording_widget)
+        recording_widget.close()
 
-            widget = RecordingTranscriberWidget(
-                custom_sounddevice=MockSoundDevice()
-            )
-            widget.device_sample_rate = 16_000
-            widget.export_enabled = True
-            qtbot.add_widget(widget)
-
-            assert len(widget.transcription_text_box.toPlainText()) == 0
-
-            def assert_text_box_contains_text():
-                assert len(widget.transcription_text_box.toPlainText()) > 0
-
-            widget.record_button.click()
-            qtbot.wait_until(callback=assert_text_box_contains_text, timeout=60 * 1000)
-
-            with qtbot.wait_signal(widget.transcription_stopped, timeout=60 * 1000):
-                widget.stop_recording()
-
-            assert len(widget.transcription_text_box.toPlainText()) > 0
-
-            with open(widget.transcript_export_file, 'r') as file:
-                contents = file.read()
-                assert len(contents) > 0
-
-            widget.close()
+    def test_should_transcribe_and_export(self, qtbot, recording_widget, tmp_path):
+        recording_widget.export_enabled = True
+        self.record_until_transcribed(qtbot, recording_widget)
+        exported, = tmp_path.glob("*.txt")
+        assert exported.read_text(encoding="utf-8").strip() == (
+            recording_widget.transcription_text_box.toPlainText().strip()
+        )
+        recording_widget.close()
 
     @pytest.mark.timeout(60)
     def test_on_next_transcription_append_above(self, qtbot: QtBot):

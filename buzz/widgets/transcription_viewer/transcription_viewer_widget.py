@@ -1,6 +1,7 @@
 import logging
 import os
 import platform
+from html import escape
 from typing import Optional
 from uuid import UUID
 
@@ -144,6 +145,34 @@ class SpeakerFilterButton(QPushButton):
         )
         count_lbl.setAttribute(Qt.WidgetAttribute.WA_TransparentForMouseEvents)
         layout.addWidget(count_lbl)
+
+
+class ReviewHeaderLabel(QLabel):
+    def __init__(
+        self, text: str, elide_mode: Qt.TextElideMode, parent: QWidget
+    ) -> None:
+        super().__init__(parent)
+        self._elide_mode = elide_mode
+        self.setTextFormat(Qt.TextFormat.PlainText)
+        self.setSizePolicy(QSizePolicy.Policy.Ignored, QSizePolicy.Policy.Preferred)
+        self.set_full_text(text)
+
+    def set_full_text(self, text: str) -> None:
+        self._full_text = text
+        self.setAccessibleName(text)
+        self.setToolTip(f"<qt>{escape(text)}</qt>")
+        self._update_visible_text()
+
+    def _update_visible_text(self) -> None:
+        self.setText(
+            self.fontMetrics().elidedText(
+                self._full_text, self._elide_mode, self.contentsRect().width()
+            )
+        )
+
+    def resizeEvent(self, event) -> None:
+        super().resizeEvent(event)
+        self._update_visible_text()
 
 
 class TranscriptionViewerWidget(QWidget):
@@ -532,8 +561,9 @@ class TranscriptionViewerWidget(QWidget):
         info_col.setContentsMargins(0, 0, 0, 0)
         info_col.setSpacing(6)
 
-        display_title = self._resolve_display_title()
-        self.title_label = QLabel(display_title, header)
+        self.title_label = ReviewHeaderLabel(
+            self._resolve_display_title(), Qt.TextElideMode.ElideMiddle, header
+        )
         self.title_label.setObjectName("reviewTitle")
         info_col.addWidget(self.title_label)
 
@@ -547,10 +577,11 @@ class TranscriptionViewerWidget(QWidget):
         media_icon.setPixmap(svg_pixmap(media_icon_name, COLORS["muted"], 16))
         meta_row.addWidget(media_icon)
 
-        self.meta_label = QLabel(self._build_meta_text(), header)
+        self.meta_label = ReviewHeaderLabel(
+            self._build_meta_text(), Qt.TextElideMode.ElideRight, header
+        )
         self.meta_label.setObjectName("reviewMeta")
-        meta_row.addWidget(self.meta_label)
-        meta_row.addStretch(1)
+        meta_row.addWidget(self.meta_label, 1)
         info_col.addLayout(meta_row)
 
         title_row.addLayout(info_col, 1)
@@ -871,7 +902,7 @@ class TranscriptionViewerWidget(QWidget):
             if hasattr(self, "waveform_bar"):
                 self.waveform_bar.set_duration_ms(duration_ms)
             if hasattr(self, "meta_label"):
-                self.meta_label.setText(self._build_meta_text())
+                self.meta_label.set_full_text(self._build_meta_text())
             pos = self.current_media_player.position_ms if self.current_media_player else 0
             self._update_player_time_label(pos, duration_ms)
 
