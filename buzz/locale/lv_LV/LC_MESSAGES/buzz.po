@@ -2177,3 +2177,122 @@ msgid ""
 msgstr ""
 "Runas atdalīšana neizdevās! Pārbaudiet interneta savienojumu — iespējams, "
 "jālejupielādē modelis."
+
+#: buzz/widgets/transcriber/file_transcriber_widget.py
+msgid "Choose a model or enter its Hugging Face ID."
+msgstr ""
+
+#: buzz/widgets/transcriber/file_transcriber_widget.py
+msgid "Edit model"
+msgstr ""
+
+#: buzz/widgets/empty_state_widget.py:1
+msgid "Advanced options"
+msgstr ""
+
+#: buzz/widgets/empty_state_widget.py:1
+msgid "Drag and drop audio or video files here to get started"
+msgstr ""
+
+#: buzz/widgets/empty_state_widget.py:1
+msgid "Transcribe audio and video easily"
+msgstr ""
+
+#: buzz/widgets/empty_state_widget.py:1
+msgid "File:"
+msgstr ""
+
+#: buzz/widgets/empty_state_widget.py:1
+msgid "Files:"
+msgstr ""
+
+#: buzz/widgets/empty_state_widget.py:1
+msgid "Record audio from microphone"
+msgstr ""
+
+#: buzz/widgets/empty_state_widget.py:1
+msgid "Transcribe audio or video file"
+msgstr ""
+
+#: buzz/widgets/empty_state_widget.py:1
+msgid "Transcribe from audio URL"
+msgstr ""
+
+#: buzz/widgets/empty_state_widget.py:1
+msgid "Open and view transcript"
+msgstr ""
+
+#: buzz/widgets/empty_state_widget.py:1
+msgid "Cancel transcription in progress"
+msgstr ""
+
+#: buzz/widgets/empty_state_widget.py:1
+msgid "Clear completed transcriptions"
+msgstr ""
+
+#: buzz/widgets/transcription_viewer/transcription_viewer_widget.py
+msgid "Translate with AI"
+msgstr ""
+
+#: buzz/widgets/main_window_toolbar.py buzz/widgets/main_window.py
+msgid "Delete selected items"
+msgstr ""
+
+#: buzz/widgets/main_window.py
+msgid ""
+"Are you sure you want to delete the selected transcription(s)? Running or "
+"queued tasks will be canceled. This action cannot be undone."
+msgstr ""
+
+#: buzz/widgets/transcriber/file_transcriber_widget.py
+msgid "{first_file} (+{count} other files)"
+msgstr ""
+
+#: buzz/widgets/transcriber/file_transcriber_widget.py
+msgid ""
+"Model path is empty. Check BUZZ_MODEL_ROOT and ensure the model is available"
+" offline"
+msgstr ""
+
+#: buzz/transcriber/transcriber.py
+msgid ""
+"Large-v3-turbo does not support translation to English. Choose a "
+"multilingual model such as Small or Large-v3."
+msgstr ""
+
+#: buzz/widgets/transcription_tasks_table_widget.py
+msgid "ETA"
+msgstr ""
+
+msgid "Cancel tasks in progress or queued"
+msgstr ""
+
+msgid "View update"
+msgstr ""
+
+msgid "{minutes} min {seconds} sec"
+msgstr ""
+
+msgid "{hours} hr {minutes} min {seconds} sec"
+msgstr ""
+
+msgid "{seconds} sec"
+msgstr ""
+
+msgid "Media files"
+msgstr ""
+
+msgid "Audio files"
+msgstr ""
+
+msgid "Video files"
+msgstr ""
+
+msgid "Speed:"
+msgstr ""
+
+msgid "add-model-id-here"
+msgstr ""
+
+msgid "(+{count} other files)"
+msgstr ""

@@ -1,0 +1,7 @@
+{
+  "Export to DOCX": "Ekspor ke DOCX",
+  "Export the transcript to a Microsoft Word (.docx) file after transcription, optionally including timestamps.": "Ekspor transkrip ke file Microsoft Word (.docx) setelah transkripsi, secara opsional termasuk stempel waktu.",
+  "Output folder": "Folder keluaran",
+  "Leave empty to save next to the source file.": "Biarkan kosong untuk menyimpan di sebelah file sumber.",
+  "Include timestamps": "Sertakan stempel waktu"
+}

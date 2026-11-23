@@ -1,29 +1,21 @@
-# SOME DESCRIPTIVE TITLE.
-# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
-# This file is distributed under the same license as the PACKAGE package.
-# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
-#
-#, fuzzy
+# Buzz interface translations.
+# Distributed under the same license as Buzz.
 msgid ""
 msgstr ""
-"Project-Id-Version: PACKAGE VERSION\n"
-"Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-20 16:50+0200\n"
-"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
-"Language-Team: LANGUAGE <LL@li.org>\n"
-"Language: \n"
+"Project-Id-Version: Buzz\n"
+"Language: en_US\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
 #: buzz/widgets/import_url_dialog.py buzz/settings/shortcut.py
 msgid "Import URL"
-msgstr ""
+msgstr "Import URL"
 
 #: buzz/widgets/import_url_dialog.py
 msgid "https://example.com/audio.mp3"
-msgstr ""
+msgstr "https://example.com/audio.mp3"
 
 #: buzz/widgets/import_url_dialog.py
 #: buzz/widgets/preferences_dialog/preferences_dialog.py
@@ -33,7 +25,7 @@ msgstr ""
 #: buzz/widgets/plugins_dialog/plugin_settings_dialog.py
 #: buzz/widgets/main_window.py
 msgid "Ok"
-msgstr ""
+msgstr "Ok"
 
 #: buzz/widgets/import_url_dialog.py
 #: buzz/widgets/preferences_dialog/preferences_dialog.py
@@ -43,284 +35,297 @@ msgstr ""
 #: buzz/widgets/transcription_viewer/speaker_identification_widget.py
 #: buzz/widgets/model_download_progress_dialog.py buzz/widgets/main_window.py
 msgid "Cancel"
-msgstr ""
+msgstr "Cancel"
 
 #: buzz/widgets/import_url_dialog.py
 msgid "URL:"
-msgstr ""
+msgstr "URL:"
 
 #: buzz/widgets/import_url_dialog.py
 msgid "Invalid URL"
-msgstr ""
+msgstr "Invalid URL"
 
 #: buzz/widgets/import_url_dialog.py
 msgid "The URL you entered is invalid."
-msgstr ""
+msgstr "The URL you entered is invalid."
 
 #: buzz/widgets/presentation_window.py
 msgid "Live Transcript Presentation"
-msgstr ""
+msgstr "Live Transcript Presentation"
 
 #: buzz/widgets/system_tray.py
 msgid "Show Buzz"
-msgstr ""
+msgstr "Show Buzz"
 
 #: buzz/widgets/system_tray.py buzz/widgets/menu_bar.py
 msgid "Quit"
-msgstr ""
+msgstr "Quit"
 
 #: buzz/widgets/preferences_dialog/shortcuts_editor_preferences_widget.py
 msgid "Reset to Defaults"
-msgstr ""
+msgstr "Reset to Defaults"
 
 #: buzz/widgets/preferences_dialog/general_preferences_widget.py
 #: buzz/transcriber/transcriber.py
 msgid "English"
-msgstr ""
+msgstr "English"
 
 #: buzz/widgets/preferences_dialog/general_preferences_widget.py
 #: buzz/transcriber/transcriber.py
 msgid "Catalan"
-msgstr ""
+msgstr "Catalan"
 
 #: buzz/widgets/preferences_dialog/general_preferences_widget.py
 #: buzz/transcriber/transcriber.py
 msgid "Danish"
-msgstr ""
+msgstr "Danish"
 
 #: buzz/widgets/preferences_dialog/general_preferences_widget.py
 #: buzz/transcriber/transcriber.py
 msgid "Dutch"
-msgstr ""
+msgstr "Dutch"
 
 #: buzz/widgets/preferences_dialog/general_preferences_widget.py
 #: buzz/transcriber/transcriber.py
 msgid "French"
-msgstr ""
+msgstr "French"
 
 #: buzz/widgets/preferences_dialog/general_preferences_widget.py
 #: buzz/transcriber/transcriber.py
 msgid "German"
-msgstr ""
+msgstr "German"
 
 #: buzz/widgets/preferences_dialog/general_preferences_widget.py
 #: buzz/transcriber/transcriber.py
 msgid "Spanish"
-msgstr ""
+msgstr "Spanish"
 
 #: buzz/widgets/preferences_dialog/general_preferences_widget.py
 #: buzz/transcriber/transcriber.py
 msgid "Italian"
-msgstr ""
+msgstr "Italian"
 
 #: buzz/widgets/preferences_dialog/general_preferences_widget.py
 #: buzz/transcriber/transcriber.py
 msgid "Japanese"
-msgstr ""
+msgstr "Japanese"
 
 #: buzz/widgets/preferences_dialog/general_preferences_widget.py
 #: buzz/transcriber/transcriber.py
 msgid "Latvian"
-msgstr ""
+msgstr "Latvian"
 
 #: buzz/widgets/preferences_dialog/general_preferences_widget.py
 #: buzz/transcriber/transcriber.py
 msgid "Polish"
-msgstr ""
+msgstr "Polish"
 
 #: buzz/widgets/preferences_dialog/general_preferences_widget.py
 msgid "Portuguese (Brazil)"
-msgstr ""
+msgstr "Portuguese (Brazil)"
 
 #: buzz/widgets/preferences_dialog/general_preferences_widget.py
 #: buzz/transcriber/transcriber.py
 msgid "Russian"
-msgstr ""
+msgstr "Russian"
 
 #: buzz/widgets/preferences_dialog/general_preferences_widget.py
 #: buzz/transcriber/transcriber.py
 msgid "Turkish"
-msgstr ""
+msgstr "Turkish"
 
 #: buzz/widgets/preferences_dialog/general_preferences_widget.py
 #: buzz/transcriber/transcriber.py
 msgid "Ukrainian"
-msgstr ""
+msgstr "Ukrainian"
 
 #: buzz/widgets/preferences_dialog/general_preferences_widget.py
 msgid "Chinese (Simplified)"
-msgstr ""
+msgstr "Chinese (Simplified)"
 
 #: buzz/widgets/preferences_dialog/general_preferences_widget.py
 msgid "Chinese (Traditional)"
-msgstr ""
+msgstr "Chinese (Traditional)"
 
 #: buzz/widgets/preferences_dialog/general_preferences_widget.py
 msgid "Restart required!"
-msgstr ""
+msgstr "Restart required!"
 
 #: buzz/widgets/preferences_dialog/general_preferences_widget.py
 msgid "Ui Language"
-msgstr ""
+msgstr "Ui Language"
 
 #: buzz/widgets/preferences_dialog/general_preferences_widget.py
 msgid "Font Size"
-msgstr ""
+msgstr "Font Size"
 
 #: buzz/widgets/preferences_dialog/general_preferences_widget.py
 msgid "Minimize to system tray"
-msgstr ""
+msgstr "Minimize to system tray"
 
 #: buzz/widgets/preferences_dialog/general_preferences_widget.py
 msgid "Close to system tray"
-msgstr ""
+msgstr "Close to system tray"
 
 #: buzz/widgets/preferences_dialog/general_preferences_widget.py
 msgid ""
 "Keep Buzz running when the main window is closed. Use Quit in the tray menu "
 "to exit."
 msgstr ""
+"Keep Buzz running when the main window is closed. Use Quit in the tray menu "
+"to exit."
 
 #: buzz/widgets/preferences_dialog/general_preferences_widget.py
 msgid "Test"
-msgstr ""
+msgstr "Test"
 
 #: buzz/widgets/preferences_dialog/general_preferences_widget.py
 msgid "OpenAI API key"
-msgstr ""
+msgstr "OpenAI API key"
 
 #: buzz/widgets/preferences_dialog/general_preferences_widget.py
 msgid "OpenAI base url"
-msgstr ""
+msgstr "OpenAI base url"
 
 #: buzz/widgets/preferences_dialog/general_preferences_widget.py
 msgid "OpenAI API model"
-msgstr ""
+msgstr "OpenAI API model"
 
 #: buzz/widgets/preferences_dialog/general_preferences_widget.py
 msgid "Default export file name"
-msgstr ""
+msgstr "Default export file name"
 
 #: buzz/widgets/preferences_dialog/general_preferences_widget.py
 msgid "Enable live recording transcription export"
-msgstr ""
+msgstr "Enable live recording transcription export"
 
 #: buzz/widgets/preferences_dialog/general_preferences_widget.py
 #: buzz/widgets/preferences_dialog/folder_watch_preferences_widget.py
 #: buzz/widgets/transcriber/advanced_settings_dialog.py
 msgid "Browse"
-msgstr ""
+msgstr "Browse"
 
 #: buzz/widgets/preferences_dialog/general_preferences_widget.py
 msgid "Export folder"
-msgstr ""
+msgstr "Export folder"
 
 #: buzz/widgets/preferences_dialog/general_preferences_widget.py
 #: buzz/widgets/transcriber/advanced_settings_dialog.py
 msgid "Live recording mode"
-msgstr ""
+msgstr "Live recording mode"
 
 #: buzz/widgets/preferences_dialog/general_preferences_widget.py
 msgid ""
 "Note: Live recording export settings will be moved to the Advanced Settings "
 "in the Live Recording screen in a future version."
 msgstr ""
+"Note: Live recording export settings will be moved to the Advanced Settings "
+"in the Live Recording screen in a future version."
 
 #: buzz/widgets/preferences_dialog/general_preferences_widget.py
 msgid "Use 8-bit quantization to reduce memory usage"
-msgstr ""
+msgstr "Use 8-bit quantization to reduce memory usage"
 
 #: buzz/widgets/preferences_dialog/general_preferences_widget.py
 msgid ""
 "Applies to Huggingface and Faster Whisper models. Reduces GPU memory usage "
 "but may slightly decrease transcription quality."
 msgstr ""
+"Applies to Huggingface and Faster Whisper models. Reduces GPU memory usage "
+"but may slightly decrease transcription quality."
 
 #: buzz/widgets/preferences_dialog/general_preferences_widget.py
 msgid "Reduce GPU RAM"
-msgstr ""
+msgstr "Reduce GPU RAM"
 
 #: buzz/widgets/preferences_dialog/general_preferences_widget.py
 msgid "Use only CPU and disable GPU acceleration"
-msgstr ""
+msgstr "Use only CPU and disable GPU acceleration"
 
 #: buzz/widgets/preferences_dialog/general_preferences_widget.py
 msgid "Set this if larger models do not fit your GPU memory and Buzz crashes"
-msgstr ""
+msgstr "Set this if larger models do not fit your GPU memory and Buzz crashes"
 
 #: buzz/widgets/preferences_dialog/general_preferences_widget.py
 msgid "Disable GPU"
-msgstr ""
+msgstr "Disable GPU"
 
 #: buzz/widgets/preferences_dialog/general_preferences_widget.py
 msgid "Prevent system sleep while transcriptions are queued"
-msgstr ""
+msgstr "Prevent system sleep while transcriptions are queued"
 
 #: buzz/widgets/preferences_dialog/general_preferences_widget.py
 msgid "OpenAI API Key Test"
-msgstr ""
+msgstr "OpenAI API Key Test"
 
 #: buzz/widgets/preferences_dialog/general_preferences_widget.py
 msgid ""
 "Your API key is valid. Buzz will use this key to perform Whisper API "
 "transcriptions and AI translations."
 msgstr ""
+"Your API key is valid. Buzz will use this key to perform Whisper API "
+"transcriptions and AI translations."
 
 #: buzz/widgets/preferences_dialog/general_preferences_widget.py
 msgid "Invalid API key"
-msgstr ""
+msgstr "Invalid API key"
 
 #: buzz/widgets/preferences_dialog/general_preferences_widget.py
 msgid ""
 "API supports only base64 characters (A-Za-z0-9+/=_-). Other characters in "
 "API key may cause errors."
 msgstr ""
+"API supports only base64 characters (A-Za-z0-9+/=_-). Other characters in "
+"API key may cause errors."
 
 #: buzz/widgets/preferences_dialog/general_preferences_widget.py
 #: buzz/widgets/transcriber/advanced_settings_dialog.py
 msgid "Select Export Folder"
-msgstr ""
+msgstr "Select Export Folder"
 
 #: buzz/widgets/preferences_dialog/general_preferences_widget.py
 msgid ""
 "OpenAI API returned invalid response. Please check the API url or your key. "
-"Transcription and translation may still work if the API does not support key "
-"validation."
+"Transcription and translation may still work if the API does not support key"
+" validation."
 msgstr ""
+"OpenAI API returned invalid response. Please check the API url or your key. "
+"Transcription and translation may still work if the API does not support key"
+" validation."
 
 #: buzz/widgets/preferences_dialog/folder_watch_preferences_widget.py
 msgid "Enable folder watch"
-msgstr ""
+msgstr "Enable folder watch"
 
 #: buzz/widgets/preferences_dialog/folder_watch_preferences_widget.py
 msgid "Delete processed files"
-msgstr ""
+msgstr "Delete processed files"
 
 #: buzz/widgets/preferences_dialog/folder_watch_preferences_widget.py
 msgid "Note: Audio playback will not be available"
-msgstr ""
+msgstr "Note: Audio playback will not be available"
 
 #: buzz/widgets/preferences_dialog/folder_watch_preferences_widget.py
 msgid "Input folder"
-msgstr ""
+msgstr "Input folder"
 
 #: buzz/widgets/preferences_dialog/folder_watch_preferences_widget.py
 #: buzz/plugins/export_docx/plugin.py
 msgid "Output folder"
-msgstr ""
+msgstr "Output folder"
 
 #: buzz/widgets/preferences_dialog/folder_watch_preferences_widget.py
 #: buzz/widgets/transcriber/file_transcriber_widget.py
 msgid "Speaker identification"
-msgstr ""
+msgstr "Speaker identification"
 
 #: buzz/widgets/preferences_dialog/folder_watch_preferences_widget.py
 msgid "Select Input Folder"
-msgstr ""
+msgstr "Select Input Folder"
 
 #: buzz/widgets/preferences_dialog/folder_watch_preferences_widget.py
 msgid "Select Output Folder"
-msgstr ""
+msgstr "Select Output Folder"
 
 #: buzz/widgets/preferences_dialog/folder_watch_preferences_widget.py
 #: buzz/widgets/preferences_dialog/models_preferences_widget.py
@@ -328,7 +333,7 @@ msgstr ""
 #: buzz/widgets/update_dialog.py buzz/widgets/main_window.py
 #: buzz/model_loader.py
 msgid "Error"
-msgstr ""
+msgstr "Error"
 
 #: buzz/widgets/preferences_dialog/folder_watch_preferences_widget.py
 msgid ""
@@ -336,26 +341,29 @@ msgid ""
 "would cause transcriptions to be processed repeatedly. Please choose a "
 "different output folder."
 msgstr ""
+"The output folder cannot be the input folder or a subfolder of it. This "
+"would cause transcriptions to be processed repeatedly. Please choose a "
+"different output folder."
 
 #: buzz/widgets/preferences_dialog/preferences_dialog.py
 msgid "Preferences"
-msgstr ""
+msgstr "Preferences"
 
 #: buzz/widgets/preferences_dialog/preferences_dialog.py
 msgid "General"
-msgstr ""
+msgstr "General"
 
 #: buzz/widgets/preferences_dialog/preferences_dialog.py
 msgid "Models"
-msgstr ""
+msgstr "Models"
 
 #: buzz/widgets/preferences_dialog/preferences_dialog.py
 msgid "Shortcuts"
-msgstr ""
+msgstr "Shortcuts"
 
 #: buzz/widgets/preferences_dialog/preferences_dialog.py
 msgid "Folder Watch"
-msgstr ""
+msgstr "Folder Watch"
 
 #: buzz/widgets/preferences_dialog/models_preferences_widget.py
 msgid "What model should I use?"
@@ -363,106 +371,106 @@ msgstr "What model should I use?"
 
 #: buzz/widgets/preferences_dialog/models_preferences_widget.py
 msgid "Group"
-msgstr ""
+msgstr "Group"
 
 #: buzz/widgets/preferences_dialog/models_preferences_widget.py
 msgid "Huggingface ID of a Faster whisper model"
-msgstr ""
+msgstr "Huggingface ID of a Faster whisper model"
 
 #: buzz/widgets/preferences_dialog/models_preferences_widget.py
 msgid "Name for the custom model"
-msgstr ""
+msgstr "Name for the custom model"
 
 #: buzz/widgets/preferences_dialog/models_preferences_widget.py
 msgid "Add local model file"
-msgstr ""
+msgstr "Add local model file"
 
 #: buzz/widgets/preferences_dialog/models_preferences_widget.py
 msgid "Add model from URL"
-msgstr ""
+msgstr "Add model from URL"
 
 #: buzz/widgets/preferences_dialog/models_preferences_widget.py
 msgid "Download"
-msgstr ""
+msgstr "Download"
 
 #: buzz/widgets/preferences_dialog/models_preferences_widget.py
 msgid "Show file location"
-msgstr ""
+msgstr "Show file location"
 
 #: buzz/widgets/preferences_dialog/models_preferences_widget.py
 msgid "Delete"
-msgstr ""
+msgstr "Delete"
 
 #: buzz/widgets/preferences_dialog/models_preferences_widget.py
 msgid "Downloaded"
-msgstr ""
+msgstr "Downloaded"
 
 #: buzz/widgets/preferences_dialog/models_preferences_widget.py
 msgid "Available for Download"
-msgstr ""
+msgstr "Available for Download"
 
 #: buzz/widgets/preferences_dialog/models_preferences_widget.py
 msgid "Download link to Whisper.cpp ggml model file"
-msgstr ""
+msgstr "Download link to Whisper.cpp ggml model file"
 
 #: buzz/widgets/preferences_dialog/models_preferences_widget.py
 #: buzz/widgets/transcriber/transcription_options_group_box.py
 #: buzz/widgets/recording_transcriber_widget.py
 msgid "Custom"
-msgstr ""
+msgstr "Custom"
 
 #: buzz/widgets/preferences_dialog/models_preferences_widget.py
 msgid "Select Whisper.cpp model file"
-msgstr ""
+msgstr "Select Whisper.cpp model file"
 
 #: buzz/widgets/preferences_dialog/models_preferences_widget.py
 msgid "Whisper.cpp model"
-msgstr ""
+msgstr "Whisper.cpp model"
 
 #: buzz/widgets/preferences_dialog/models_preferences_widget.py
 msgid "All files"
-msgstr ""
+msgstr "All files"
 
 #: buzz/widgets/preferences_dialog/models_preferences_widget.py
 msgid "Delete Model"
-msgstr ""
+msgstr "Delete Model"
 
 #: buzz/widgets/preferences_dialog/models_preferences_widget.py
 msgid "Are you sure you want to delete the selected model?"
-msgstr ""
+msgstr "Are you sure you want to delete the selected model?"
 
 #: buzz/widgets/preferences_dialog/models_preferences_widget.py
 msgid "Download failed"
-msgstr ""
+msgstr "Download failed"
 
 #: buzz/widgets/audio_file_player_loader.py
 msgid "Loading audio"
-msgstr ""
+msgstr "Loading audio"
 
 #: buzz/widgets/audio_file_player_loader.py
 #: buzz/widgets/transcription_viewer/speaker_identification_widget.py
 msgid "Could not load audio"
-msgstr ""
+msgstr "Could not load audio"
 
 #: buzz/widgets/audio_file_player_loader.py
 msgid "Audio file not found: {}"
-msgstr ""
+msgstr "Audio file not found: {}"
 
 #: buzz/widgets/record_button.py buzz/widgets/main_window_toolbar.py
 msgid "Record"
-msgstr ""
+msgstr "Record"
 
 #: buzz/widgets/record_button.py
 msgid "Stop"
-msgstr ""
+msgstr "Stop"
 
 #: buzz/widgets/transcriber/languages_combo_box.py
 msgid "Detect Language"
-msgstr ""
+msgstr "Detect Language"
 
 #: buzz/widgets/transcriber/mms_language_line_edit.py
 msgid "e.g., eng, fra, deu"
-msgstr ""
+msgstr "e.g., eng, fra, deu"
 
 #: buzz/widgets/transcriber/mms_language_line_edit.py
 msgid ""
@@ -470,64 +478,75 @@ msgid ""
 "Examples: eng (English), fra (French), deu (German),\n"
 "spa (Spanish), lav (Latvian)"
 msgstr ""
+"Enter an ISO 639-3 language code (3 letters).\n"
+"Examples: eng (English), fra (French), deu (German),\n"
+"spa (Spanish), lav (Latvian)"
 
 #: buzz/widgets/transcriber/file_transcriber_widget.py
 msgid "Run"
-msgstr ""
+msgstr "Run"
+
+#: buzz/widgets/transcriber/file_transcriber_widget.py
+msgid "Choose a model or enter its Hugging Face ID."
+msgstr "Choose a model or enter its Hugging Face ID."
+
+#: buzz/widgets/transcriber/file_transcriber_widget.py
+msgid "Edit model"
+msgstr "Edit model"
 
 #: buzz/widgets/transcriber/transcription_options_group_box.py
 #: buzz/widgets/transcription_viewer/speaker_identification_widget.py
 msgid "Model:"
-msgstr ""
+msgstr "Model:"
 
 #: buzz/widgets/transcriber/transcription_options_group_box.py
 #: buzz/transcriber/recording_transcriber.py
 msgid "First time use of a model may take up to several minutest to load."
-msgstr ""
+msgstr "First time use of a model may take up to several minutest to load."
 
 #: buzz/widgets/transcriber/transcription_options_group_box.py
 msgid "Api Key:"
-msgstr ""
+msgstr "Api Key:"
 
 #: buzz/widgets/transcriber/transcription_options_group_box.py
 msgid "Task:"
-msgstr ""
+msgstr "Task:"
 
 #: buzz/widgets/transcriber/transcription_options_group_box.py
 msgid "Language:"
-msgstr ""
+msgstr "Language:"
 
 #: buzz/widgets/transcriber/initial_prompt_text_edit.py
 msgid "Enter prompt..."
-msgstr ""
+msgstr "Enter prompt..."
 
 #: buzz/widgets/transcriber/advanced_settings_dialog.py
 msgid "Advanced Settings"
-msgstr ""
+msgstr "Advanced Settings"
 
 #: buzz/widgets/transcriber/advanced_settings_dialog.py
 msgid "Speech recognition settings"
-msgstr ""
+msgstr "Speech recognition settings"
 
 #: buzz/widgets/transcriber/advanced_settings_dialog.py
 msgid "Initial Prompt:"
-msgstr ""
+msgstr "Initial Prompt:"
 
 #: buzz/widgets/transcriber/advanced_settings_dialog.py
 msgid "Translation settings"
-msgstr ""
+msgstr "Translation settings"
 
 #: buzz/widgets/transcriber/advanced_settings_dialog.py
 msgid "Enable AI translation"
-msgstr ""
+msgstr "Enable AI translation"
 
 #: buzz/widgets/transcriber/advanced_settings_dialog.py
 msgid "AI model:"
-msgstr ""
+msgstr "AI model:"
 
 #: buzz/widgets/transcriber/advanced_settings_dialog.py
 msgid "Open documentation for AI translation models"
-msgstr ""
+msgstr "Open documentation for AI translation models"
 
 #: buzz/widgets/transcriber/advanced_settings_dialog.py
 msgid ""
@@ -535,26 +554,29 @@ msgid ""
 "will be used in an automated system, please do not add any comments or "
 "notes, just the translation."
 msgstr ""
+"Please translate each text sent to you from English to Spanish. Translation "
+"will be used in an automated system, please do not add any comments or "
+"notes, just the translation."
 
 #: buzz/widgets/transcriber/advanced_settings_dialog.py
 msgid "Instructions for AI:"
-msgstr ""
+msgstr "Instructions for AI:"
 
 #: buzz/widgets/transcriber/advanced_settings_dialog.py
 msgid "Recording settings"
-msgstr ""
+msgstr "Recording settings"
 
 #: buzz/widgets/transcriber/advanced_settings_dialog.py
 msgid "Silence threshold:"
-msgstr ""
+msgstr "Silence threshold:"
 
 #: buzz/widgets/transcriber/advanced_settings_dialog.py
 msgid "Line separator:"
-msgstr ""
+msgstr "Line separator:"
 
 #: buzz/widgets/transcriber/advanced_settings_dialog.py
 msgid "Transcription step:"
-msgstr ""
+msgstr "Transcription step:"
 
 #: buzz/widgets/transcriber/advanced_settings_dialog.py
 msgid "Hide unconfirmed"
@@ -562,922 +584,946 @@ msgstr "Hide unconfirmed"
 
 #: buzz/widgets/transcriber/advanced_settings_dialog.py
 msgid "Enable live recording export"
-msgstr ""
+msgstr "Enable live recording export"
 
 #: buzz/widgets/transcriber/advanced_settings_dialog.py
 msgid "Export folder:"
-msgstr ""
+msgstr "Export folder:"
 
 #: buzz/widgets/transcriber/advanced_settings_dialog.py
 msgid "Export file name:"
-msgstr ""
+msgstr "Export file name:"
 
 #: buzz/widgets/transcriber/advanced_settings_dialog.py
 msgid "Text file (.txt)"
-msgstr ""
+msgstr "Text file (.txt)"
 
 #: buzz/widgets/transcriber/advanced_settings_dialog.py
 msgid "CSV (.csv)"
-msgstr ""
+msgstr "CSV (.csv)"
 
 #: buzz/widgets/transcriber/advanced_settings_dialog.py
 msgid "Export file type:"
-msgstr ""
+msgstr "Export file type:"
 
 #: buzz/widgets/transcriber/advanced_settings_dialog.py
 msgid ""
 "Limit export entries\n"
 "(0 = export all):"
 msgstr ""
+"Limit export entries\n"
+"(0 = export all):"
 
 #: buzz/widgets/transcriber/file_transcription_form_widget.py
 msgid "Word-level timings"
-msgstr ""
+msgstr "Word-level timings"
 
 #: buzz/widgets/transcriber/file_transcription_form_widget.py
 msgid "Extract speech"
-msgstr ""
+msgstr "Extract speech"
 
 #: buzz/widgets/transcriber/file_transcription_form_widget.py
 msgid "Export:"
-msgstr ""
+msgstr "Export:"
 
 #: buzz/widgets/transcriber/speaker_identification_options_widget.py
 msgid "Identify speakers"
-msgstr ""
+msgstr "Identify speakers"
 
 #: buzz/widgets/transcriber/speaker_identification_options_widget.py
 msgid ""
-"Identify speakers after transcription and add speaker labels to the exported "
-"transcripts. Transcription will take longer."
+"Identify speakers after transcription and add speaker labels to the exported"
+" transcripts. Transcription will take longer."
 msgstr ""
+"Identify speakers after transcription and add speaker labels to the exported"
+" transcripts. Transcription will take longer."
 
 #: buzz/widgets/transcriber/speaker_identification_options_widget.py
 #: buzz/widgets/transcription_viewer/speaker_identification_widget.py
 msgid "MSDD"
-msgstr ""
+msgstr "MSDD"
 
 #: buzz/widgets/transcriber/speaker_identification_options_widget.py
 #: buzz/widgets/transcription_viewer/speaker_identification_widget.py
 msgid "Sortformer"
-msgstr ""
+msgstr "Sortformer"
 
 #: buzz/widgets/transcriber/speaker_identification_options_widget.py
 #: buzz/widgets/transcription_viewer/speaker_identification_widget.py
 msgid "Auto"
-msgstr ""
+msgstr "Auto"
 
 #: buzz/widgets/transcriber/speaker_identification_options_widget.py
 #: buzz/widgets/transcription_viewer/speaker_identification_widget.py
 msgid "Set the known number of speakers, or use Auto to detect it."
-msgstr ""
+msgstr "Set the known number of speakers, or use Auto to detect it."
 
 #: buzz/widgets/transcriber/speaker_identification_options_widget.py
 #: buzz/widgets/transcription_viewer/speaker_identification_widget.py
 msgid "Merge speaker sentences"
-msgstr ""
+msgstr "Merge speaker sentences"
 
 #: buzz/widgets/transcriber/speaker_identification_options_widget.py
 #: buzz/widgets/transcription_viewer/speaker_identification_widget.py
 msgid "Speakers:"
-msgstr ""
+msgstr "Speakers:"
 
 #: buzz/widgets/transcriber/speaker_identification_options_widget.py
 #: buzz/widgets/transcription_tasks_table_widget.py
 #: buzz/plugins/ai_summary/plugin.py
 msgid "Model"
-msgstr ""
+msgstr "Model"
 
 #: buzz/widgets/transcriber/hugging_face_search_line_edit.py
 msgid "Huggingface ID of a model"
-msgstr ""
+msgstr "Huggingface ID of a model"
 
 #: buzz/widgets/transcriber/advanced_settings_button.py
 msgid "Advanced..."
-msgstr ""
+msgstr "Advanced..."
 
 #: buzz/widgets/main_window_toolbar.py
 msgid "New File Transcription"
-msgstr ""
+msgstr "New File Transcription"
 
 #: buzz/widgets/main_window_toolbar.py
 msgid "New URL Transcription"
-msgstr ""
+msgstr "New URL Transcription"
 
 #: buzz/widgets/main_window_toolbar.py
 msgid "Open Transcript"
-msgstr ""
+msgstr "Open Transcript"
 
 #: buzz/widgets/main_window_toolbar.py buzz/settings/shortcut.py
 msgid "Cancel Transcription"
-msgstr ""
+msgstr "Cancel Transcription"
 
 #: buzz/widgets/main_window_toolbar.py buzz/widgets/main_window.py
 #: buzz/settings/shortcut.py
 msgid "Clear History"
-msgstr ""
+msgstr "Clear History"
 
 #: buzz/widgets/main_window_toolbar.py buzz/widgets/update_dialog.py
 msgid "Update Available"
-msgstr ""
+msgstr "Update Available"
 
 #: buzz/widgets/transcription_tasks_table_widget.py
 msgid "In Progress"
-msgstr ""
+msgstr "In Progress"
 
 #: buzz/widgets/transcription_tasks_table_widget.py
 msgid "Completed"
-msgstr ""
+msgstr "Completed"
 
 #: buzz/widgets/transcription_tasks_table_widget.py
 msgid "Failed"
-msgstr ""
+msgstr "Failed"
 
 #: buzz/widgets/transcription_tasks_table_widget.py
 msgid "Canceled"
-msgstr ""
+msgstr "Canceled"
 
 #: buzz/widgets/transcription_tasks_table_widget.py
 msgid "Queued"
-msgstr ""
+msgstr "Queued"
 
 #: buzz/widgets/transcription_tasks_table_widget.py
 msgid "Skipped"
-msgstr ""
+msgstr "Skipped"
 
 #: buzz/widgets/transcription_tasks_table_widget.py
 msgid "File Name / URL"
-msgstr ""
+msgstr "File Name / URL"
 
 #: buzz/widgets/transcription_tasks_table_widget.py
 msgid "Task"
-msgstr ""
+msgstr "Task"
 
 #: buzz/widgets/transcription_tasks_table_widget.py
 msgid "Status"
-msgstr ""
+msgstr "Status"
 
 #: buzz/widgets/transcription_tasks_table_widget.py
 msgid "Date Completed"
-msgstr ""
+msgstr "Date Completed"
 
 #: buzz/widgets/transcription_tasks_table_widget.py
 msgid "Date Added"
-msgstr ""
+msgstr "Date Added"
 
 #: buzz/widgets/transcription_tasks_table_widget.py
 msgid "Notes"
-msgstr ""
+msgstr "Notes"
 
 #: buzz/widgets/transcription_tasks_table_widget.py
 msgid "Reset Column Order"
-msgstr ""
+msgstr "Reset Column Order"
 
 #: buzz/widgets/transcription_tasks_table_widget.py
 msgid "Restart Transcription"
-msgstr ""
+msgstr "Restart Transcription"
 
 #: buzz/widgets/transcription_tasks_table_widget.py
 msgid "Rename"
-msgstr ""
+msgstr "Rename"
 
 #: buzz/widgets/transcription_tasks_table_widget.py
 msgid "Add/Edit Notes"
-msgstr ""
+msgstr "Add/Edit Notes"
 
 #: buzz/widgets/transcription_tasks_table_widget.py
 msgid "Rename Transcription"
-msgstr ""
+msgstr "Rename Transcription"
 
 #: buzz/widgets/transcription_tasks_table_widget.py
 msgid "Enter new name:"
-msgstr ""
+msgstr "Enter new name:"
 
 #: buzz/widgets/transcription_tasks_table_widget.py
 msgid "Enter some relevant notes for this transcription:"
-msgstr ""
+msgstr "Enter some relevant notes for this transcription:"
 
 #: buzz/widgets/transcription_tasks_table_widget.py
 msgid "Cannot Restart"
-msgstr ""
+msgstr "Cannot Restart"
 
 #: buzz/widgets/transcription_tasks_table_widget.py
 msgid "Only failed, canceled, or skipped transcriptions can be restarted."
-msgstr ""
+msgstr "Only failed, canceled, or skipped transcriptions can be restarted."
 
 #: buzz/widgets/transcription_tasks_table_widget.py
 msgid "Failed to restart transcription: {}"
-msgstr ""
+msgstr "Failed to restart transcription: {}"
 
 #: buzz/widgets/transcription_tasks_table_widget.py
 msgid ""
 "Could not restart transcription: model not available and could not be "
 "downloaded."
 msgstr ""
+"Could not restart transcription: model not available and could not be "
+"downloaded."
 
 #: buzz/widgets/transcription_tasks_table_widget.py
 msgid "Could not restart transcription: transcriber worker not found."
-msgstr ""
+msgstr "Could not restart transcription: transcriber worker not found."
 
 #: buzz/widgets/cuda_installer_widget.py
 msgid "Nvidia GPU Acceleration"
-msgstr ""
+msgstr "Nvidia GPU Acceleration"
 
 #: buzz/widgets/cuda_installer_widget.py
 msgid "Install Nvidia GPU Acceleration?"
-msgstr ""
+msgstr "Install Nvidia GPU Acceleration?"
 
 #: buzz/widgets/cuda_installer_widget.py
 msgid ""
-"Installing GPU acceleration for Nvidia GPUS allows Buzz to transcribe audio "
-"significantly faster using CUDA. For other GPU brands this acceleration will "
-"have no effect. CUDA is not needed to run whisper.cpp.\n"
+"Installing GPU acceleration for Nvidia GPUS allows Buzz to transcribe audio significantly faster using CUDA. For other GPU brands this acceleration will have no effect. CUDA is not needed to run whisper.cpp.\n"
 "\n"
-"This will download and install PyTorch with CUDA support (~8 GB). Buzz must "
-"be restarted after installation."
+"This will download and install PyTorch with CUDA support (~8 GB). Buzz must be restarted after installation."
 msgstr ""
+"Installing GPU acceleration for Nvidia GPUS allows Buzz to transcribe audio significantly faster using CUDA. For other GPU brands this acceleration will have no effect. CUDA is not needed to run whisper.cpp.\n"
+"\n"
+"This will download and install PyTorch with CUDA support (~8 GB). Buzz must be restarted after installation."
 
 #: buzz/widgets/cuda_installer_widget.py
 msgid "Install GPU Support"
-msgstr ""
+msgstr "Install GPU Support"
 
 #: buzz/widgets/cuda_installer_widget.py
 msgid "Not Now"
-msgstr ""
+msgstr "Not Now"
 
 #: buzz/widgets/cuda_installer_widget.py
 msgid "Installation complete! Restart Buzz to enable GPU acceleration."
-msgstr ""
+msgstr "Installation complete! Restart Buzz to enable GPU acceleration."
 
 #: buzz/widgets/cuda_installer_widget.py buzz/widgets/about_dialog.py
 msgid "Close"
-msgstr ""
+msgstr "Close"
 
 #: buzz/widgets/cuda_installer_widget.py
 msgid "Installation failed: {}"
-msgstr ""
+msgstr "Installation failed: {}"
 
 #: buzz/widgets/recording_transcriber_widget.py
 msgid "Live Recording"
-msgstr ""
+msgstr "Live Recording"
 
 #: buzz/widgets/recording_transcriber_widget.py
 msgid "Click Record to begin..."
-msgstr ""
+msgstr "Click Record to begin..."
 
 #: buzz/widgets/recording_transcriber_widget.py
 msgid "Waiting for AI translation..."
-msgstr ""
+msgstr "Waiting for AI translation..."
 
 #: buzz/widgets/recording_transcriber_widget.py
 msgid "Microphone:"
-msgstr ""
+msgstr "Microphone:"
 
 #: buzz/widgets/recording_transcriber_widget.py
 msgid "Show in new window"
-msgstr ""
+msgstr "Show in new window"
 
 #: buzz/widgets/recording_transcriber_widget.py
 msgid "Text Size:"
-msgstr ""
+msgstr "Text Size:"
 
 #: buzz/widgets/recording_transcriber_widget.py
 msgid "Theme"
-msgstr ""
+msgstr "Theme"
 
 #: buzz/widgets/recording_transcriber_widget.py
 msgid "Light"
-msgstr ""
+msgstr "Light"
 
 #: buzz/widgets/recording_transcriber_widget.py
 msgid "Dark"
-msgstr ""
+msgstr "Dark"
 
 #: buzz/widgets/recording_transcriber_widget.py
 msgid "Text Color"
-msgstr ""
+msgstr "Text Color"
 
 #: buzz/widgets/recording_transcriber_widget.py
 msgid "Background Color"
-msgstr ""
+msgstr "Background Color"
 
 #: buzz/widgets/recording_transcriber_widget.py
 msgid "Fullscreen"
-msgstr ""
+msgstr "Fullscreen"
 
 #: buzz/widgets/recording_transcriber_widget.py
 msgid "Copy"
-msgstr ""
+msgstr "Copy"
 
 #: buzz/widgets/recording_transcriber_widget.py
 msgid "Copy transcription to clipboard"
-msgstr ""
+msgstr "Copy transcription to clipboard"
 
 #: buzz/widgets/recording_transcriber_widget.py
 msgid "Nothing to copy!"
-msgstr ""
+msgstr "Nothing to copy!"
 
 #: buzz/widgets/recording_transcriber_widget.py
 msgid "Copy failed"
-msgstr ""
+msgstr "Copy failed"
 
 #: buzz/widgets/recording_transcriber_widget.py
 msgid "Copied!"
-msgstr ""
+msgstr "Copied!"
 
 #: buzz/widgets/recording_transcriber_widget.py
 msgid "Select Text Color"
-msgstr ""
+msgstr "Select Text Color"
 
 #: buzz/widgets/recording_transcriber_widget.py
 msgid "Select Background Color"
-msgstr ""
+msgstr "Select Background Color"
 
 #: buzz/widgets/recording_transcriber_widget.py
 msgid "An error occurred while starting a new recording:"
-msgstr ""
+msgstr "An error occurred while starting a new recording:"
 
 #: buzz/widgets/recording_transcriber_widget.py
 msgid ""
 "Please check your audio devices or check the application logs for more "
 "information."
 msgstr ""
+"Please check your audio devices or check the application logs for more "
+"information."
 
 #: buzz/widgets/plugins_dialog/plugins_dialog.py
 msgid "Plugins"
-msgstr ""
+msgstr "Plugins"
 
 #: buzz/widgets/plugins_dialog/plugins_dialog.py
 msgid ""
 "Plugins run with full access to your system. Only install plugins from "
 "sources you trust."
 msgstr ""
+"Plugins run with full access to your system. Only install plugins from "
+"sources you trust."
 
 #: buzz/widgets/plugins_dialog/plugins_dialog.py
 msgid "Add by URL..."
-msgstr ""
+msgstr "Add by URL..."
 
 #: buzz/widgets/plugins_dialog/plugins_dialog.py
 msgid "Settings..."
-msgstr ""
+msgstr "Settings..."
 
 #: buzz/widgets/plugins_dialog/plugins_dialog.py
 msgid "Move Up"
-msgstr ""
+msgstr "Move Up"
 
 #: buzz/widgets/plugins_dialog/plugins_dialog.py
 msgid "Move Down"
-msgstr ""
+msgstr "Move Down"
 
 #: buzz/widgets/plugins_dialog/plugins_dialog.py
 msgid "Remove"
-msgstr ""
+msgstr "Remove"
 
 #: buzz/widgets/plugins_dialog/plugins_dialog.py
 msgid "Remove plugin"
-msgstr ""
+msgstr "Remove plugin"
 
 #: buzz/widgets/plugins_dialog/plugins_dialog.py
 msgid "Remove plugin '{}'?"
-msgstr ""
+msgstr "Remove plugin '{}'?"
 
 #: buzz/widgets/plugins_dialog/plugins_dialog.py
 msgid "Add plugin"
-msgstr ""
+msgstr "Add plugin"
 
 #: buzz/widgets/plugins_dialog/plugins_dialog.py
 msgid "Plugin URL (.zip):"
-msgstr ""
+msgstr "Plugin URL (.zip):"
 
 #: buzz/widgets/plugins_dialog/plugins_dialog.py
 msgid "Installing plugin..."
-msgstr ""
+msgstr "Installing plugin..."
 
 #: buzz/widgets/plugins_dialog/plugins_dialog.py
 msgid "Add plugin failed"
-msgstr ""
+msgstr "Add plugin failed"
 
 #: buzz/widgets/plugins_dialog/plugins_dialog.py
 msgid ""
 "Could not install the plugin:\n"
 "{}"
 msgstr ""
+"Could not install the plugin:\n"
+"{}"
 
 #: buzz/widgets/plugins_dialog/plugin_settings_dialog.py
 msgid "Plugin not available."
-msgstr ""
+msgstr "Plugin not available."
 
 #: buzz/widgets/update_dialog.py
 msgid "A new version of Buzz is available!"
-msgstr ""
+msgstr "A new version of Buzz is available!"
 
 #: buzz/widgets/update_dialog.py
 msgid "Current version:"
-msgstr ""
+msgstr "Current version:"
 
 #: buzz/widgets/update_dialog.py
 msgid "New version:"
-msgstr ""
+msgstr "New version:"
 
 #: buzz/widgets/update_dialog.py
 msgid "Release Notes:"
-msgstr ""
+msgstr "Release Notes:"
 
 #: buzz/widgets/update_dialog.py
 msgid "Download and Install"
-msgstr ""
+msgstr "Download and Install"
 
 #: buzz/widgets/update_dialog.py
 msgid "No download URL available for your platform."
-msgstr ""
+msgstr "No download URL available for your platform."
 
 #: buzz/widgets/update_dialog.py
 msgid "Downloading file {} of {}..."
-msgstr ""
+msgstr "Downloading file {} of {}..."
 
 #: buzz/widgets/update_dialog.py
 msgid "Downloading file {} of {} ({:.1f} MB / {:.1f} MB)..."
-msgstr ""
+msgstr "Downloading file {} of {} ({:.1f} MB / {:.1f} MB)..."
 
 #: buzz/widgets/update_dialog.py
 msgid "Download Failed"
-msgstr ""
+msgstr "Download Failed"
 
 #: buzz/widgets/update_dialog.py
 msgid "Failed to download the update: {}"
-msgstr ""
+msgstr "Failed to download the update: {}"
 
 #: buzz/widgets/update_dialog.py
 msgid "Failed to save the installer: {}"
-msgstr ""
+msgstr "Failed to save the installer: {}"
 
 #: buzz/widgets/update_dialog.py
 msgid "Download complete!"
-msgstr ""
+msgstr "Download complete!"
 
 #: buzz/widgets/update_dialog.py
 msgid "Failed to run the installer: {}"
-msgstr ""
+msgstr "Failed to run the installer: {}"
 
 #: buzz/widgets/about_dialog.py buzz/widgets/menu_bar.py
 msgid "About"
-msgstr ""
+msgstr "About"
 
 #: buzz/widgets/about_dialog.py
 msgid "Version"
-msgstr ""
+msgstr "Version"
 
 #: buzz/widgets/about_dialog.py
 msgid "Check for updates"
-msgstr ""
+msgstr "Check for updates"
 
 #: buzz/widgets/about_dialog.py
 msgid "Show logs"
-msgstr ""
+msgstr "Show logs"
 
 #: buzz/widgets/about_dialog.py
 msgid "Install CUDA Acceleration"
-msgstr ""
+msgstr "Install CUDA Acceleration"
 
 #: buzz/widgets/about_dialog.py
 msgid "You're up to date!"
-msgstr ""
+msgstr "You're up to date!"
 
 #: buzz/widgets/audio_meter_widget.py
 msgid "Average volume"
-msgstr ""
+msgstr "Average volume"
 
 #: buzz/widgets/audio_meter_widget.py
 msgid "Queue"
-msgstr ""
+msgstr "Queue"
 
 #: buzz/widgets/transcription_viewer/transcription_segments_editor_widget.py
 #: buzz/widgets/transcription_viewer/transcription_viewer_widget.py
 #: buzz/widgets/transcription_viewer/export_transcription_menu.py
 msgid "Unassigned"
-msgstr ""
+msgstr "Unassigned"
 
 #: buzz/widgets/transcription_viewer/transcription_segments_editor_widget.py
 msgid "Choose an identified speaker or type a new speaker name."
-msgstr ""
+msgstr "Choose an identified speaker or type a new speaker name."
 
 #: buzz/widgets/transcription_viewer/transcription_segments_editor_widget.py
 msgid "Start"
-msgstr ""
+msgstr "Start"
 
 #: buzz/widgets/transcription_viewer/transcription_segments_editor_widget.py
 msgid "End"
-msgstr ""
+msgstr "End"
 
 #: buzz/widgets/transcription_viewer/transcription_segments_editor_widget.py
 msgid "Speaker"
-msgstr ""
+msgstr "Speaker"
 
 #: buzz/widgets/transcription_viewer/transcription_segments_editor_widget.py
 #: buzz/widgets/transcription_viewer/transcription_view_mode_tool_button.py
 #: buzz/widgets/transcription_viewer/export_transcription_menu.py
 msgid "Text"
-msgstr ""
+msgstr "Text"
 
 #: buzz/widgets/transcription_viewer/transcription_segments_editor_widget.py
 #: buzz/widgets/transcription_viewer/transcription_view_mode_tool_button.py
 #: buzz/widgets/transcription_viewer/export_transcription_menu.py
 msgid "Translation"
-msgstr ""
+msgstr "Translation"
 
 #: buzz/widgets/transcription_viewer/transcription_segments_editor_widget.py
 msgid ""
 "Double-click to edit. Select multiple rows and right-click to assign "
 "speakers."
 msgstr ""
+"Double-click to edit. Select multiple rows and right-click to assign "
+"speakers."
 
 #: buzz/widgets/transcription_viewer/transcription_segments_editor_widget.py
 msgid "Assign Speaker"
-msgstr ""
+msgstr "Assign Speaker"
 
 #: buzz/widgets/transcription_viewer/transcription_segments_editor_widget.py
 msgid "New Speaker…"
-msgstr ""
+msgstr "New Speaker…"
 
 #: buzz/widgets/transcription_viewer/transcription_segments_editor_widget.py
 msgid "New Speaker"
-msgstr ""
+msgstr "New Speaker"
 
 #: buzz/widgets/transcription_viewer/transcription_segments_editor_widget.py
 msgid "Speaker name:"
-msgstr ""
+msgstr "Speaker name:"
 
 #: buzz/widgets/transcription_viewer/transcription_view_mode_tool_button.py
 msgid "View"
-msgstr ""
+msgstr "View"
 
 #: buzz/widgets/transcription_viewer/transcription_view_mode_tool_button.py
 msgid "Timestamps"
-msgstr ""
+msgstr "Timestamps"
 
 #: buzz/widgets/transcription_viewer/transcription_view_mode_tool_button.py
 msgid "Speakers"
-msgstr ""
+msgstr "Speakers"
 
 #: buzz/widgets/transcription_viewer/transcription_viewer_widget.py
 msgid "Speaker:"
-msgstr ""
+msgstr "Speaker:"
 
 #: buzz/widgets/transcription_viewer/transcription_viewer_widget.py
 msgid "Export"
-msgstr ""
+msgstr "Export"
 
 #: buzz/widgets/transcription_viewer/transcription_viewer_widget.py
 msgid "Translate"
-msgstr ""
+msgstr "Translate"
 
 #: buzz/widgets/transcription_viewer/transcription_viewer_widget.py
 #: buzz/widgets/transcription_viewer/transcription_resizer_widget.py
 msgid "Resize"
-msgstr ""
+msgstr "Resize"
 
 #: buzz/widgets/transcription_viewer/transcription_viewer_widget.py
 msgid "Identify Speakers"
-msgstr ""
+msgstr "Identify Speakers"
 
 #: buzz/widgets/transcription_viewer/transcription_viewer_widget.py
 msgid "Find"
-msgstr ""
+msgstr "Find"
 
 #: buzz/widgets/transcription_viewer/transcription_viewer_widget.py
 msgid "Show/Hide Search Bar (Ctrl+F)"
-msgstr ""
+msgstr "Show/Hide Search Bar (Ctrl+F)"
 
 #: buzz/widgets/transcription_viewer/transcription_viewer_widget.py
 msgid "Find:"
-msgstr ""
+msgstr "Find:"
 
 #: buzz/widgets/transcription_viewer/transcription_viewer_widget.py
 msgid "Enter text to find..."
-msgstr ""
+msgstr "Enter text to find..."
 
 #: buzz/widgets/transcription_viewer/transcription_viewer_widget.py
 msgid "Previous match (Shift+Enter)"
-msgstr ""
+msgstr "Previous match (Shift+Enter)"
 
 #: buzz/widgets/transcription_viewer/transcription_viewer_widget.py
 msgid "Next match (Ctrl+Enter)"
-msgstr ""
+msgstr "Next match (Ctrl+Enter)"
 
 #: buzz/widgets/transcription_viewer/transcription_viewer_widget.py
 msgid "Clear"
-msgstr ""
+msgstr "Clear"
 
 #: buzz/widgets/transcription_viewer/transcription_viewer_widget.py
 msgid "Playback Controls:"
-msgstr ""
+msgstr "Playback Controls:"
 
 #: buzz/widgets/transcription_viewer/transcription_viewer_widget.py
 msgid "Loop Segment"
-msgstr ""
+msgstr "Loop Segment"
 
 #: buzz/widgets/transcription_viewer/transcription_viewer_widget.py
 msgid "Enable/disable looping when clicking on transcript segments"
-msgstr ""
+msgstr "Enable/disable looping when clicking on transcript segments"
 
 #: buzz/widgets/transcription_viewer/transcription_viewer_widget.py
 msgid "Follow Audio"
-msgstr ""
+msgstr "Follow Audio"
 
 #: buzz/widgets/transcription_viewer/transcription_viewer_widget.py
 msgid ""
 "Enable/disable following the current audio position in the transcript. When "
 "enabled, automatically scrolls to current text."
 msgstr ""
+"Enable/disable following the current audio position in the transcript. When "
+"enabled, automatically scrolls to current text."
 
 #: buzz/widgets/transcription_viewer/transcription_viewer_widget.py
 msgid "Scroll to Current"
-msgstr ""
+msgstr "Scroll to Current"
 
 #: buzz/widgets/transcription_viewer/transcription_viewer_widget.py
 msgid "Scroll to the currently spoken text"
-msgstr ""
+msgstr "Scroll to the currently spoken text"
 
 #: buzz/widgets/transcription_viewer/transcription_viewer_widget.py
 msgid "1 of 100+ matches"
-msgstr ""
+msgstr "1 of 100+ matches"
 
 #: buzz/widgets/transcription_viewer/transcription_viewer_widget.py
 msgid "1 of "
-msgstr ""
+msgstr "1 of "
 
 #: buzz/widgets/transcription_viewer/transcription_viewer_widget.py
 msgid " matches"
-msgstr ""
+msgstr " matches"
 
 #: buzz/widgets/transcription_viewer/transcription_viewer_widget.py
 msgid "No matches found"
-msgstr ""
+msgstr "No matches found"
 
 #: buzz/widgets/transcription_viewer/transcription_viewer_widget.py
 msgid " of 100+ matches"
-msgstr ""
+msgstr " of 100+ matches"
 
 #: buzz/widgets/transcription_viewer/transcription_viewer_widget.py
 msgid " of "
-msgstr ""
+msgstr " of "
 
 #: buzz/widgets/transcription_viewer/transcription_viewer_widget.py
 msgid "All speakers"
-msgstr ""
+msgstr "All speakers"
 
 #: buzz/widgets/transcription_viewer/transcription_viewer_widget.py
 msgid "No segments for this speaker."
-msgstr ""
+msgstr "No segments for this speaker."
 
 #: buzz/widgets/transcription_viewer/transcription_viewer_widget.py
 msgid "API Key Required"
-msgstr ""
+msgstr "API Key Required"
 
 #: buzz/widgets/transcription_viewer/transcription_viewer_widget.py
 msgid "Please enter OpenAI API Key in preferences"
-msgstr ""
+msgstr "Please enter OpenAI API Key in preferences"
 
 #: buzz/widgets/transcription_viewer/transcription_viewer_widget.py
 msgid "Speaker identification is already in progress in another window"
-msgstr ""
+msgstr "Speaker identification is already in progress in another window"
 
 #: buzz/widgets/transcription_viewer/transcription_resizer_widget.py
 msgid "Settings"
-msgstr ""
+msgstr "Settings"
 
 #: buzz/widgets/transcription_viewer/transcription_resizer_widget.py
 msgid "Create new transcript"
-msgstr ""
+msgstr "Create new transcript"
 
 #: buzz/widgets/transcription_viewer/transcription_resizer_widget.py
 msgid "Extend end time"
-msgstr ""
+msgstr "Extend end time"
 
 #: buzz/widgets/transcription_viewer/transcription_resizer_widget.py
 msgid "Extend endings by up to (seconds)"
-msgstr ""
+msgstr "Extend endings by up to (seconds)"
 
 #: buzz/widgets/transcription_viewer/transcription_resizer_widget.py
 msgid "Extend endings"
-msgstr ""
+msgstr "Extend endings"
 
 #: buzz/widgets/transcription_viewer/transcription_resizer_widget.py
 msgid "Resize Options"
-msgstr ""
+msgstr "Resize Options"
 
 #: buzz/widgets/transcription_viewer/transcription_resizer_widget.py
 msgid "Desired subtitle length"
-msgstr ""
+msgstr "Desired subtitle length"
 
 #: buzz/widgets/transcription_viewer/transcription_resizer_widget.py
-msgid "Available only if word level timings were disabled during transcription"
+msgid ""
+"Available only if word level timings were disabled during transcription"
 msgstr ""
+"Available only if word level timings were disabled during transcription"
 
 #: buzz/widgets/transcription_viewer/transcription_resizer_widget.py
 msgid "Merge Options"
-msgstr ""
+msgstr "Merge Options"
 
 #: buzz/widgets/transcription_viewer/transcription_resizer_widget.py
 #: buzz/plugins/transcript_resizer/plugin.py
 msgid "Merge by gap"
-msgstr ""
+msgstr "Merge by gap"
 
 #: buzz/widgets/transcription_viewer/transcription_resizer_widget.py
 #: buzz/plugins/transcript_resizer/plugin.py
 msgid "Split by punctuation"
-msgstr ""
+msgstr "Split by punctuation"
 
 #: buzz/widgets/transcription_viewer/transcription_resizer_widget.py
 #: buzz/plugins/transcript_resizer/plugin.py
 msgid "Split by max length"
-msgstr ""
+msgstr "Split by max length"
 
 #: buzz/widgets/transcription_viewer/transcription_resizer_widget.py
 msgid "Merge"
-msgstr ""
+msgstr "Merge"
 
 #: buzz/widgets/transcription_viewer/transcription_resizer_widget.py
 msgid "Available only if word level timings were enabled during transcription"
 msgstr ""
+"Available only if word level timings were enabled during transcription"
 
 #: buzz/widgets/transcription_viewer/speaker_identification_widget.py
 msgid "3/8 Loading alignment model (retrying with cache...)"
-msgstr ""
+msgstr "3/8 Loading alignment model (retrying with cache...)"
 
 #: buzz/widgets/transcription_viewer/speaker_identification_widget.py
 msgid ""
 "Failed to load alignment model. Please check your internet connection and "
 "try again."
 msgstr ""
+"Failed to load alignment model. Please check your internet connection and "
+"try again."
 
 #: buzz/widgets/transcription_viewer/speaker_identification_widget.py
 msgid "5/8 Preparing transcripts"
-msgstr ""
+msgstr "5/8 Preparing transcripts"
 
 #: buzz/widgets/transcription_viewer/speaker_identification_widget.py
 msgid "0/0 Error identifying speakers"
-msgstr ""
+msgstr "0/0 Error identifying speakers"
 
 #: buzz/widgets/transcription_viewer/speaker_identification_widget.py
 msgid ""
 "Speaker identification is not available: failed to load required libraries."
 msgstr ""
+"Speaker identification is not available: failed to load required libraries."
 
 #: buzz/widgets/transcription_viewer/speaker_identification_widget.py
 msgid "1/8 Collecting transcripts"
-msgstr ""
+msgstr "1/8 Collecting transcripts"
 
 #: buzz/widgets/transcription_viewer/speaker_identification_widget.py
 msgid "2/8 Loading audio"
-msgstr ""
+msgstr "2/8 Loading audio"
 
 #: buzz/widgets/transcription_viewer/speaker_identification_widget.py
 msgid "3/8 Loading alignment model"
-msgstr ""
+msgstr "3/8 Loading alignment model"
 
 #: buzz/widgets/transcription_viewer/speaker_identification_widget.py
 msgid "4/8 Processing audio"
-msgstr ""
+msgstr "4/8 Processing audio"
 
 #: buzz/widgets/transcription_viewer/speaker_identification_widget.py
 msgid "6/8 Identifying speakers"
-msgstr ""
+msgstr "6/8 Identifying speakers"
 
 #: buzz/widgets/transcription_viewer/speaker_identification_widget.py
 msgid "7/8 Mapping speakers to transcripts"
-msgstr ""
+msgstr "7/8 Mapping speakers to transcripts"
 
 #: buzz/widgets/transcription_viewer/speaker_identification_widget.py
 msgid "8/8 Identification done"
-msgstr ""
+msgstr "8/8 Identification done"
 
 #: buzz/widgets/transcription_viewer/speaker_identification_widget.py
 msgid "Step 1: Identify speakers"
-msgstr ""
+msgstr "Step 1: Identify speakers"
 
 #: buzz/widgets/transcription_viewer/speaker_identification_widget.py
 msgid "Identify"
-msgstr ""
+msgstr "Identify"
 
 #: buzz/widgets/transcription_viewer/speaker_identification_widget.py
 msgid "Ready to identify speakers"
-msgstr ""
+msgstr "Ready to identify speakers"
 
 #: buzz/widgets/transcription_viewer/speaker_identification_widget.py
 msgid "Audio file not found"
-msgstr ""
+msgstr "Audio file not found"
 
 #: buzz/widgets/transcription_viewer/speaker_identification_widget.py
 msgid "Step 2: Name speakers"
-msgstr ""
+msgstr "Step 2: Name speakers"
 
 #: buzz/widgets/transcription_viewer/speaker_identification_widget.py
 msgid "Play sample"
-msgstr ""
+msgstr "Play sample"
 
 #: buzz/widgets/transcription_viewer/speaker_identification_widget.py
 msgid "Save as new recording"
-msgstr ""
+msgstr "Save as new recording"
 
 #: buzz/widgets/transcription_viewer/speaker_identification_widget.py
 msgid "Save"
-msgstr ""
+msgstr "Save"
 
 #: buzz/widgets/transcription_viewer/speaker_identification_widget.py
 msgid "Cancelling..."
-msgstr ""
+msgstr "Cancelling..."
 
 #: buzz/widgets/transcription_viewer/speaker_identification_widget.py
 msgid "Cancelled"
-msgstr ""
+msgstr "Cancelled"
 
 #: buzz/widgets/transcription_viewer/speaker_identification_widget.py
 msgid "Showing the result of the previous identification"
-msgstr ""
+msgstr "Showing the result of the previous identification"
 
 #: buzz/widgets/transcription_viewer/export_transcription_menu.py
 msgid "DOCX – Speakers"
-msgstr ""
+msgstr "DOCX – Speakers"
 
 #: buzz/widgets/transcription_viewer/export_transcription_menu.py
 msgid "Save File"
-msgstr ""
+msgstr "Save File"
 
 #: buzz/widgets/transcription_viewer/export_transcription_menu.py
 msgid "Text files"
-msgstr ""
+msgstr "Text files"
 
 #: buzz/widgets/transcription_viewer/export_transcription_menu.py
 msgid "Include timestamps for each speaker turn?"
-msgstr ""
+msgstr "Include timestamps for each speaker turn?"
 
 #: buzz/widgets/transcription_viewer/export_transcription_menu.py
 msgid "Word documents"
-msgstr ""
+msgstr "Word documents"
 
 #: buzz/widgets/transcription_viewer/export_transcription_menu.py
 msgid "Export Failed"
-msgstr ""
+msgstr "Export Failed"
 
 #: buzz/widgets/model_download_progress_dialog.py
 msgid "Downloading model"
-msgstr ""
+msgstr "Downloading model"
 
 #: buzz/widgets/model_download_progress_dialog.py
 msgid "remaining"
-msgstr ""
+msgstr "remaining"
 
 #: buzz/widgets/menu_bar.py
 msgid "Import File..."
-msgstr ""
+msgstr "Import File..."
 
 #: buzz/widgets/menu_bar.py
 msgid "Import URL..."
-msgstr ""
+msgstr "Import URL..."
 
 #: buzz/widgets/menu_bar.py
 msgid "Import Folder..."
-msgstr ""
+msgstr "Import Folder..."
 
 #: buzz/widgets/menu_bar.py
 msgid "Preferences..."
-msgstr ""
+msgstr "Preferences..."
 
 #: buzz/widgets/menu_bar.py
 msgid "Help"
-msgstr ""
+msgstr "Help"
 
 #: buzz/widgets/menu_bar.py
 msgid "Plugins..."
-msgstr ""
+msgstr "Plugins..."
 
 #: buzz/widgets/menu_bar.py
 msgid "File"
-msgstr ""
+msgstr "File"
 
 #: buzz/widgets/main_window.py
 msgid ""
 "Are you sure you want to delete the selected transcription(s)? This action "
 "cannot be undone."
 msgstr ""
+"Are you sure you want to delete the selected transcription(s)? This action "
+"cannot be undone."
 
 #: buzz/widgets/main_window.py
 msgid "Select audio file"
-msgstr ""
+msgstr "Select audio file"
 
 #: buzz/widgets/main_window.py
 msgid "Select folder"
-msgstr ""
+msgstr "Select folder"
 
 #: buzz/widgets/main_window.py
 msgid "Unable to save OpenAI API key to keyring"
-msgstr ""
+msgstr "Unable to save OpenAI API key to keyring"
 
 #: buzz/transcriber/local_whisper_cpp_server_transcriber.py
 #: buzz/transcriber/recording_transcriber.py
 msgid "Whisper server failed to start. Check logs for details."
-msgstr ""
+msgstr "Whisper server failed to start. Check logs for details."
 
 #: buzz/transcriber/local_whisper_cpp_server_transcriber.py
 #: buzz/transcriber/recording_transcriber.py
@@ -1486,561 +1532,584 @@ msgid ""
 "with a smaller model. To force CPU mode use BUZZ_FORCE_CPU=TRUE environment "
 "variable."
 msgstr ""
+"Whisper server failed to start due to insufficient memory. Please try again "
+"with a smaller model. To force CPU mode use BUZZ_FORCE_CPU=TRUE environment "
+"variable."
 
 #: buzz/transcriber/transcriber.py
 msgid "Translate to English"
-msgstr ""
+msgstr "Translate to English"
 
 #: buzz/transcriber/transcriber.py
 msgid "Transcribe"
-msgstr ""
+msgstr "Transcribe"
 
 #: buzz/transcriber/transcriber.py
 msgid "Chinese"
-msgstr ""
+msgstr "Chinese"
 
 #: buzz/transcriber/transcriber.py
 msgid "Korean"
-msgstr ""
+msgstr "Korean"
 
 #: buzz/transcriber/transcriber.py
 msgid "Portuguese"
-msgstr ""
+msgstr "Portuguese"
 
 #: buzz/transcriber/transcriber.py
 msgid "Arabic"
-msgstr ""
+msgstr "Arabic"
 
 #: buzz/transcriber/transcriber.py
 msgid "Swedish"
-msgstr ""
+msgstr "Swedish"
 
 #: buzz/transcriber/transcriber.py
 msgid "Indonesian"
-msgstr ""
+msgstr "Indonesian"
 
 #: buzz/transcriber/transcriber.py
 msgid "Hindi"
-msgstr ""
+msgstr "Hindi"
 
 #: buzz/transcriber/transcriber.py
 msgid "Finnish"
-msgstr ""
+msgstr "Finnish"
 
 #: buzz/transcriber/transcriber.py
 msgid "Vietnamese"
-msgstr ""
+msgstr "Vietnamese"
 
 #: buzz/transcriber/transcriber.py
 msgid "Hebrew"
-msgstr ""
+msgstr "Hebrew"
 
 #: buzz/transcriber/transcriber.py
 msgid "Greek"
-msgstr ""
+msgstr "Greek"
 
 #: buzz/transcriber/transcriber.py
 msgid "Malay"
-msgstr ""
+msgstr "Malay"
 
 #: buzz/transcriber/transcriber.py
 msgid "Czech"
-msgstr ""
+msgstr "Czech"
 
 #: buzz/transcriber/transcriber.py
 msgid "Romanian"
-msgstr ""
+msgstr "Romanian"
 
 #: buzz/transcriber/transcriber.py
 msgid "Hungarian"
-msgstr ""
+msgstr "Hungarian"
 
 #: buzz/transcriber/transcriber.py
 msgid "Tamil"
-msgstr ""
+msgstr "Tamil"
 
 #: buzz/transcriber/transcriber.py
 msgid "Norwegian"
-msgstr ""
+msgstr "Norwegian"
 
 #: buzz/transcriber/transcriber.py
 msgid "Thai"
-msgstr ""
+msgstr "Thai"
 
 #: buzz/transcriber/transcriber.py
 msgid "Urdu"
-msgstr ""
+msgstr "Urdu"
 
 #: buzz/transcriber/transcriber.py
 msgid "Croatian"
-msgstr ""
+msgstr "Croatian"
 
 #: buzz/transcriber/transcriber.py
 msgid "Bulgarian"
-msgstr ""
+msgstr "Bulgarian"
 
 #: buzz/transcriber/transcriber.py
 msgid "Lithuanian"
-msgstr ""
+msgstr "Lithuanian"
 
 #: buzz/transcriber/transcriber.py
 msgid "Latin"
-msgstr ""
+msgstr "Latin"
 
 #: buzz/transcriber/transcriber.py
 msgid "Maori"
-msgstr ""
+msgstr "Maori"
 
 #: buzz/transcriber/transcriber.py
 msgid "Malayalam"
-msgstr ""
+msgstr "Malayalam"
 
 #: buzz/transcriber/transcriber.py
 msgid "Welsh"
-msgstr ""
+msgstr "Welsh"
 
 #: buzz/transcriber/transcriber.py
 msgid "Slovak"
-msgstr ""
+msgstr "Slovak"
 
 #: buzz/transcriber/transcriber.py
 msgid "Telugu"
-msgstr ""
+msgstr "Telugu"
 
 #: buzz/transcriber/transcriber.py
 msgid "Persian"
-msgstr ""
+msgstr "Persian"
 
 #: buzz/transcriber/transcriber.py
 msgid "Bengali"
-msgstr ""
+msgstr "Bengali"
 
 #: buzz/transcriber/transcriber.py
 msgid "Serbian"
-msgstr ""
+msgstr "Serbian"
 
 #: buzz/transcriber/transcriber.py
 msgid "Azerbaijani"
-msgstr ""
+msgstr "Azerbaijani"
 
 #: buzz/transcriber/transcriber.py
 msgid "Slovenian"
-msgstr ""
+msgstr "Slovenian"
 
 #: buzz/transcriber/transcriber.py
 msgid "Kannada"
-msgstr ""
+msgstr "Kannada"
 
 #: buzz/transcriber/transcriber.py
 msgid "Estonian"
-msgstr ""
+msgstr "Estonian"
 
 #: buzz/transcriber/transcriber.py
 msgid "Macedonian"
-msgstr ""
+msgstr "Macedonian"
 
 #: buzz/transcriber/transcriber.py
 msgid "Breton"
-msgstr ""
+msgstr "Breton"
 
 #: buzz/transcriber/transcriber.py
 msgid "Basque"
-msgstr ""
+msgstr "Basque"
 
 #: buzz/transcriber/transcriber.py
 msgid "Icelandic"
-msgstr ""
+msgstr "Icelandic"
 
 #: buzz/transcriber/transcriber.py
 msgid "Armenian"
-msgstr ""
+msgstr "Armenian"
 
 #: buzz/transcriber/transcriber.py
 msgid "Nepali"
-msgstr ""
+msgstr "Nepali"
 
 #: buzz/transcriber/transcriber.py
 msgid "Mongolian"
-msgstr ""
+msgstr "Mongolian"
 
 #: buzz/transcriber/transcriber.py
 msgid "Bosnian"
-msgstr ""
+msgstr "Bosnian"
 
 #: buzz/transcriber/transcriber.py
 msgid "Kazakh"
-msgstr ""
+msgstr "Kazakh"
 
 #: buzz/transcriber/transcriber.py
 msgid "Albanian"
-msgstr ""
+msgstr "Albanian"
 
 #: buzz/transcriber/transcriber.py
 msgid "Swahili"
-msgstr ""
+msgstr "Swahili"
 
 #: buzz/transcriber/transcriber.py
 msgid "Galician"
-msgstr ""
+msgstr "Galician"
 
 #: buzz/transcriber/transcriber.py
 msgid "Marathi"
-msgstr ""
+msgstr "Marathi"
 
 #: buzz/transcriber/transcriber.py
 msgid "Punjabi"
-msgstr ""
+msgstr "Punjabi"
 
 #: buzz/transcriber/transcriber.py
 msgid "Sinhala"
-msgstr ""
+msgstr "Sinhala"
 
 #: buzz/transcriber/transcriber.py
 msgid "Khmer"
-msgstr ""
+msgstr "Khmer"
 
 #: buzz/transcriber/transcriber.py
 msgid "Shona"
-msgstr ""
+msgstr "Shona"
 
 #: buzz/transcriber/transcriber.py
 msgid "Yoruba"
-msgstr ""
+msgstr "Yoruba"
 
 #: buzz/transcriber/transcriber.py
 msgid "Somali"
-msgstr ""
+msgstr "Somali"
 
 #: buzz/transcriber/transcriber.py
 msgid "Afrikaans"
-msgstr ""
+msgstr "Afrikaans"
 
 #: buzz/transcriber/transcriber.py
 msgid "Occitan"
-msgstr ""
+msgstr "Occitan"
 
 #: buzz/transcriber/transcriber.py
 msgid "Georgian"
-msgstr ""
+msgstr "Georgian"
 
 #: buzz/transcriber/transcriber.py
 msgid "Belarusian"
-msgstr ""
+msgstr "Belarusian"
 
 #: buzz/transcriber/transcriber.py
 msgid "Tajik"
-msgstr ""
+msgstr "Tajik"
 
 #: buzz/transcriber/transcriber.py
 msgid "Sindhi"
-msgstr ""
+msgstr "Sindhi"
 
 #: buzz/transcriber/transcriber.py
 msgid "Gujarati"
-msgstr ""
+msgstr "Gujarati"
 
 #: buzz/transcriber/transcriber.py
 msgid "Amharic"
-msgstr ""
+msgstr "Amharic"
 
 #: buzz/transcriber/transcriber.py
 msgid "Yiddish"
-msgstr ""
+msgstr "Yiddish"
 
 #: buzz/transcriber/transcriber.py
 msgid "Lao"
-msgstr ""
+msgstr "Lao"
 
 #: buzz/transcriber/transcriber.py
 msgid "Uzbek"
-msgstr ""
+msgstr "Uzbek"
 
 #: buzz/transcriber/transcriber.py
 msgid "Faroese"
-msgstr ""
+msgstr "Faroese"
 
 #: buzz/transcriber/transcriber.py
 msgid "Haitian Creole"
-msgstr ""
+msgstr "Haitian Creole"
 
 #: buzz/transcriber/transcriber.py
 msgid "Pashto"
-msgstr ""
+msgstr "Pashto"
 
 #: buzz/transcriber/transcriber.py
 msgid "Turkmen"
-msgstr ""
+msgstr "Turkmen"
 
 #: buzz/transcriber/transcriber.py
 msgid "Nynorsk"
-msgstr ""
+msgstr "Nynorsk"
 
 #: buzz/transcriber/transcriber.py
 msgid "Maltese"
-msgstr ""
+msgstr "Maltese"
 
 #: buzz/transcriber/transcriber.py
 msgid "Sanskrit"
-msgstr ""
+msgstr "Sanskrit"
 
 #: buzz/transcriber/transcriber.py
 msgid "Luxembourgish"
-msgstr ""
+msgstr "Luxembourgish"
 
 #: buzz/transcriber/transcriber.py
 msgid "Myanmar"
-msgstr ""
+msgstr "Myanmar"
 
 #: buzz/transcriber/transcriber.py
 msgid "Tibetan"
-msgstr ""
+msgstr "Tibetan"
 
 #: buzz/transcriber/transcriber.py
 msgid "Tagalog"
-msgstr ""
+msgstr "Tagalog"
 
 #: buzz/transcriber/transcriber.py
 msgid "Malagasy"
-msgstr ""
+msgstr "Malagasy"
 
 #: buzz/transcriber/transcriber.py
 msgid "Assamese"
-msgstr ""
+msgstr "Assamese"
 
 #: buzz/transcriber/transcriber.py
 msgid "Tatar"
-msgstr ""
+msgstr "Tatar"
 
 #: buzz/transcriber/transcriber.py
 msgid "Hawaiian"
-msgstr ""
+msgstr "Hawaiian"
 
 #: buzz/transcriber/transcriber.py
 msgid "Lingala"
-msgstr ""
+msgstr "Lingala"
 
 #: buzz/transcriber/transcriber.py
 msgid "Hausa"
-msgstr ""
+msgstr "Hausa"
 
 #: buzz/transcriber/transcriber.py
 msgid "Bashkir"
-msgstr ""
+msgstr "Bashkir"
 
 #: buzz/transcriber/transcriber.py
 msgid "Javanese"
-msgstr ""
+msgstr "Javanese"
 
 #: buzz/transcriber/transcriber.py
 msgid "Sundanese"
-msgstr ""
+msgstr "Sundanese"
 
 #: buzz/transcriber/transcriber.py
 msgid "Cantonese"
-msgstr ""
+msgstr "Cantonese"
 
 #: buzz/transcriber/speaker_identifier.py
 msgid ""
 "Most of the transcript does not match the audio. Check that the audio file, "
 "language and timestamps are correct."
 msgstr ""
+"Most of the transcript does not match the audio. Check that the audio file, "
+"language and timestamps are correct."
 
 #: buzz/transcriber/speaker_identifier.py
 msgid ""
 "This transcript is too long to align at once. Its segments may have no "
 "usable timestamps."
 msgstr ""
+"This transcript is too long to align at once. Its segments may have no "
+"usable timestamps."
 
 #: buzz/transcriber/recording_transcriber.py buzz/model_loader.py
 msgid "A connection error occurred"
-msgstr ""
+msgstr "A connection error occurred"
 
 #: buzz/transcriber/recording_transcriber.py
 msgid "Starting Whisper.cpp..."
-msgstr ""
+msgstr "Starting Whisper.cpp..."
 
 #: buzz/transcriber/recording_transcriber.py
 msgid "Starting transcription..."
-msgstr ""
+msgstr "Starting transcription..."
 
 #: buzz/model_loader.py
 msgid "Custom model URL is not provided"
-msgstr ""
+msgstr "Custom model URL is not provided"
 
 #: buzz/settings/shortcut.py
 msgid "Open Record Window"
-msgstr ""
+msgstr "Open Record Window"
 
 #: buzz/settings/shortcut.py
 msgid "Import File"
-msgstr ""
+msgstr "Import File"
 
 #: buzz/settings/shortcut.py
 msgid "Open Preferences Window"
-msgstr ""
+msgstr "Open Preferences Window"
 
 #: buzz/settings/shortcut.py
 msgid "View Transcript Text"
-msgstr ""
+msgstr "View Transcript Text"
 
 #: buzz/settings/shortcut.py
 msgid "View Transcript Translation"
-msgstr ""
+msgstr "View Transcript Translation"
 
 #: buzz/settings/shortcut.py
 msgid "View Transcript Timestamps"
-msgstr ""
+msgstr "View Transcript Timestamps"
 
 #: buzz/settings/shortcut.py
 msgid "Search Transcript"
-msgstr ""
+msgstr "Search Transcript"
 
 #: buzz/settings/shortcut.py
 msgid "Go to Next Transcript Search Result"
-msgstr ""
+msgstr "Go to Next Transcript Search Result"
 
 #: buzz/settings/shortcut.py
 msgid "Go to Previous Transcript Search Result"
-msgstr ""
+msgstr "Go to Previous Transcript Search Result"
 
 #: buzz/settings/shortcut.py
 msgid "Scroll to Current Text"
-msgstr ""
+msgstr "Scroll to Current Text"
 
 #: buzz/settings/shortcut.py
 msgid "Play/Pause Audio"
-msgstr ""
+msgstr "Play/Pause Audio"
 
 #: buzz/settings/shortcut.py
 msgid "Replay Current Segment"
-msgstr ""
+msgstr "Replay Current Segment"
 
 #: buzz/settings/shortcut.py
 msgid "Toggle Playback Controls"
-msgstr ""
+msgstr "Toggle Playback Controls"
 
 #: buzz/settings/shortcut.py
 msgid "Decrease Segment Start Time"
-msgstr ""
+msgstr "Decrease Segment Start Time"
 
 #: buzz/settings/shortcut.py
 msgid "Increase Segment Start Time"
-msgstr ""
+msgstr "Increase Segment Start Time"
 
 #: buzz/settings/shortcut.py
 msgid "Decrease Segment End Time"
-msgstr ""
+msgstr "Decrease Segment End Time"
 
 #: buzz/settings/shortcut.py
 msgid "Increase Segment End Time"
-msgstr ""
+msgstr "Increase Segment End Time"
 
 #: buzz/settings/recording_transcriber_mode.py
 msgid "Append below"
-msgstr ""
+msgstr "Append below"
 
 #: buzz/settings/recording_transcriber_mode.py
 msgid "Append above"
-msgstr ""
+msgstr "Append above"
 
 #: buzz/settings/recording_transcriber_mode.py
 msgid "Append and correct"
-msgstr ""
+msgstr "Append and correct"
 
 #: buzz/plugins/enhanced_language_detection/plugin.py
 msgid "Enhanced language detection"
-msgstr ""
+msgstr "Enhanced language detection"
 
 #: buzz/plugins/enhanced_language_detection/plugin.py
 msgid ""
 "Detect the spoken language with whisper.cpp before transcription (using the "
 "largest downloaded model, or the tiny model otherwise) and use it for the "
-"transcription and exported file names. Only runs when the language is set to "
-"auto-detect."
+"transcription and exported file names. Only runs when the language is set to"
+" auto-detect."
 msgstr ""
+"Detect the spoken language with whisper.cpp before transcription (using the "
+"largest downloaded model, or the tiny model otherwise) and use it for the "
+"transcription and exported file names. Only runs when the language is set to"
+" auto-detect."
 
 #: buzz/plugins/enhanced_language_detection/plugin.py
 msgid "Download tiny model if none available"
-msgstr ""
+msgstr "Download tiny model if none available"
 
 #: buzz/plugins/enhanced_language_detection/plugin.py
 msgid ""
 "If no whisper.cpp model is downloaded, download the tiny model to use for "
 "language detection."
 msgstr ""
+"If no whisper.cpp model is downloaded, download the tiny model to use for "
+"language detection."
 
 #: buzz/plugins/export_docx/plugin.py
 msgid "Export to DOCX"
-msgstr ""
+msgstr "Export to DOCX"
 
 #: buzz/plugins/export_docx/plugin.py
 msgid ""
 "Export the transcript to a Microsoft Word (.docx) file after transcription, "
 "optionally including timestamps."
 msgstr ""
+"Export the transcript to a Microsoft Word (.docx) file after transcription, "
+"optionally including timestamps."
 
 #: buzz/plugins/export_docx/plugin.py buzz/plugins/ai_summary/plugin.py
 msgid "Leave empty to save next to the source file."
-msgstr ""
+msgstr "Leave empty to save next to the source file."
 
 #: buzz/plugins/export_docx/plugin.py
 msgid "Include timestamps"
-msgstr ""
+msgstr "Include timestamps"
 
 #: buzz/plugins/transcript_resizer/plugin.py
 msgid "Automatic Transcript Resizer"
-msgstr ""
+msgstr "Automatic Transcript Resizer"
 
 #: buzz/plugins/transcript_resizer/plugin.py
 msgid ""
-"When a transcription has word-level timings, automatically regroup the words "
-"into properly sized subtitles and replace the result. Mirrors the Merge "
+"When a transcription has word-level timings, automatically regroup the words"
+" into properly sized subtitles and replace the result. Mirrors the Merge "
 "options of the transcript resizer."
 msgstr ""
+"When a transcription has word-level timings, automatically regroup the words"
+" into properly sized subtitles and replace the result. Mirrors the Merge "
+"options of the transcript resizer."
 
 #: buzz/plugins/transcript_resizer/plugin.py
 msgid "Merge gap (seconds)"
-msgstr ""
+msgstr "Merge gap (seconds)"
 
 #: buzz/plugins/transcript_resizer/plugin.py
 msgid "Punctuation"
-msgstr ""
+msgstr "Punctuation"
 
 #: buzz/plugins/transcript_resizer/plugin.py
 msgid "Maximum subtitle length"
-msgstr ""
+msgstr "Maximum subtitle length"
 
 #: buzz/plugins/skip_already_transcribed/plugin.py
 msgid "Skip Already Transcribed"
-msgstr ""
+msgstr "Skip Already Transcribed"
 
 #: buzz/plugins/skip_already_transcribed/plugin.py
 msgid "Skip transcription if results already exist on disk or in the database"
 msgstr ""
+"Skip transcription if results already exist on disk or in the database"
 
 #: buzz/plugins/skip_already_transcribed/plugin.py
 msgid "Check for existing result files"
-msgstr ""
+msgstr "Check for existing result files"
 
 #: buzz/plugins/skip_already_transcribed/plugin.py
 msgid ""
-"Skip if a .txt, .srt, or .vtt file matching the audio filename is found next "
-"to it"
+"Skip if a .txt, .srt, or .vtt file matching the audio filename is found next"
+" to it"
 msgstr ""
+"Skip if a .txt, .srt, or .vtt file matching the audio filename is found next"
+" to it"
 
 #: buzz/plugins/skip_already_transcribed/plugin.py
 msgid "Check in transcription database"
-msgstr ""
+msgstr "Check in transcription database"
 
 #: buzz/plugins/skip_already_transcribed/plugin.py
 msgid ""
 "Skip if this file has already been transcribed and the record exists in the "
 "database"
 msgstr ""
+"Skip if this file has already been transcribed and the record exists in the "
+"database"
 
 #: buzz/plugins/reexport_after_editing/plugin.py
 msgid "Re-export after editing"
-msgstr ""
+msgstr "Re-export after editing"
 
 #: buzz/plugins/reexport_after_editing/plugin.py
 msgid ""
@@ -2048,54 +2117,181 @@ msgid ""
 "the formats chosen when it was transcribed, once the viewer is closed. "
 "Transcripts that were not exported are skipped."
 msgstr ""
+"When a transcript is changed in the transcript viewer, export it again in "
+"the formats chosen when it was transcribed, once the viewer is closed. "
+"Transcripts that were not exported are skipped."
 
 #: buzz/plugins/reexport_after_editing/plugin.py
 msgid "File name"
-msgstr ""
+msgstr "File name"
 
 #: buzz/plugins/reexport_after_editing/plugin.py
 msgid ""
-"Name of the exported files, without extension. Available variables: "
-"{{ input_file_name }}, {{ task }}, {{ language }}, {{ model_type }}, "
-"{{ model_size }}, {{ date_time }}. A file with the same name is overwritten."
+"Name of the exported files, without extension. Available variables: {{ "
+"input_file_name }}, {{ task }}, {{ language }}, {{ model_type }}, {{ "
+"model_size }}, {{ date_time }}. A file with the same name is overwritten."
 msgstr ""
+"Name of the exported files, without extension. Available variables: {{ "
+"input_file_name }}, {{ task }}, {{ language }}, {{ model_type }}, {{ "
+"model_size }}, {{ date_time }}. A file with the same name is overwritten."
 
 #: buzz/plugins/ai_summary/plugin.py
 msgid "AI Summary"
-msgstr ""
+msgstr "AI Summary"
 
 #: buzz/plugins/ai_summary/plugin.py
 msgid ""
 "Generate an AI summary of the transcript via an OpenAI-compatible API and "
 "save it to the Notes field and/or a file."
 msgstr ""
+"Generate an AI summary of the transcript via an OpenAI-compatible API and "
+"save it to the Notes field and/or a file."
 
 #: buzz/plugins/ai_summary/plugin.py
 msgid "API base URL"
-msgstr ""
+msgstr "API base URL"
 
 #: buzz/plugins/ai_summary/plugin.py
 msgid "API key"
-msgstr ""
+msgstr "API key"
 
 #: buzz/plugins/ai_summary/plugin.py
 msgid "Summarization prompt"
-msgstr ""
+msgstr "Summarization prompt"
 
 #: buzz/plugins/ai_summary/plugin.py
 msgid "Save summary to Notes"
-msgstr ""
+msgstr "Save summary to Notes"
 
 #: buzz/plugins/ai_summary/plugin.py
 msgid "Save summary to a file"
-msgstr ""
+msgstr "Save summary to a file"
 
 #: buzz/plugins/ai_summary/plugin.py
 msgid "Output folder (for file)"
-msgstr ""
+msgstr "Output folder (for file)"
 
 #: buzz/file_transcriber_queue_worker.py
 msgid ""
 "Speech extraction failed! Check your internet connection — a model may need "
 "to be downloaded."
 msgstr ""
+"Speech extraction failed! Check your internet connection — a model may need "
+"to be downloaded."
+
+#: buzz/widgets/empty_state_widget.py:1
+msgid "Advanced options"
+msgstr "Advanced options"
+
+#: buzz/widgets/empty_state_widget.py:1
+msgid "Drag and drop audio or video files here to get started"
+msgstr "Drag and drop audio or video files here to get started"
+
+#: buzz/widgets/empty_state_widget.py:1
+msgid "Transcribe audio and video easily"
+msgstr "Transcribe audio and video easily"
+
+#: buzz/widgets/empty_state_widget.py:1
+msgid "File:"
+msgstr "File:"
+
+#: buzz/widgets/empty_state_widget.py:1
+msgid "Files:"
+msgstr "Files:"
+
+#: buzz/widgets/empty_state_widget.py:1
+msgid "Record audio from microphone"
+msgstr "Record audio from microphone"
+
+#: buzz/widgets/empty_state_widget.py:1
+msgid "Transcribe audio or video file"
+msgstr "Transcribe audio or video file"
+
+#: buzz/widgets/empty_state_widget.py:1
+msgid "Transcribe from audio URL"
+msgstr "Transcribe from audio URL"
+
+#: buzz/widgets/empty_state_widget.py:1
+msgid "Open and view transcript"
+msgstr "Open and view transcript"
+
+#: buzz/widgets/empty_state_widget.py:1
+msgid "Cancel transcription in progress"
+msgstr "Cancel transcription in progress"
+
+#: buzz/widgets/empty_state_widget.py:1
+msgid "Clear completed transcriptions"
+msgstr "Clear completed transcriptions"
+
+#: buzz/widgets/transcription_viewer/transcription_viewer_widget.py
+msgid "Translate with AI"
+msgstr "Translate with AI"
+
+#: buzz/widgets/main_window_toolbar.py buzz/widgets/main_window.py
+msgid "Delete selected items"
+msgstr "Delete selected items"
+
+#: buzz/widgets/main_window.py
+msgid ""
+"Are you sure you want to delete the selected transcription(s)? Running or "
+"queued tasks will be canceled. This action cannot be undone."
+msgstr ""
+"Are you sure you want to delete the selected transcription(s)? Running or "
+"queued tasks will be canceled. This action cannot be undone."
+
+#: buzz/widgets/transcriber/file_transcriber_widget.py
+msgid "{first_file} (+{count} other files)"
+msgstr "{first_file} (+{count} other files)"
+
+#: buzz/widgets/transcriber/file_transcriber_widget.py
+msgid ""
+"Model path is empty. Check BUZZ_MODEL_ROOT and ensure the model is available"
+" offline"
+msgstr ""
+"Model path is empty. Check BUZZ_MODEL_ROOT and ensure the model is available"
+" offline"
+
+#: buzz/transcriber/transcriber.py
+msgid ""
+"Large-v3-turbo does not support translation to English. Choose a "
+"multilingual model such as Small or Large-v3."
+msgstr ""
+"Large-v3-turbo does not support translation to English. Choose a "
+"multilingual model such as Small or Large-v3."
+
+#: buzz/widgets/transcription_tasks_table_widget.py
+msgid "ETA"
+msgstr "ETA"
+
+msgid "Cancel tasks in progress or queued"
+msgstr "Cancel tasks in progress or queued"
+
+msgid "View update"
+msgstr "View update"
+
+msgid "{minutes} min {seconds} sec"
+msgstr "{minutes} min {seconds} sec"
+
+msgid "{hours} hr {minutes} min {seconds} sec"
+msgstr "{hours} hr {minutes} min {seconds} sec"
+
+msgid "{seconds} sec"
+msgstr "{seconds} sec"
+
+msgid "Media files"
+msgstr "Media files"
+
+msgid "Audio files"
+msgstr "Audio files"
+
+msgid "Video files"
+msgstr "Video files"
+
+msgid "Speed:"
+msgstr "Speed:"
+
+msgid "add-model-id-here"
+msgstr "add-model-id-here"
+
+msgid "(+{count} other files)"
+msgstr "(+{count} other files)"

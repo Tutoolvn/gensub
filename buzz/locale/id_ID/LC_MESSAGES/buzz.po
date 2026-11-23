@@ -1,0 +1,2312 @@
+# Buzz interface translations.
+# Distributed under the same license as Buzz.
+msgid ""
+msgstr ""
+"Project-Id-Version: Buzz\n"
+"Language: id_ID\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: buzz/widgets/import_url_dialog.py buzz/settings/shortcut.py
+msgid "Import URL"
+msgstr "Impor URL"
+
+#: buzz/widgets/import_url_dialog.py
+msgid "https://example.com/audio.mp3"
+msgstr "https://example.com/audio.mp3"
+
+#: buzz/widgets/import_url_dialog.py
+#: buzz/widgets/preferences_dialog/preferences_dialog.py
+#: buzz/widgets/preferences_dialog/models_preferences_widget.py
+#: buzz/widgets/transcriber/advanced_settings_dialog.py
+#: buzz/widgets/plugins_dialog/plugins_dialog.py
+#: buzz/widgets/plugins_dialog/plugin_settings_dialog.py
+#: buzz/widgets/main_window.py
+msgid "Ok"
+msgstr "Oke"
+
+#: buzz/widgets/import_url_dialog.py
+#: buzz/widgets/preferences_dialog/preferences_dialog.py
+#: buzz/widgets/preferences_dialog/models_preferences_widget.py
+#: buzz/widgets/plugins_dialog/plugins_dialog.py
+#: buzz/widgets/plugins_dialog/plugin_settings_dialog.py
+#: buzz/widgets/transcription_viewer/speaker_identification_widget.py
+#: buzz/widgets/model_download_progress_dialog.py buzz/widgets/main_window.py
+msgid "Cancel"
+msgstr "Batalkan"
+
+#: buzz/widgets/import_url_dialog.py
+msgid "URL:"
+msgstr "URL:"
+
+#: buzz/widgets/import_url_dialog.py
+msgid "Invalid URL"
+msgstr "URL tidak valid"
+
+#: buzz/widgets/import_url_dialog.py
+msgid "The URL you entered is invalid."
+msgstr "URL yang Anda masukkan tidak valid."
+
+#: buzz/widgets/presentation_window.py
+msgid "Live Transcript Presentation"
+msgstr "Presentasi Transkrip Langsung"
+
+#: buzz/widgets/system_tray.py
+msgid "Show Buzz"
+msgstr "Tampilkan Buzz"
+
+#: buzz/widgets/system_tray.py buzz/widgets/menu_bar.py
+msgid "Quit"
+msgstr "Keluar"
+
+#: buzz/widgets/preferences_dialog/shortcuts_editor_preferences_widget.py
+msgid "Reset to Defaults"
+msgstr "Atur Ulang ke Default"
+
+#: buzz/widgets/preferences_dialog/general_preferences_widget.py
+#: buzz/transcriber/transcriber.py
+msgid "English"
+msgstr "Inggris"
+
+#: buzz/widgets/preferences_dialog/general_preferences_widget.py
+#: buzz/transcriber/transcriber.py
+msgid "Catalan"
+msgstr "Katalan"
+
+#: buzz/widgets/preferences_dialog/general_preferences_widget.py
+#: buzz/transcriber/transcriber.py
+msgid "Danish"
+msgstr "Denmark"
+
+#: buzz/widgets/preferences_dialog/general_preferences_widget.py
+#: buzz/transcriber/transcriber.py
+msgid "Dutch"
+msgstr "Belanda"
+
+#: buzz/widgets/preferences_dialog/general_preferences_widget.py
+#: buzz/transcriber/transcriber.py
+msgid "French"
+msgstr "Perancis"
+
+#: buzz/widgets/preferences_dialog/general_preferences_widget.py
+#: buzz/transcriber/transcriber.py
+msgid "German"
+msgstr "Jerman"
+
+#: buzz/widgets/preferences_dialog/general_preferences_widget.py
+#: buzz/transcriber/transcriber.py
+msgid "Spanish"
+msgstr "Spanyol"
+
+#: buzz/widgets/preferences_dialog/general_preferences_widget.py
+#: buzz/transcriber/transcriber.py
+msgid "Italian"
+msgstr "Italia"
+
+#: buzz/widgets/preferences_dialog/general_preferences_widget.py
+#: buzz/transcriber/transcriber.py
+msgid "Japanese"
+msgstr "Jepang"
+
+#: buzz/widgets/preferences_dialog/general_preferences_widget.py
+#: buzz/transcriber/transcriber.py
+msgid "Latvian"
+msgstr "Latvia"
+
+#: buzz/widgets/preferences_dialog/general_preferences_widget.py
+#: buzz/transcriber/transcriber.py
+msgid "Polish"
+msgstr "Polandia"
+
+#: buzz/widgets/preferences_dialog/general_preferences_widget.py
+msgid "Portuguese (Brazil)"
+msgstr "Portugis (Brasil)"
+
+#: buzz/widgets/preferences_dialog/general_preferences_widget.py
+#: buzz/transcriber/transcriber.py
+msgid "Russian"
+msgstr "Rusia"
+
+#: buzz/widgets/preferences_dialog/general_preferences_widget.py
+#: buzz/transcriber/transcriber.py
+msgid "Turkish"
+msgstr "Turki"
+
+#: buzz/widgets/preferences_dialog/general_preferences_widget.py
+#: buzz/transcriber/transcriber.py
+msgid "Ukrainian"
+msgstr "Ukraina"
+
+#: buzz/widgets/preferences_dialog/general_preferences_widget.py
+msgid "Chinese (Simplified)"
+msgstr "Cina (Sederhana)"
+
+#: buzz/widgets/preferences_dialog/general_preferences_widget.py
+msgid "Chinese (Traditional)"
+msgstr "Cina (Tradisional)"
+
+#: buzz/widgets/preferences_dialog/general_preferences_widget.py
+msgid "Restart required!"
+msgstr "Mulai ulang diperlukan!"
+
+#: buzz/widgets/preferences_dialog/general_preferences_widget.py
+msgid "Ui Language"
+msgstr "Bahasa antarmuka"
+
+#: buzz/widgets/preferences_dialog/general_preferences_widget.py
+msgid "Font Size"
+msgstr "Ukuran Huruf"
+
+#: buzz/widgets/preferences_dialog/general_preferences_widget.py
+msgid "Minimize to system tray"
+msgstr "Minimalkan ke baki sistem"
+
+#: buzz/widgets/preferences_dialog/general_preferences_widget.py
+msgid "Close to system tray"
+msgstr "Tetap di baki sistem saat ditutup"
+
+#: buzz/widgets/preferences_dialog/general_preferences_widget.py
+msgid ""
+"Keep Buzz running when the main window is closed. Use Quit in the tray menu "
+"to exit."
+msgstr ""
+"Biarkan Buzz tetap berjalan saat jendela utama ditutup. Pilih Keluar di menu"
+" baki untuk keluar."
+
+#: buzz/widgets/preferences_dialog/general_preferences_widget.py
+msgid "Test"
+msgstr "Tes"
+
+#: buzz/widgets/preferences_dialog/general_preferences_widget.py
+msgid "OpenAI API key"
+msgstr "Kunci API OpenAI"
+
+#: buzz/widgets/preferences_dialog/general_preferences_widget.py
+msgid "OpenAI base url"
+msgstr "Url dasar OpenAI"
+
+#: buzz/widgets/preferences_dialog/general_preferences_widget.py
+msgid "OpenAI API model"
+msgstr "Model API OpenAI"
+
+#: buzz/widgets/preferences_dialog/general_preferences_widget.py
+msgid "Default export file name"
+msgstr "Nama file ekspor default"
+
+#: buzz/widgets/preferences_dialog/general_preferences_widget.py
+msgid "Enable live recording transcription export"
+msgstr "Aktifkan ekspor transkripsi rekaman langsung"
+
+#: buzz/widgets/preferences_dialog/general_preferences_widget.py
+#: buzz/widgets/preferences_dialog/folder_watch_preferences_widget.py
+#: buzz/widgets/transcriber/advanced_settings_dialog.py
+msgid "Browse"
+msgstr "Jelajahi"
+
+#: buzz/widgets/preferences_dialog/general_preferences_widget.py
+msgid "Export folder"
+msgstr "Folder ekspor"
+
+#: buzz/widgets/preferences_dialog/general_preferences_widget.py
+#: buzz/widgets/transcriber/advanced_settings_dialog.py
+msgid "Live recording mode"
+msgstr "Mode perekaman langsung"
+
+#: buzz/widgets/preferences_dialog/general_preferences_widget.py
+msgid ""
+"Note: Live recording export settings will be moved to the Advanced Settings "
+"in the Live Recording screen in a future version."
+msgstr ""
+"Catatan: Pengaturan ekspor rekaman langsung akan dipindahkan ke Pengaturan "
+"Lanjutan di layar Rekaman Langsung di versi mendatang."
+
+#: buzz/widgets/preferences_dialog/general_preferences_widget.py
+msgid "Use 8-bit quantization to reduce memory usage"
+msgstr "Gunakan kuantisasi 8-bit untuk mengurangi penggunaan memori"
+
+#: buzz/widgets/preferences_dialog/general_preferences_widget.py
+msgid ""
+"Applies to Huggingface and Faster Whisper models. Reduces GPU memory usage "
+"but may slightly decrease transcription quality."
+msgstr ""
+"Berlaku untuk model Hugging Face dan Faster Whisper. Penggunaan memori GPU "
+"berkurang, tetapi kualitas transkripsi mungkin sedikit menurun."
+
+#: buzz/widgets/preferences_dialog/general_preferences_widget.py
+msgid "Reduce GPU RAM"
+msgstr "Kurangi RAM GPU"
+
+#: buzz/widgets/preferences_dialog/general_preferences_widget.py
+msgid "Use only CPU and disable GPU acceleration"
+msgstr "Gunakan hanya CPU dan nonaktifkan akselerasi GPU"
+
+#: buzz/widgets/preferences_dialog/general_preferences_widget.py
+msgid "Set this if larger models do not fit your GPU memory and Buzz crashes"
+msgstr ""
+"Aktifkan jika model yang lebih besar tidak muat di memori GPU sehingga Buzz "
+"berhenti mendadak."
+
+#: buzz/widgets/preferences_dialog/general_preferences_widget.py
+msgid "Disable GPU"
+msgstr "Nonaktifkan GPU"
+
+#: buzz/widgets/preferences_dialog/general_preferences_widget.py
+msgid "Prevent system sleep while transcriptions are queued"
+msgstr "Cegah sistem tidur saat transkripsi berada dalam antrean"
+
+#: buzz/widgets/preferences_dialog/general_preferences_widget.py
+msgid "OpenAI API Key Test"
+msgstr "Tes Kunci API OpenAI"
+
+#: buzz/widgets/preferences_dialog/general_preferences_widget.py
+msgid ""
+"Your API key is valid. Buzz will use this key to perform Whisper API "
+"transcriptions and AI translations."
+msgstr ""
+"Kunci API Anda valid. Buzz akan menggunakan kunci ini untuk melakukan "
+"transkripsi Whisper API dan terjemahan AI."
+
+#: buzz/widgets/preferences_dialog/general_preferences_widget.py
+msgid "Invalid API key"
+msgstr "Kunci API tidak valid"
+
+#: buzz/widgets/preferences_dialog/general_preferences_widget.py
+msgid ""
+"API supports only base64 characters (A-Za-z0-9+/=_-). Other characters in "
+"API key may cause errors."
+msgstr ""
+"API hanya mendukung karakter base64 (A-Za-z0-9+/=_-). Karakter lain dalam "
+"kunci API dapat menyebabkan kesalahan."
+
+#: buzz/widgets/preferences_dialog/general_preferences_widget.py
+#: buzz/widgets/transcriber/advanced_settings_dialog.py
+msgid "Select Export Folder"
+msgstr "Pilih folder ekspor"
+
+#: buzz/widgets/preferences_dialog/general_preferences_widget.py
+msgid ""
+"OpenAI API returned invalid response. Please check the API url or your key. "
+"Transcription and translation may still work if the API does not support key"
+" validation."
+msgstr ""
+"OpenAI API mengembalikan respons yang tidak valid. Silakan periksa url API "
+"atau kunci Anda. Transkripsi dan terjemahan mungkin masih berfungsi jika API"
+" tidak mendukung validasi kunci."
+
+#: buzz/widgets/preferences_dialog/folder_watch_preferences_widget.py
+msgid "Enable folder watch"
+msgstr "Aktifkan pemantauan folder"
+
+#: buzz/widgets/preferences_dialog/folder_watch_preferences_widget.py
+msgid "Delete processed files"
+msgstr "Hapus file yang diproses"
+
+#: buzz/widgets/preferences_dialog/folder_watch_preferences_widget.py
+msgid "Note: Audio playback will not be available"
+msgstr "Catatan: Pemutaran audio tidak akan tersedia"
+
+#: buzz/widgets/preferences_dialog/folder_watch_preferences_widget.py
+msgid "Input folder"
+msgstr "Folder masukan"
+
+#: buzz/widgets/preferences_dialog/folder_watch_preferences_widget.py
+#: buzz/plugins/export_docx/plugin.py
+msgid "Output folder"
+msgstr "Folder keluaran"
+
+#: buzz/widgets/preferences_dialog/folder_watch_preferences_widget.py
+#: buzz/widgets/transcriber/file_transcriber_widget.py
+msgid "Speaker identification"
+msgstr "Identifikasi pembicara"
+
+#: buzz/widgets/preferences_dialog/folder_watch_preferences_widget.py
+msgid "Select Input Folder"
+msgstr "Pilih Folder Masukan"
+
+#: buzz/widgets/preferences_dialog/folder_watch_preferences_widget.py
+msgid "Select Output Folder"
+msgstr "Pilih Folder Keluaran"
+
+#: buzz/widgets/preferences_dialog/folder_watch_preferences_widget.py
+#: buzz/widgets/preferences_dialog/models_preferences_widget.py
+#: buzz/widgets/transcription_tasks_table_widget.py
+#: buzz/widgets/update_dialog.py buzz/widgets/main_window.py
+#: buzz/model_loader.py
+msgid "Error"
+msgstr "Kesalahan"
+
+#: buzz/widgets/preferences_dialog/folder_watch_preferences_widget.py
+msgid ""
+"The output folder cannot be the input folder or a subfolder of it. This "
+"would cause transcriptions to be processed repeatedly. Please choose a "
+"different output folder."
+msgstr ""
+"Folder keluaran tidak boleh berupa folder masukan atau subfoldernya. Hal ini"
+" akan menyebabkan transkripsi diproses berulang kali. Silakan pilih folder "
+"keluaran lain."
+
+#: buzz/widgets/preferences_dialog/preferences_dialog.py
+msgid "Preferences"
+msgstr "Preferensi"
+
+#: buzz/widgets/preferences_dialog/preferences_dialog.py
+msgid "General"
+msgstr "Umum"
+
+#: buzz/widgets/preferences_dialog/preferences_dialog.py
+msgid "Models"
+msgstr "Model"
+
+#: buzz/widgets/preferences_dialog/preferences_dialog.py
+msgid "Shortcuts"
+msgstr "Pintasan"
+
+#: buzz/widgets/preferences_dialog/preferences_dialog.py
+msgid "Folder Watch"
+msgstr "Pemantauan folder"
+
+#: buzz/widgets/preferences_dialog/models_preferences_widget.py
+msgid "What model should I use?"
+msgstr "Model apa yang harus saya gunakan?"
+
+#: buzz/widgets/preferences_dialog/models_preferences_widget.py
+msgid "Group"
+msgstr "Kelompok"
+
+#: buzz/widgets/preferences_dialog/models_preferences_widget.py
+msgid "Huggingface ID of a Faster whisper model"
+msgstr "ID Hugging Face untuk model Faster Whisper"
+
+#: buzz/widgets/preferences_dialog/models_preferences_widget.py
+msgid "Name for the custom model"
+msgstr "Nama untuk model khusus"
+
+#: buzz/widgets/preferences_dialog/models_preferences_widget.py
+msgid "Add local model file"
+msgstr "Tambahkan file model lokal"
+
+#: buzz/widgets/preferences_dialog/models_preferences_widget.py
+msgid "Add model from URL"
+msgstr "Tambahkan model dari URL"
+
+#: buzz/widgets/preferences_dialog/models_preferences_widget.py
+msgid "Download"
+msgstr "Unduh"
+
+#: buzz/widgets/preferences_dialog/models_preferences_widget.py
+msgid "Show file location"
+msgstr "Tampilkan lokasi file"
+
+#: buzz/widgets/preferences_dialog/models_preferences_widget.py
+msgid "Delete"
+msgstr "Hapus"
+
+#: buzz/widgets/preferences_dialog/models_preferences_widget.py
+msgid "Downloaded"
+msgstr "Diunduh"
+
+#: buzz/widgets/preferences_dialog/models_preferences_widget.py
+msgid "Available for Download"
+msgstr "Tersedia untuk Diunduh"
+
+#: buzz/widgets/preferences_dialog/models_preferences_widget.py
+msgid "Download link to Whisper.cpp ggml model file"
+msgstr "Tautan unduhan ke file model ggml Whisper.cpp"
+
+#: buzz/widgets/preferences_dialog/models_preferences_widget.py
+#: buzz/widgets/transcriber/transcription_options_group_box.py
+#: buzz/widgets/recording_transcriber_widget.py
+msgid "Custom"
+msgstr "Kustom"
+
+#: buzz/widgets/preferences_dialog/models_preferences_widget.py
+msgid "Select Whisper.cpp model file"
+msgstr "Pilih file model Whisper.cpp"
+
+#: buzz/widgets/preferences_dialog/models_preferences_widget.py
+msgid "Whisper.cpp model"
+msgstr "Model Whisper.cpp"
+
+#: buzz/widgets/preferences_dialog/models_preferences_widget.py
+msgid "All files"
+msgstr "Semua file"
+
+#: buzz/widgets/preferences_dialog/models_preferences_widget.py
+msgid "Delete Model"
+msgstr "Hapus Model"
+
+#: buzz/widgets/preferences_dialog/models_preferences_widget.py
+msgid "Are you sure you want to delete the selected model?"
+msgstr "Apakah Anda yakin ingin menghapus model yang dipilih?"
+
+#: buzz/widgets/preferences_dialog/models_preferences_widget.py
+msgid "Download failed"
+msgstr "Pengunduhan gagal"
+
+#: buzz/widgets/audio_file_player_loader.py
+msgid "Loading audio"
+msgstr "Memuat audio"
+
+#: buzz/widgets/audio_file_player_loader.py
+#: buzz/widgets/transcription_viewer/speaker_identification_widget.py
+msgid "Could not load audio"
+msgstr "Tidak dapat memuat audio"
+
+#: buzz/widgets/audio_file_player_loader.py
+msgid "Audio file not found: {}"
+msgstr "Berkas audio tidak ditemukan: {}"
+
+#: buzz/widgets/record_button.py buzz/widgets/main_window_toolbar.py
+msgid "Record"
+msgstr "Rekam"
+
+#: buzz/widgets/record_button.py
+msgid "Stop"
+msgstr "Berhenti"
+
+#: buzz/widgets/transcriber/languages_combo_box.py
+msgid "Detect Language"
+msgstr "Deteksi Bahasa"
+
+#: buzz/widgets/transcriber/mms_language_line_edit.py
+msgid "e.g., eng, fra, deu"
+msgstr "misalnya, eng, fra, deu"
+
+#: buzz/widgets/transcriber/mms_language_line_edit.py
+msgid ""
+"Enter an ISO 639-3 language code (3 letters).\n"
+"Examples: eng (English), fra (French), deu (German),\n"
+"spa (Spanish), lav (Latvian)"
+msgstr ""
+"Masukkan kode bahasa ISO 639-3 (3 huruf).\n"
+"Contoh: eng (Inggris), fra (Prancis), deu (Jerman),\n"
+"spa (Spanyol), lav (Latvia)"
+
+#: buzz/widgets/transcriber/file_transcriber_widget.py
+msgid "Run"
+msgstr "Jalankan"
+
+#: buzz/widgets/transcriber/file_transcriber_widget.py
+msgid "Choose a model or enter its Hugging Face ID."
+msgstr "Pilih model atau masukkan ID Hugging Face-nya."
+
+#: buzz/widgets/transcriber/file_transcriber_widget.py
+msgid "Edit model"
+msgstr "Ubah model"
+
+#: buzz/widgets/transcriber/transcription_options_group_box.py
+#: buzz/widgets/transcription_viewer/speaker_identification_widget.py
+msgid "Model:"
+msgstr "Model:"
+
+#: buzz/widgets/transcriber/transcription_options_group_box.py
+#: buzz/transcriber/recording_transcriber.py
+msgid "First time use of a model may take up to several minutest to load."
+msgstr ""
+"Penggunaan model yang pertama kali mungkin memerlukan waktu hingga beberapa "
+"menit untuk dimuat."
+
+#: buzz/widgets/transcriber/transcription_options_group_box.py
+msgid "Api Key:"
+msgstr "Kunci API:"
+
+#: buzz/widgets/transcriber/transcription_options_group_box.py
+msgid "Task:"
+msgstr "Tugas:"
+
+#: buzz/widgets/transcriber/transcription_options_group_box.py
+msgid "Language:"
+msgstr "Bahasa:"
+
+#: buzz/widgets/transcriber/initial_prompt_text_edit.py
+msgid "Enter prompt..."
+msgstr "Masukkan instruksi…"
+
+#: buzz/widgets/transcriber/advanced_settings_dialog.py
+msgid "Advanced Settings"
+msgstr "Pengaturan Lanjutan"
+
+#: buzz/widgets/transcriber/advanced_settings_dialog.py
+msgid "Speech recognition settings"
+msgstr "Pengaturan pengenalan ucapan"
+
+#: buzz/widgets/transcriber/advanced_settings_dialog.py
+msgid "Initial Prompt:"
+msgstr "Instruksi awal:"
+
+#: buzz/widgets/transcriber/advanced_settings_dialog.py
+msgid "Translation settings"
+msgstr "Pengaturan terjemahan"
+
+#: buzz/widgets/transcriber/advanced_settings_dialog.py
+msgid "Enable AI translation"
+msgstr "Aktifkan terjemahan AI"
+
+#: buzz/widgets/transcriber/advanced_settings_dialog.py
+msgid "AI model:"
+msgstr "model AI:"
+
+#: buzz/widgets/transcriber/advanced_settings_dialog.py
+msgid "Open documentation for AI translation models"
+msgstr "Buka dokumentasi untuk model terjemahan AI"
+
+#: buzz/widgets/transcriber/advanced_settings_dialog.py
+msgid ""
+"Please translate each text sent to you from English to Spanish. Translation "
+"will be used in an automated system, please do not add any comments or "
+"notes, just the translation."
+msgstr ""
+"Harap terjemahkan setiap teks yang dikirimkan kepada Anda dari bahasa "
+"Inggris ke bahasa Spanyol. Terjemahan akan digunakan dalam sistem otomatis, "
+"mohon jangan menambahkan komentar atau catatan apa pun, hanya terjemahannya "
+"saja."
+
+#: buzz/widgets/transcriber/advanced_settings_dialog.py
+msgid "Instructions for AI:"
+msgstr "Petunjuk untuk AI:"
+
+#: buzz/widgets/transcriber/advanced_settings_dialog.py
+msgid "Recording settings"
+msgstr "Pengaturan perekaman"
+
+#: buzz/widgets/transcriber/advanced_settings_dialog.py
+msgid "Silence threshold:"
+msgstr "Ambang batas keheningan:"
+
+#: buzz/widgets/transcriber/advanced_settings_dialog.py
+msgid "Line separator:"
+msgstr "Pemisah baris:"
+
+#: buzz/widgets/transcriber/advanced_settings_dialog.py
+msgid "Transcription step:"
+msgstr "Langkah transkripsi:"
+
+#: buzz/widgets/transcriber/advanced_settings_dialog.py
+msgid "Hide unconfirmed"
+msgstr "Sembunyikan teks yang belum dikonfirmasi"
+
+#: buzz/widgets/transcriber/advanced_settings_dialog.py
+msgid "Enable live recording export"
+msgstr "Aktifkan ekspor rekaman langsung"
+
+#: buzz/widgets/transcriber/advanced_settings_dialog.py
+msgid "Export folder:"
+msgstr "Folder ekspor:"
+
+#: buzz/widgets/transcriber/advanced_settings_dialog.py
+msgid "Export file name:"
+msgstr "Nama file ekspor:"
+
+#: buzz/widgets/transcriber/advanced_settings_dialog.py
+msgid "Text file (.txt)"
+msgstr "File teks (.txt)"
+
+#: buzz/widgets/transcriber/advanced_settings_dialog.py
+msgid "CSV (.csv)"
+msgstr "CSV (.csv)"
+
+#: buzz/widgets/transcriber/advanced_settings_dialog.py
+msgid "Export file type:"
+msgstr "Jenis file ekspor:"
+
+#: buzz/widgets/transcriber/advanced_settings_dialog.py
+msgid ""
+"Limit export entries\n"
+"(0 = export all):"
+msgstr ""
+"Batasi entri ekspor\n"
+"(0 = ekspor semua):"
+
+#: buzz/widgets/transcriber/file_transcription_form_widget.py
+msgid "Word-level timings"
+msgstr "Penanda waktu tiap kata"
+
+#: buzz/widgets/transcriber/file_transcription_form_widget.py
+msgid "Extract speech"
+msgstr "Ekstrak suara ujaran"
+
+#: buzz/widgets/transcriber/file_transcription_form_widget.py
+msgid "Export:"
+msgstr "Ekspor:"
+
+#: buzz/widgets/transcriber/speaker_identification_options_widget.py
+msgid "Identify speakers"
+msgstr "Identifikasi pembicara"
+
+#: buzz/widgets/transcriber/speaker_identification_options_widget.py
+msgid ""
+"Identify speakers after transcription and add speaker labels to the exported"
+" transcripts. Transcription will take longer."
+msgstr ""
+"Identifikasi pembicara setelah transkripsi dan tambahkan label pembicara ke "
+"transkrip yang diekspor. Transkripsi akan memakan waktu lebih lama."
+
+#: buzz/widgets/transcriber/speaker_identification_options_widget.py
+#: buzz/widgets/transcription_viewer/speaker_identification_widget.py
+msgid "MSDD"
+msgstr "MSDD"
+
+#: buzz/widgets/transcriber/speaker_identification_options_widget.py
+#: buzz/widgets/transcription_viewer/speaker_identification_widget.py
+msgid "Sortformer"
+msgstr "Sortformer"
+
+#: buzz/widgets/transcriber/speaker_identification_options_widget.py
+#: buzz/widgets/transcription_viewer/speaker_identification_widget.py
+msgid "Auto"
+msgstr "Otomatis"
+
+#: buzz/widgets/transcriber/speaker_identification_options_widget.py
+#: buzz/widgets/transcription_viewer/speaker_identification_widget.py
+msgid "Set the known number of speakers, or use Auto to detect it."
+msgstr ""
+"Masukkan jumlah pembicara jika diketahui atau pilih Otomatis untuk "
+"mendeteksinya."
+
+#: buzz/widgets/transcriber/speaker_identification_options_widget.py
+#: buzz/widgets/transcription_viewer/speaker_identification_widget.py
+msgid "Merge speaker sentences"
+msgstr "Gabungkan kalimat pembicara"
+
+#: buzz/widgets/transcriber/speaker_identification_options_widget.py
+#: buzz/widgets/transcription_viewer/speaker_identification_widget.py
+msgid "Speakers:"
+msgstr "Pembicara:"
+
+#: buzz/widgets/transcriber/speaker_identification_options_widget.py
+#: buzz/widgets/transcription_tasks_table_widget.py
+#: buzz/plugins/ai_summary/plugin.py
+msgid "Model"
+msgstr "Model"
+
+#: buzz/widgets/transcriber/hugging_face_search_line_edit.py
+msgid "Huggingface ID of a model"
+msgstr "ID Hugging Face untuk model"
+
+#: buzz/widgets/transcriber/advanced_settings_button.py
+msgid "Advanced..."
+msgstr "Lanjutan..."
+
+#: buzz/widgets/main_window_toolbar.py
+msgid "New File Transcription"
+msgstr "Transkripsi file baru"
+
+#: buzz/widgets/main_window_toolbar.py
+msgid "New URL Transcription"
+msgstr "Transkripsi URL baru"
+
+#: buzz/widgets/main_window_toolbar.py
+msgid "Open Transcript"
+msgstr "Buka Transkrip"
+
+#: buzz/widgets/main_window_toolbar.py buzz/settings/shortcut.py
+msgid "Cancel Transcription"
+msgstr "Batalkan Transkripsi"
+
+#: buzz/widgets/main_window_toolbar.py buzz/widgets/main_window.py
+#: buzz/settings/shortcut.py
+msgid "Clear History"
+msgstr "Hapus Riwayat"
+
+#: buzz/widgets/main_window_toolbar.py buzz/widgets/update_dialog.py
+msgid "Update Available"
+msgstr "Pembaruan Tersedia"
+
+#: buzz/widgets/transcription_tasks_table_widget.py
+msgid "In Progress"
+msgstr "Sedang Berlangsung"
+
+#: buzz/widgets/transcription_tasks_table_widget.py
+msgid "Completed"
+msgstr "Selesai"
+
+#: buzz/widgets/transcription_tasks_table_widget.py
+msgid "Failed"
+msgstr "Gagal"
+
+#: buzz/widgets/transcription_tasks_table_widget.py
+msgid "Canceled"
+msgstr "Dibatalkan"
+
+#: buzz/widgets/transcription_tasks_table_widget.py
+msgid "Queued"
+msgstr "Mengantri"
+
+#: buzz/widgets/transcription_tasks_table_widget.py
+msgid "Skipped"
+msgstr "Dilewati"
+
+#: buzz/widgets/transcription_tasks_table_widget.py
+msgid "File Name / URL"
+msgstr "Nama berkas / URL"
+
+#: buzz/widgets/transcription_tasks_table_widget.py
+msgid "Task"
+msgstr "Tugas"
+
+#: buzz/widgets/transcription_tasks_table_widget.py
+msgid "Status"
+msgstr "Status"
+
+#: buzz/widgets/transcription_tasks_table_widget.py
+msgid "Date Completed"
+msgstr "Tanggal selesai"
+
+#: buzz/widgets/transcription_tasks_table_widget.py
+msgid "Date Added"
+msgstr "Tanggal ditambahkan"
+
+#: buzz/widgets/transcription_tasks_table_widget.py
+msgid "Notes"
+msgstr "Catatan"
+
+#: buzz/widgets/transcription_tasks_table_widget.py
+msgid "Reset Column Order"
+msgstr "Atur Ulang Urutan Kolom"
+
+#: buzz/widgets/transcription_tasks_table_widget.py
+msgid "Restart Transcription"
+msgstr "Mulai ulang Transkripsi"
+
+#: buzz/widgets/transcription_tasks_table_widget.py
+msgid "Rename"
+msgstr "Ganti nama"
+
+#: buzz/widgets/transcription_tasks_table_widget.py
+msgid "Add/Edit Notes"
+msgstr "Tambahkan/Edit Catatan"
+
+#: buzz/widgets/transcription_tasks_table_widget.py
+msgid "Rename Transcription"
+msgstr "Ganti nama Transkripsi"
+
+#: buzz/widgets/transcription_tasks_table_widget.py
+msgid "Enter new name:"
+msgstr "Masukkan nama baru:"
+
+#: buzz/widgets/transcription_tasks_table_widget.py
+msgid "Enter some relevant notes for this transcription:"
+msgstr "Masukkan beberapa catatan yang relevan untuk transkripsi ini:"
+
+#: buzz/widgets/transcription_tasks_table_widget.py
+msgid "Cannot Restart"
+msgstr "Tidak Dapat Memulai Ulang"
+
+#: buzz/widgets/transcription_tasks_table_widget.py
+msgid "Only failed, canceled, or skipped transcriptions can be restarted."
+msgstr ""
+"Hanya transkripsi yang gagal, dibatalkan, atau dilewati yang dapat dimulai "
+"ulang."
+
+#: buzz/widgets/transcription_tasks_table_widget.py
+msgid "Failed to restart transcription: {}"
+msgstr "Gagal memulai ulang transkripsi: {}"
+
+#: buzz/widgets/transcription_tasks_table_widget.py
+msgid ""
+"Could not restart transcription: model not available and could not be "
+"downloaded."
+msgstr ""
+"Tidak dapat memulai ulang transkripsi: model tidak tersedia dan tidak dapat "
+"diunduh."
+
+#: buzz/widgets/transcription_tasks_table_widget.py
+msgid "Could not restart transcription: transcriber worker not found."
+msgstr ""
+"Transkripsi tidak dapat dimulai ulang: proses transkripsi latar belakang "
+"tidak ditemukan."
+
+#: buzz/widgets/cuda_installer_widget.py
+msgid "Nvidia GPU Acceleration"
+msgstr "Akselerasi GPU Nvidia"
+
+#: buzz/widgets/cuda_installer_widget.py
+msgid "Install Nvidia GPU Acceleration?"
+msgstr "Instal Akselerasi GPU Nvidia?"
+
+#: buzz/widgets/cuda_installer_widget.py
+msgid ""
+"Installing GPU acceleration for Nvidia GPUS allows Buzz to transcribe audio significantly faster using CUDA. For other GPU brands this acceleration will have no effect. CUDA is not needed to run whisper.cpp.\n"
+"\n"
+"This will download and install PyTorch with CUDA support (~8 GB). Buzz must be restarted after installation."
+msgstr ""
+"Memasang akselerasi GPU untuk GPU Nvidia memungkinkan Buzz menyalin audio lebih cepat secara signifikan menggunakan CUDA. Untuk merek GPU lain akselerasi ini tidak akan berpengaruh. CUDA tidak diperlukan untuk menjalankan Whisper.cpp.\n"
+"\n"
+"Ini akan mengunduh dan menginstal PyTorch dengan dukungan CUDA (~8 GB). Buzz harus dimulai ulang setelah instalasi."
+
+#: buzz/widgets/cuda_installer_widget.py
+msgid "Install GPU Support"
+msgstr "Instal Dukungan GPU"
+
+#: buzz/widgets/cuda_installer_widget.py
+msgid "Not Now"
+msgstr "Tidak Sekarang"
+
+#: buzz/widgets/cuda_installer_widget.py
+msgid "Installation complete! Restart Buzz to enable GPU acceleration."
+msgstr ""
+"Instalasi selesai! Mulai ulang Buzz untuk mengaktifkan akselerasi GPU."
+
+#: buzz/widgets/cuda_installer_widget.py buzz/widgets/about_dialog.py
+msgid "Close"
+msgstr "Tutup"
+
+#: buzz/widgets/cuda_installer_widget.py
+msgid "Installation failed: {}"
+msgstr "Instalasi gagal: {}"
+
+#: buzz/widgets/recording_transcriber_widget.py
+msgid "Live Recording"
+msgstr "Rekaman Langsung"
+
+#: buzz/widgets/recording_transcriber_widget.py
+msgid "Click Record to begin..."
+msgstr "Klik Rekam untuk memulai..."
+
+#: buzz/widgets/recording_transcriber_widget.py
+msgid "Waiting for AI translation..."
+msgstr "Menunggu terjemahan AI..."
+
+#: buzz/widgets/recording_transcriber_widget.py
+msgid "Microphone:"
+msgstr "Mikrofon:"
+
+#: buzz/widgets/recording_transcriber_widget.py
+msgid "Show in new window"
+msgstr "Tampilkan di jendela baru"
+
+#: buzz/widgets/recording_transcriber_widget.py
+msgid "Text Size:"
+msgstr "Ukuran Teks:"
+
+#: buzz/widgets/recording_transcriber_widget.py
+msgid "Theme"
+msgstr "Tema"
+
+#: buzz/widgets/recording_transcriber_widget.py
+msgid "Light"
+msgstr "Terang"
+
+#: buzz/widgets/recording_transcriber_widget.py
+msgid "Dark"
+msgstr "Gelap"
+
+#: buzz/widgets/recording_transcriber_widget.py
+msgid "Text Color"
+msgstr "Warna Teks"
+
+#: buzz/widgets/recording_transcriber_widget.py
+msgid "Background Color"
+msgstr "Warna Latar Belakang"
+
+#: buzz/widgets/recording_transcriber_widget.py
+msgid "Fullscreen"
+msgstr "Layar penuh"
+
+#: buzz/widgets/recording_transcriber_widget.py
+msgid "Copy"
+msgstr "Salin"
+
+#: buzz/widgets/recording_transcriber_widget.py
+msgid "Copy transcription to clipboard"
+msgstr "Salin transkripsi ke papan klip"
+
+#: buzz/widgets/recording_transcriber_widget.py
+msgid "Nothing to copy!"
+msgstr "Tidak ada yang bisa disalin!"
+
+#: buzz/widgets/recording_transcriber_widget.py
+msgid "Copy failed"
+msgstr "Penyalinan gagal"
+
+#: buzz/widgets/recording_transcriber_widget.py
+msgid "Copied!"
+msgstr "Disalin!"
+
+#: buzz/widgets/recording_transcriber_widget.py
+msgid "Select Text Color"
+msgstr "Pilih Warna Teks"
+
+#: buzz/widgets/recording_transcriber_widget.py
+msgid "Select Background Color"
+msgstr "Pilih Warna Latar Belakang"
+
+#: buzz/widgets/recording_transcriber_widget.py
+msgid "An error occurred while starting a new recording:"
+msgstr "Terjadi kesalahan saat memulai rekaman baru:"
+
+#: buzz/widgets/recording_transcriber_widget.py
+msgid ""
+"Please check your audio devices or check the application logs for more "
+"information."
+msgstr ""
+"Silakan periksa perangkat audio Anda atau periksa log aplikasi untuk "
+"informasi lebih lanjut."
+
+#: buzz/widgets/plugins_dialog/plugins_dialog.py
+msgid "Plugins"
+msgstr "Plugin"
+
+#: buzz/widgets/plugins_dialog/plugins_dialog.py
+msgid ""
+"Plugins run with full access to your system. Only install plugins from "
+"sources you trust."
+msgstr ""
+"Plugin dijalankan dengan akses penuh ke sistem Anda. Hanya instal plugin "
+"dari sumber yang Anda percayai."
+
+#: buzz/widgets/plugins_dialog/plugins_dialog.py
+msgid "Add by URL..."
+msgstr "Tambahkan berdasarkan URL..."
+
+#: buzz/widgets/plugins_dialog/plugins_dialog.py
+msgid "Settings..."
+msgstr "Pengaturan..."
+
+#: buzz/widgets/plugins_dialog/plugins_dialog.py
+msgid "Move Up"
+msgstr "Pindahkan ke atas"
+
+#: buzz/widgets/plugins_dialog/plugins_dialog.py
+msgid "Move Down"
+msgstr "Pindahkan ke bawah"
+
+#: buzz/widgets/plugins_dialog/plugins_dialog.py
+msgid "Remove"
+msgstr "Hapus"
+
+#: buzz/widgets/plugins_dialog/plugins_dialog.py
+msgid "Remove plugin"
+msgstr "Hapus plugin"
+
+#: buzz/widgets/plugins_dialog/plugins_dialog.py
+msgid "Remove plugin '{}'?"
+msgstr "Hapus plugin '{}'?"
+
+#: buzz/widgets/plugins_dialog/plugins_dialog.py
+msgid "Add plugin"
+msgstr "Tambahkan plugin"
+
+#: buzz/widgets/plugins_dialog/plugins_dialog.py
+msgid "Plugin URL (.zip):"
+msgstr "URL plugin (.zip):"
+
+#: buzz/widgets/plugins_dialog/plugins_dialog.py
+msgid "Installing plugin..."
+msgstr "Memasang plugin..."
+
+#: buzz/widgets/plugins_dialog/plugins_dialog.py
+msgid "Add plugin failed"
+msgstr "Gagal menambahkan plugin"
+
+#: buzz/widgets/plugins_dialog/plugins_dialog.py
+msgid ""
+"Could not install the plugin:\n"
+"{}"
+msgstr ""
+"Tidak dapat menginstal plugin:\n"
+"{}"
+
+#: buzz/widgets/plugins_dialog/plugin_settings_dialog.py
+msgid "Plugin not available."
+msgstr "Plugin tidak tersedia."
+
+#: buzz/widgets/update_dialog.py
+msgid "A new version of Buzz is available!"
+msgstr "Buzz versi baru telah tersedia!"
+
+#: buzz/widgets/update_dialog.py
+msgid "Current version:"
+msgstr "Versi saat ini:"
+
+#: buzz/widgets/update_dialog.py
+msgid "New version:"
+msgstr "Versi baru:"
+
+#: buzz/widgets/update_dialog.py
+msgid "Release Notes:"
+msgstr "Catatan Rilis:"
+
+#: buzz/widgets/update_dialog.py
+msgid "Download and Install"
+msgstr "Unduh dan Instal"
+
+#: buzz/widgets/update_dialog.py
+msgid "No download URL available for your platform."
+msgstr "Tidak ada URL unduhan yang tersedia untuk platform Anda."
+
+#: buzz/widgets/update_dialog.py
+msgid "Downloading file {} of {}..."
+msgstr "Mengunduh file {} dari {}..."
+
+#: buzz/widgets/update_dialog.py
+msgid "Downloading file {} of {} ({:.1f} MB / {:.1f} MB)..."
+msgstr "Mengunduh file {} dari {} ({:.1f} MB / {:.1f} MB)..."
+
+#: buzz/widgets/update_dialog.py
+msgid "Download Failed"
+msgstr "Pengunduhan Gagal"
+
+#: buzz/widgets/update_dialog.py
+msgid "Failed to download the update: {}"
+msgstr "Gagal mengunduh pembaruan: {}"
+
+#: buzz/widgets/update_dialog.py
+msgid "Failed to save the installer: {}"
+msgstr "Gagal menyimpan penginstal: {}"
+
+#: buzz/widgets/update_dialog.py
+msgid "Download complete!"
+msgstr "Pengunduhan selesai!"
+
+#: buzz/widgets/update_dialog.py
+msgid "Failed to run the installer: {}"
+msgstr "Gagal menjalankan penginstal: {}"
+
+#: buzz/widgets/about_dialog.py buzz/widgets/menu_bar.py
+msgid "About"
+msgstr "Tentang"
+
+#: buzz/widgets/about_dialog.py
+msgid "Version"
+msgstr "Versi"
+
+#: buzz/widgets/about_dialog.py
+msgid "Check for updates"
+msgstr "Periksa pembaruan"
+
+#: buzz/widgets/about_dialog.py
+msgid "Show logs"
+msgstr "Tampilkan log"
+
+#: buzz/widgets/about_dialog.py
+msgid "Install CUDA Acceleration"
+msgstr "Instal Akselerasi CUDA"
+
+#: buzz/widgets/about_dialog.py
+msgid "You're up to date!"
+msgstr "Anda sudah menggunakan versi terbaru!"
+
+#: buzz/widgets/audio_meter_widget.py
+msgid "Average volume"
+msgstr "Volume rata-rata"
+
+#: buzz/widgets/audio_meter_widget.py
+msgid "Queue"
+msgstr "Antrean"
+
+#: buzz/widgets/transcription_viewer/transcription_segments_editor_widget.py
+#: buzz/widgets/transcription_viewer/transcription_viewer_widget.py
+#: buzz/widgets/transcription_viewer/export_transcription_menu.py
+msgid "Unassigned"
+msgstr "Belum ditetapkan"
+
+#: buzz/widgets/transcription_viewer/transcription_segments_editor_widget.py
+msgid "Choose an identified speaker or type a new speaker name."
+msgstr ""
+"Pilih pembicara yang teridentifikasi atau ketikkan nama pembicara baru."
+
+#: buzz/widgets/transcription_viewer/transcription_segments_editor_widget.py
+msgid "Start"
+msgstr "Mulai"
+
+#: buzz/widgets/transcription_viewer/transcription_segments_editor_widget.py
+msgid "End"
+msgstr "Akhir"
+
+#: buzz/widgets/transcription_viewer/transcription_segments_editor_widget.py
+msgid "Speaker"
+msgstr "Pembicara"
+
+#: buzz/widgets/transcription_viewer/transcription_segments_editor_widget.py
+#: buzz/widgets/transcription_viewer/transcription_view_mode_tool_button.py
+#: buzz/widgets/transcription_viewer/export_transcription_menu.py
+msgid "Text"
+msgstr "Teks"
+
+#: buzz/widgets/transcription_viewer/transcription_segments_editor_widget.py
+#: buzz/widgets/transcription_viewer/transcription_view_mode_tool_button.py
+#: buzz/widgets/transcription_viewer/export_transcription_menu.py
+msgid "Translation"
+msgstr "Terjemahan"
+
+#: buzz/widgets/transcription_viewer/transcription_segments_editor_widget.py
+msgid ""
+"Double-click to edit. Select multiple rows and right-click to assign "
+"speakers."
+msgstr ""
+"Klik dua kali untuk mengedit. Pilih beberapa baris dan klik kanan untuk "
+"menetapkan speaker."
+
+#: buzz/widgets/transcription_viewer/transcription_segments_editor_widget.py
+msgid "Assign Speaker"
+msgstr "Tetapkan pembicara"
+
+#: buzz/widgets/transcription_viewer/transcription_segments_editor_widget.py
+msgid "New Speaker…"
+msgstr "Pembicara baru…"
+
+#: buzz/widgets/transcription_viewer/transcription_segments_editor_widget.py
+msgid "New Speaker"
+msgstr "Pembicara baru"
+
+#: buzz/widgets/transcription_viewer/transcription_segments_editor_widget.py
+msgid "Speaker name:"
+msgstr "Nama pembicara:"
+
+#: buzz/widgets/transcription_viewer/transcription_view_mode_tool_button.py
+msgid "View"
+msgstr "Lihat"
+
+#: buzz/widgets/transcription_viewer/transcription_view_mode_tool_button.py
+msgid "Timestamps"
+msgstr "Stempel waktu"
+
+#: buzz/widgets/transcription_viewer/transcription_view_mode_tool_button.py
+msgid "Speakers"
+msgstr "Pembicara"
+
+#: buzz/widgets/transcription_viewer/transcription_viewer_widget.py
+msgid "Speaker:"
+msgstr "Pembicara:"
+
+#: buzz/widgets/transcription_viewer/transcription_viewer_widget.py
+msgid "Export"
+msgstr "Ekspor"
+
+#: buzz/widgets/transcription_viewer/transcription_viewer_widget.py
+msgid "Translate"
+msgstr "Terjemahkan ke bahasa Inggris"
+
+#: buzz/widgets/transcription_viewer/transcription_viewer_widget.py
+#: buzz/widgets/transcription_viewer/transcription_resizer_widget.py
+msgid "Resize"
+msgstr "Ubah ukuran"
+
+#: buzz/widgets/transcription_viewer/transcription_viewer_widget.py
+msgid "Identify Speakers"
+msgstr "Identifikasi Pembicara"
+
+#: buzz/widgets/transcription_viewer/transcription_viewer_widget.py
+msgid "Find"
+msgstr "Temukan"
+
+#: buzz/widgets/transcription_viewer/transcription_viewer_widget.py
+msgid "Show/Hide Search Bar (Ctrl+F)"
+msgstr "Tampilkan/Sembunyikan Bilah Pencarian (Ctrl+F)"
+
+#: buzz/widgets/transcription_viewer/transcription_viewer_widget.py
+msgid "Find:"
+msgstr "Temukan:"
+
+#: buzz/widgets/transcription_viewer/transcription_viewer_widget.py
+msgid "Enter text to find..."
+msgstr "Masukkan teks yang ingin dicari…"
+
+#: buzz/widgets/transcription_viewer/transcription_viewer_widget.py
+msgid "Previous match (Shift+Enter)"
+msgstr "Kecocokan sebelumnya (Shift+Enter)"
+
+#: buzz/widgets/transcription_viewer/transcription_viewer_widget.py
+msgid "Next match (Ctrl+Enter)"
+msgstr "Kecocokan berikutnya (Ctrl+Enter)"
+
+#: buzz/widgets/transcription_viewer/transcription_viewer_widget.py
+msgid "Clear"
+msgstr "Bersihkan"
+
+#: buzz/widgets/transcription_viewer/transcription_viewer_widget.py
+msgid "Playback Controls:"
+msgstr "Kontrol Pemutaran:"
+
+#: buzz/widgets/transcription_viewer/transcription_viewer_widget.py
+msgid "Loop Segment"
+msgstr "Ulangi segmen"
+
+#: buzz/widgets/transcription_viewer/transcription_viewer_widget.py
+msgid "Enable/disable looping when clicking on transcript segments"
+msgstr "Mengaktifkan/menonaktifkan perulangan saat mengklik segmen transkrip"
+
+#: buzz/widgets/transcription_viewer/transcription_viewer_widget.py
+msgid "Follow Audio"
+msgstr "Ikuti Audio"
+
+#: buzz/widgets/transcription_viewer/transcription_viewer_widget.py
+msgid ""
+"Enable/disable following the current audio position in the transcript. When "
+"enabled, automatically scrolls to current text."
+msgstr ""
+"Mengaktifkan/menonaktifkan mengikuti posisi audio saat ini dalam transkrip. "
+"Bila diaktifkan, secara otomatis bergulir ke teks saat ini."
+
+#: buzz/widgets/transcription_viewer/transcription_viewer_widget.py
+msgid "Scroll to Current"
+msgstr "Gulir ke teks saat ini"
+
+#: buzz/widgets/transcription_viewer/transcription_viewer_widget.py
+msgid "Scroll to the currently spoken text"
+msgstr "Gulir ke teks yang sedang diucapkan"
+
+#: buzz/widgets/transcription_viewer/transcription_viewer_widget.py
+msgid "1 of 100+ matches"
+msgstr "1 dari 100+ kecocokan"
+
+#: buzz/widgets/transcription_viewer/transcription_viewer_widget.py
+msgid "1 of "
+msgstr "1 dari "
+
+#: buzz/widgets/transcription_viewer/transcription_viewer_widget.py
+msgid " matches"
+msgstr " kecocokan"
+
+#: buzz/widgets/transcription_viewer/transcription_viewer_widget.py
+msgid "No matches found"
+msgstr "Tidak ada kecocokan yang ditemukan"
+
+#: buzz/widgets/transcription_viewer/transcription_viewer_widget.py
+msgid " of 100+ matches"
+msgstr " dari 100+ kecocokan"
+
+#: buzz/widgets/transcription_viewer/transcription_viewer_widget.py
+msgid " of "
+msgstr " dari "
+
+#: buzz/widgets/transcription_viewer/transcription_viewer_widget.py
+msgid "All speakers"
+msgstr "Semua pembicara"
+
+#: buzz/widgets/transcription_viewer/transcription_viewer_widget.py
+msgid "No segments for this speaker."
+msgstr "Tidak ada segmen untuk speaker ini."
+
+#: buzz/widgets/transcription_viewer/transcription_viewer_widget.py
+msgid "API Key Required"
+msgstr "Kunci API Diperlukan"
+
+#: buzz/widgets/transcription_viewer/transcription_viewer_widget.py
+msgid "Please enter OpenAI API Key in preferences"
+msgstr "Silakan masukkan Kunci API OpenAI di preferensi"
+
+#: buzz/widgets/transcription_viewer/transcription_viewer_widget.py
+msgid "Speaker identification is already in progress in another window"
+msgstr "Identifikasi pembicara sedang berlangsung di jendela lain"
+
+#: buzz/widgets/transcription_viewer/transcription_resizer_widget.py
+msgid "Settings"
+msgstr "Pengaturan"
+
+#: buzz/widgets/transcription_viewer/transcription_resizer_widget.py
+msgid "Create new transcript"
+msgstr "Buat transkrip baru"
+
+#: buzz/widgets/transcription_viewer/transcription_resizer_widget.py
+msgid "Extend end time"
+msgstr "Perpanjang waktu berakhir"
+
+#: buzz/widgets/transcription_viewer/transcription_resizer_widget.py
+msgid "Extend endings by up to (seconds)"
+msgstr "Perpanjang akhiran hingga (detik)"
+
+#: buzz/widgets/transcription_viewer/transcription_resizer_widget.py
+msgid "Extend endings"
+msgstr "Perpanjang akhiran"
+
+#: buzz/widgets/transcription_viewer/transcription_resizer_widget.py
+msgid "Resize Options"
+msgstr "Opsi pengubahan ukuran"
+
+#: buzz/widgets/transcription_viewer/transcription_resizer_widget.py
+msgid "Desired subtitle length"
+msgstr "Panjang subtitel yang diinginkan"
+
+#: buzz/widgets/transcription_viewer/transcription_resizer_widget.py
+msgid ""
+"Available only if word level timings were disabled during transcription"
+msgstr ""
+"Hanya tersedia jika pengaturan waktu tingkat kata dinonaktifkan selama "
+"transkripsi"
+
+#: buzz/widgets/transcription_viewer/transcription_resizer_widget.py
+msgid "Merge Options"
+msgstr "Opsi penggabungan"
+
+#: buzz/widgets/transcription_viewer/transcription_resizer_widget.py
+#: buzz/plugins/transcript_resizer/plugin.py
+msgid "Merge by gap"
+msgstr "Gabungkan berdasarkan jeda"
+
+#: buzz/widgets/transcription_viewer/transcription_resizer_widget.py
+#: buzz/plugins/transcript_resizer/plugin.py
+msgid "Split by punctuation"
+msgstr "Pisahkan berdasarkan tanda baca"
+
+#: buzz/widgets/transcription_viewer/transcription_resizer_widget.py
+#: buzz/plugins/transcript_resizer/plugin.py
+msgid "Split by max length"
+msgstr "Pisahkan dengan panjang maksimal"
+
+#: buzz/widgets/transcription_viewer/transcription_resizer_widget.py
+msgid "Merge"
+msgstr "Gabungkan"
+
+#: buzz/widgets/transcription_viewer/transcription_resizer_widget.py
+msgid "Available only if word level timings were enabled during transcription"
+msgstr ""
+"Hanya tersedia jika pengaturan waktu tingkat kata diaktifkan selama "
+"transkripsi"
+
+#: buzz/widgets/transcription_viewer/speaker_identification_widget.py
+msgid "3/8 Loading alignment model (retrying with cache...)"
+msgstr "3/8 Memuat model penyelarasan (mencoba lagi dengan cache...)"
+
+#: buzz/widgets/transcription_viewer/speaker_identification_widget.py
+msgid ""
+"Failed to load alignment model. Please check your internet connection and "
+"try again."
+msgstr ""
+"Gagal memuat model penyelarasan. Silakan periksa koneksi internet Anda dan "
+"coba lagi."
+
+#: buzz/widgets/transcription_viewer/speaker_identification_widget.py
+msgid "5/8 Preparing transcripts"
+msgstr "5/8 Mempersiapkan transkrip"
+
+#: buzz/widgets/transcription_viewer/speaker_identification_widget.py
+msgid "0/0 Error identifying speakers"
+msgstr "0/0 Kesalahan mengidentifikasi speaker"
+
+#: buzz/widgets/transcription_viewer/speaker_identification_widget.py
+msgid ""
+"Speaker identification is not available: failed to load required libraries."
+msgstr ""
+"Identifikasi pembicara tidak tersedia karena pustaka yang diperlukan gagal "
+"dimuat."
+
+#: buzz/widgets/transcription_viewer/speaker_identification_widget.py
+msgid "1/8 Collecting transcripts"
+msgstr "1/8 Mengumpulkan transkrip"
+
+#: buzz/widgets/transcription_viewer/speaker_identification_widget.py
+msgid "2/8 Loading audio"
+msgstr "2/8 Memuat audio"
+
+#: buzz/widgets/transcription_viewer/speaker_identification_widget.py
+msgid "3/8 Loading alignment model"
+msgstr "3/8 Memuat model penyelarasan"
+
+#: buzz/widgets/transcription_viewer/speaker_identification_widget.py
+msgid "4/8 Processing audio"
+msgstr "4/8 Memproses audio"
+
+#: buzz/widgets/transcription_viewer/speaker_identification_widget.py
+msgid "6/8 Identifying speakers"
+msgstr "6/8 Mengidentifikasi pembicara"
+
+#: buzz/widgets/transcription_viewer/speaker_identification_widget.py
+msgid "7/8 Mapping speakers to transcripts"
+msgstr "7/8 Memetakan pembicara ke transkrip"
+
+#: buzz/widgets/transcription_viewer/speaker_identification_widget.py
+msgid "8/8 Identification done"
+msgstr "8/8 Identifikasi selesai"
+
+#: buzz/widgets/transcription_viewer/speaker_identification_widget.py
+msgid "Step 1: Identify speakers"
+msgstr "Langkah 1: Identifikasi pembicara"
+
+#: buzz/widgets/transcription_viewer/speaker_identification_widget.py
+msgid "Identify"
+msgstr "Identifikasi"
+
+#: buzz/widgets/transcription_viewer/speaker_identification_widget.py
+msgid "Ready to identify speakers"
+msgstr "Siap mengidentifikasi pembicara"
+
+#: buzz/widgets/transcription_viewer/speaker_identification_widget.py
+msgid "Audio file not found"
+msgstr "Berkas audio tidak ditemukan"
+
+#: buzz/widgets/transcription_viewer/speaker_identification_widget.py
+msgid "Step 2: Name speakers"
+msgstr "Langkah 2: Beri nama pembicara"
+
+#: buzz/widgets/transcription_viewer/speaker_identification_widget.py
+msgid "Play sample"
+msgstr "Putar sampel"
+
+#: buzz/widgets/transcription_viewer/speaker_identification_widget.py
+msgid "Save as new recording"
+msgstr "Simpan sebagai rekaman baru"
+
+#: buzz/widgets/transcription_viewer/speaker_identification_widget.py
+msgid "Save"
+msgstr "Simpan"
+
+#: buzz/widgets/transcription_viewer/speaker_identification_widget.py
+msgid "Cancelling..."
+msgstr "Membatalkan..."
+
+#: buzz/widgets/transcription_viewer/speaker_identification_widget.py
+msgid "Cancelled"
+msgstr "Dibatalkan"
+
+#: buzz/widgets/transcription_viewer/speaker_identification_widget.py
+msgid "Showing the result of the previous identification"
+msgstr "Menampilkan hasil identifikasi sebelumnya"
+
+#: buzz/widgets/transcription_viewer/export_transcription_menu.py
+msgid "DOCX – Speakers"
+msgstr "DOCX – Pembicara"
+
+#: buzz/widgets/transcription_viewer/export_transcription_menu.py
+msgid "Save File"
+msgstr "Simpan Berkas"
+
+#: buzz/widgets/transcription_viewer/export_transcription_menu.py
+msgid "Text files"
+msgstr "File teks"
+
+#: buzz/widgets/transcription_viewer/export_transcription_menu.py
+msgid "Include timestamps for each speaker turn?"
+msgstr "Sertakan stempel waktu untuk setiap giliran pembicara?"
+
+#: buzz/widgets/transcription_viewer/export_transcription_menu.py
+msgid "Word documents"
+msgstr "Dokumen Word"
+
+#: buzz/widgets/transcription_viewer/export_transcription_menu.py
+msgid "Export Failed"
+msgstr "Ekspor Gagal"
+
+#: buzz/widgets/model_download_progress_dialog.py
+msgid "Downloading model"
+msgstr "Mengunduh model"
+
+#: buzz/widgets/model_download_progress_dialog.py
+msgid "remaining"
+msgstr "tersisa"
+
+#: buzz/widgets/menu_bar.py
+msgid "Import File..."
+msgstr "Impor Berkas..."
+
+#: buzz/widgets/menu_bar.py
+msgid "Import URL..."
+msgstr "Impor URL..."
+
+#: buzz/widgets/menu_bar.py
+msgid "Import Folder..."
+msgstr "Impor Folder..."
+
+#: buzz/widgets/menu_bar.py
+msgid "Preferences..."
+msgstr "Preferensi..."
+
+#: buzz/widgets/menu_bar.py
+msgid "Help"
+msgstr "Bantuan"
+
+#: buzz/widgets/menu_bar.py
+msgid "Plugins..."
+msgstr "Plugin..."
+
+#: buzz/widgets/menu_bar.py
+msgid "File"
+msgstr "Berkas"
+
+#: buzz/widgets/main_window.py
+msgid ""
+"Are you sure you want to delete the selected transcription(s)? This action "
+"cannot be undone."
+msgstr ""
+"Apakah Anda yakin ingin menghapus transkripsi yang dipilih? Tindakan ini "
+"tidak dapat dibatalkan."
+
+#: buzz/widgets/main_window.py
+msgid "Select audio file"
+msgstr "Pilih file audio"
+
+#: buzz/widgets/main_window.py
+msgid "Select folder"
+msgstr "Pilih folder"
+
+#: buzz/widgets/main_window.py
+msgid "Unable to save OpenAI API key to keyring"
+msgstr "Tidak dapat menyimpan kunci API OpenAI ke penyimpanan kredensial"
+
+#: buzz/transcriber/local_whisper_cpp_server_transcriber.py
+#: buzz/transcriber/recording_transcriber.py
+msgid "Whisper server failed to start. Check logs for details."
+msgstr "Server Whisper gagal dimulai. Periksa log untuk detailnya."
+
+#: buzz/transcriber/local_whisper_cpp_server_transcriber.py
+#: buzz/transcriber/recording_transcriber.py
+msgid ""
+"Whisper server failed to start due to insufficient memory. Please try again "
+"with a smaller model. To force CPU mode use BUZZ_FORCE_CPU=TRUE environment "
+"variable."
+msgstr ""
+"Server Whisper gagal dimulai karena memori tidak cukup. Coba lagi dengan "
+"model yang lebih kecil. Untuk menggunakan CPU saja, atur variabel lingkungan"
+" BUZZ_FORCE_CPU=TRUE."
+
+#: buzz/transcriber/transcriber.py
+msgid "Translate to English"
+msgstr "Terjemahkan ke bahasa Inggris"
+
+#: buzz/transcriber/transcriber.py
+msgid "Transcribe"
+msgstr "Transkripsikan"
+
+#: buzz/transcriber/transcriber.py
+msgid "Chinese"
+msgstr "Cina"
+
+#: buzz/transcriber/transcriber.py
+msgid "Korean"
+msgstr "Korea"
+
+#: buzz/transcriber/transcriber.py
+msgid "Portuguese"
+msgstr "Portugis"
+
+#: buzz/transcriber/transcriber.py
+msgid "Arabic"
+msgstr "Arab"
+
+#: buzz/transcriber/transcriber.py
+msgid "Swedish"
+msgstr "Swedia"
+
+#: buzz/transcriber/transcriber.py
+msgid "Indonesian"
+msgstr "Bahasa Indonesia"
+
+#: buzz/transcriber/transcriber.py
+msgid "Hindi"
+msgstr "Hindi"
+
+#: buzz/transcriber/transcriber.py
+msgid "Finnish"
+msgstr "Finlandia"
+
+#: buzz/transcriber/transcriber.py
+msgid "Vietnamese"
+msgstr "Vietnam"
+
+#: buzz/transcriber/transcriber.py
+msgid "Hebrew"
+msgstr "Ibrani"
+
+#: buzz/transcriber/transcriber.py
+msgid "Greek"
+msgstr "Yunani"
+
+#: buzz/transcriber/transcriber.py
+msgid "Malay"
+msgstr "Melayu"
+
+#: buzz/transcriber/transcriber.py
+msgid "Czech"
+msgstr "Ceko"
+
+#: buzz/transcriber/transcriber.py
+msgid "Romanian"
+msgstr "Rumania"
+
+#: buzz/transcriber/transcriber.py
+msgid "Hungarian"
+msgstr "Hongaria"
+
+#: buzz/transcriber/transcriber.py
+msgid "Tamil"
+msgstr "Tamil"
+
+#: buzz/transcriber/transcriber.py
+msgid "Norwegian"
+msgstr "Norwegia"
+
+#: buzz/transcriber/transcriber.py
+msgid "Thai"
+msgstr "Thailand"
+
+#: buzz/transcriber/transcriber.py
+msgid "Urdu"
+msgstr "bahasa Urdu"
+
+#: buzz/transcriber/transcriber.py
+msgid "Croatian"
+msgstr "Kroasia"
+
+#: buzz/transcriber/transcriber.py
+msgid "Bulgarian"
+msgstr "Bulgaria"
+
+#: buzz/transcriber/transcriber.py
+msgid "Lithuanian"
+msgstr "Lituania"
+
+#: buzz/transcriber/transcriber.py
+msgid "Latin"
+msgstr "Latin"
+
+#: buzz/transcriber/transcriber.py
+msgid "Maori"
+msgstr "Maori"
+
+#: buzz/transcriber/transcriber.py
+msgid "Malayalam"
+msgstr "Malayalam"
+
+#: buzz/transcriber/transcriber.py
+msgid "Welsh"
+msgstr "bahasa Wales"
+
+#: buzz/transcriber/transcriber.py
+msgid "Slovak"
+msgstr "bahasa Slowakia"
+
+#: buzz/transcriber/transcriber.py
+msgid "Telugu"
+msgstr "Telugu"
+
+#: buzz/transcriber/transcriber.py
+msgid "Persian"
+msgstr "Persia"
+
+#: buzz/transcriber/transcriber.py
+msgid "Bengali"
+msgstr "bahasa Bengali"
+
+#: buzz/transcriber/transcriber.py
+msgid "Serbian"
+msgstr "Serbia"
+
+#: buzz/transcriber/transcriber.py
+msgid "Azerbaijani"
+msgstr "Azerbaijan"
+
+#: buzz/transcriber/transcriber.py
+msgid "Slovenian"
+msgstr "Slovenia"
+
+#: buzz/transcriber/transcriber.py
+msgid "Kannada"
+msgstr "Kannada"
+
+#: buzz/transcriber/transcriber.py
+msgid "Estonian"
+msgstr "Estonia"
+
+#: buzz/transcriber/transcriber.py
+msgid "Macedonian"
+msgstr "Makedonia"
+
+#: buzz/transcriber/transcriber.py
+msgid "Breton"
+msgstr "Breton"
+
+#: buzz/transcriber/transcriber.py
+msgid "Basque"
+msgstr "Basque"
+
+#: buzz/transcriber/transcriber.py
+msgid "Icelandic"
+msgstr "Islandia"
+
+#: buzz/transcriber/transcriber.py
+msgid "Armenian"
+msgstr "Armenia"
+
+#: buzz/transcriber/transcriber.py
+msgid "Nepali"
+msgstr "Nepal"
+
+#: buzz/transcriber/transcriber.py
+msgid "Mongolian"
+msgstr "Mongolia"
+
+#: buzz/transcriber/transcriber.py
+msgid "Bosnian"
+msgstr "Bosnia"
+
+#: buzz/transcriber/transcriber.py
+msgid "Kazakh"
+msgstr "Kazakh"
+
+#: buzz/transcriber/transcriber.py
+msgid "Albanian"
+msgstr "Albania"
+
+#: buzz/transcriber/transcriber.py
+msgid "Swahili"
+msgstr "Swahili"
+
+#: buzz/transcriber/transcriber.py
+msgid "Galician"
+msgstr "Galisia"
+
+#: buzz/transcriber/transcriber.py
+msgid "Marathi"
+msgstr "Marathi"
+
+#: buzz/transcriber/transcriber.py
+msgid "Punjabi"
+msgstr "Punjabi"
+
+#: buzz/transcriber/transcriber.py
+msgid "Sinhala"
+msgstr "Sinhala"
+
+#: buzz/transcriber/transcriber.py
+msgid "Khmer"
+msgstr "Khmer"
+
+#: buzz/transcriber/transcriber.py
+msgid "Shona"
+msgstr "Shona"
+
+#: buzz/transcriber/transcriber.py
+msgid "Yoruba"
+msgstr "Yoruba"
+
+#: buzz/transcriber/transcriber.py
+msgid "Somali"
+msgstr "Somalia"
+
+#: buzz/transcriber/transcriber.py
+msgid "Afrikaans"
+msgstr "Afrikaans"
+
+#: buzz/transcriber/transcriber.py
+msgid "Occitan"
+msgstr "Oksitan"
+
+#: buzz/transcriber/transcriber.py
+msgid "Georgian"
+msgstr "Georgia"
+
+#: buzz/transcriber/transcriber.py
+msgid "Belarusian"
+msgstr "Belarusia"
+
+#: buzz/transcriber/transcriber.py
+msgid "Tajik"
+msgstr "Tajik"
+
+#: buzz/transcriber/transcriber.py
+msgid "Sindhi"
+msgstr "Sindhi"
+
+#: buzz/transcriber/transcriber.py
+msgid "Gujarati"
+msgstr "Gujarati"
+
+#: buzz/transcriber/transcriber.py
+msgid "Amharic"
+msgstr "Amharik"
+
+#: buzz/transcriber/transcriber.py
+msgid "Yiddish"
+msgstr "Yidis"
+
+#: buzz/transcriber/transcriber.py
+msgid "Lao"
+msgstr "Laos"
+
+#: buzz/transcriber/transcriber.py
+msgid "Uzbek"
+msgstr "Uzbek"
+
+#: buzz/transcriber/transcriber.py
+msgid "Faroese"
+msgstr "Faroe"
+
+#: buzz/transcriber/transcriber.py
+msgid "Haitian Creole"
+msgstr "Kreol Haiti"
+
+#: buzz/transcriber/transcriber.py
+msgid "Pashto"
+msgstr "Pashto"
+
+#: buzz/transcriber/transcriber.py
+msgid "Turkmen"
+msgstr "Turkmen"
+
+#: buzz/transcriber/transcriber.py
+msgid "Nynorsk"
+msgstr "Nynorsk"
+
+#: buzz/transcriber/transcriber.py
+msgid "Maltese"
+msgstr "Malta"
+
+#: buzz/transcriber/transcriber.py
+msgid "Sanskrit"
+msgstr "Sansekerta"
+
+#: buzz/transcriber/transcriber.py
+msgid "Luxembourgish"
+msgstr "Luksemburg"
+
+#: buzz/transcriber/transcriber.py
+msgid "Myanmar"
+msgstr "Bahasa Burma"
+
+#: buzz/transcriber/transcriber.py
+msgid "Tibetan"
+msgstr "Tibet"
+
+#: buzz/transcriber/transcriber.py
+msgid "Tagalog"
+msgstr "bahasa Tagalog"
+
+#: buzz/transcriber/transcriber.py
+msgid "Malagasy"
+msgstr "Malagasi"
+
+#: buzz/transcriber/transcriber.py
+msgid "Assamese"
+msgstr "Assam"
+
+#: buzz/transcriber/transcriber.py
+msgid "Tatar"
+msgstr "Tatar"
+
+#: buzz/transcriber/transcriber.py
+msgid "Hawaiian"
+msgstr "Hawaii"
+
+#: buzz/transcriber/transcriber.py
+msgid "Lingala"
+msgstr "Lingala"
+
+#: buzz/transcriber/transcriber.py
+msgid "Hausa"
+msgstr "Hausa"
+
+#: buzz/transcriber/transcriber.py
+msgid "Bashkir"
+msgstr "Bashkir"
+
+#: buzz/transcriber/transcriber.py
+msgid "Javanese"
+msgstr "Jawa"
+
+#: buzz/transcriber/transcriber.py
+msgid "Sundanese"
+msgstr "Sunda"
+
+#: buzz/transcriber/transcriber.py
+msgid "Cantonese"
+msgstr "Kanton"
+
+#: buzz/transcriber/speaker_identifier.py
+msgid ""
+"Most of the transcript does not match the audio. Check that the audio file, "
+"language and timestamps are correct."
+msgstr ""
+"Sebagian besar transkripnya tidak sesuai dengan audio. Periksa apakah file "
+"audio, bahasa, dan stempel waktu sudah benar."
+
+#: buzz/transcriber/speaker_identifier.py
+msgid ""
+"This transcript is too long to align at once. Its segments may have no "
+"usable timestamps."
+msgstr ""
+"Transkrip ini terlalu panjang untuk diselaraskan sekaligus. Segmennya "
+"mungkin tidak memiliki stempel waktu yang dapat digunakan."
+
+#: buzz/transcriber/recording_transcriber.py buzz/model_loader.py
+msgid "A connection error occurred"
+msgstr "Terjadi kesalahan koneksi"
+
+#: buzz/transcriber/recording_transcriber.py
+msgid "Starting Whisper.cpp..."
+msgstr "Memulai Whisper.cpp..."
+
+#: buzz/transcriber/recording_transcriber.py
+msgid "Starting transcription..."
+msgstr "Memulai transkripsi..."
+
+#: buzz/model_loader.py
+msgid "Custom model URL is not provided"
+msgstr "URL model khusus tidak disediakan"
+
+#: buzz/settings/shortcut.py
+msgid "Open Record Window"
+msgstr "Buka Jendela Rekam"
+
+#: buzz/settings/shortcut.py
+msgid "Import File"
+msgstr "Impor Berkas"
+
+#: buzz/settings/shortcut.py
+msgid "Open Preferences Window"
+msgstr "Buka Jendela Preferensi"
+
+#: buzz/settings/shortcut.py
+msgid "View Transcript Text"
+msgstr "Lihat Teks Transkrip"
+
+#: buzz/settings/shortcut.py
+msgid "View Transcript Translation"
+msgstr "Lihat Terjemahan Transkrip"
+
+#: buzz/settings/shortcut.py
+msgid "View Transcript Timestamps"
+msgstr "Lihat Stempel Waktu Transkrip"
+
+#: buzz/settings/shortcut.py
+msgid "Search Transcript"
+msgstr "Cari di transkrip"
+
+#: buzz/settings/shortcut.py
+msgid "Go to Next Transcript Search Result"
+msgstr "Buka Hasil Pencarian Transkrip Berikutnya"
+
+#: buzz/settings/shortcut.py
+msgid "Go to Previous Transcript Search Result"
+msgstr "Buka Hasil Pencarian Transkrip Sebelumnya"
+
+#: buzz/settings/shortcut.py
+msgid "Scroll to Current Text"
+msgstr "Gulir ke Teks Saat Ini"
+
+#: buzz/settings/shortcut.py
+msgid "Play/Pause Audio"
+msgstr "Putar/Jeda Audio"
+
+#: buzz/settings/shortcut.py
+msgid "Replay Current Segment"
+msgstr "Putar Ulang Segmen Saat Ini"
+
+#: buzz/settings/shortcut.py
+msgid "Toggle Playback Controls"
+msgstr "Alihkan Kontrol Pemutaran"
+
+#: buzz/settings/shortcut.py
+msgid "Decrease Segment Start Time"
+msgstr "Kurangi Waktu Mulai Segmen"
+
+#: buzz/settings/shortcut.py
+msgid "Increase Segment Start Time"
+msgstr "Tingkatkan Waktu Mulai Segmen"
+
+#: buzz/settings/shortcut.py
+msgid "Decrease Segment End Time"
+msgstr "Kurangi Waktu Berakhir Segmen"
+
+#: buzz/settings/shortcut.py
+msgid "Increase Segment End Time"
+msgstr "Tingkatkan Waktu Berakhir Segmen"
+
+#: buzz/settings/recording_transcriber_mode.py
+msgid "Append below"
+msgstr "Tambahkan di bawah"
+
+#: buzz/settings/recording_transcriber_mode.py
+msgid "Append above"
+msgstr "Tambahkan di atas"
+
+#: buzz/settings/recording_transcriber_mode.py
+msgid "Append and correct"
+msgstr "Tambahkan dan perbaiki"
+
+#: buzz/plugins/enhanced_language_detection/plugin.py
+msgid "Enhanced language detection"
+msgstr "Deteksi bahasa yang ditingkatkan"
+
+#: buzz/plugins/enhanced_language_detection/plugin.py
+msgid ""
+"Detect the spoken language with whisper.cpp before transcription (using the "
+"largest downloaded model, or the tiny model otherwise) and use it for the "
+"transcription and exported file names. Only runs when the language is set to"
+" auto-detect."
+msgstr ""
+"Deteksi bahasa yang diucapkan dengan Whisper.cpp sebelum transkripsi, lalu "
+"gunakan bahasa itu untuk transkripsi dan nama file ekspor. Gunakan model "
+"terbesar yang sudah diunduh, atau model Tiny jika belum ada. Hanya berjalan "
+"jika bahasa diatur ke deteksi otomatis."
+
+#: buzz/plugins/enhanced_language_detection/plugin.py
+msgid "Download tiny model if none available"
+msgstr "Unduh model Tiny jika belum ada model"
+
+#: buzz/plugins/enhanced_language_detection/plugin.py
+msgid ""
+"If no whisper.cpp model is downloaded, download the tiny model to use for "
+"language detection."
+msgstr ""
+"Jika belum ada model Whisper.cpp yang diunduh, unduh model Tiny untuk "
+"mendeteksi bahasa."
+
+#: buzz/plugins/export_docx/plugin.py
+msgid "Export to DOCX"
+msgstr "Ekspor ke DOCX"
+
+#: buzz/plugins/export_docx/plugin.py
+msgid ""
+"Export the transcript to a Microsoft Word (.docx) file after transcription, "
+"optionally including timestamps."
+msgstr ""
+"Ekspor transkrip ke file Microsoft Word (.docx) setelah transkripsi, secara "
+"opsional termasuk stempel waktu."
+
+#: buzz/plugins/export_docx/plugin.py buzz/plugins/ai_summary/plugin.py
+msgid "Leave empty to save next to the source file."
+msgstr "Biarkan kosong untuk menyimpan di sebelah file sumber."
+
+#: buzz/plugins/export_docx/plugin.py
+msgid "Include timestamps"
+msgstr "Sertakan stempel waktu"
+
+#: buzz/plugins/transcript_resizer/plugin.py
+msgid "Automatic Transcript Resizer"
+msgstr "Pengubah Transkrip Otomatis"
+
+#: buzz/plugins/transcript_resizer/plugin.py
+msgid ""
+"When a transcription has word-level timings, automatically regroup the words"
+" into properly sized subtitles and replace the result. Mirrors the Merge "
+"options of the transcript resizer."
+msgstr ""
+"Jika transkripsi memiliki pengaturan waktu tingkat kata, kelompokkan ulang "
+"kata secara otomatis menjadi subtitel dengan ukuran yang tepat dan ganti "
+"hasilnya. Mencerminkan opsi Gabung pada pengubah ukuran transkrip."
+
+#: buzz/plugins/transcript_resizer/plugin.py
+msgid "Merge gap (seconds)"
+msgstr "Jeda penggabungan (detik)"
+
+#: buzz/plugins/transcript_resizer/plugin.py
+msgid "Punctuation"
+msgstr "tanda baca"
+
+#: buzz/plugins/transcript_resizer/plugin.py
+msgid "Maximum subtitle length"
+msgstr "Panjang subtitle maksimum"
+
+#: buzz/plugins/skip_already_transcribed/plugin.py
+msgid "Skip Already Transcribed"
+msgstr "Lewati yang sudah ditranskripsi"
+
+#: buzz/plugins/skip_already_transcribed/plugin.py
+msgid "Skip transcription if results already exist on disk or in the database"
+msgstr "Lewati transkripsi jika hasilnya sudah ada di disk atau di database"
+
+#: buzz/plugins/skip_already_transcribed/plugin.py
+msgid "Check for existing result files"
+msgstr "Periksa file hasil yang ada"
+
+#: buzz/plugins/skip_already_transcribed/plugin.py
+msgid ""
+"Skip if a .txt, .srt, or .vtt file matching the audio filename is found next"
+" to it"
+msgstr ""
+"Lewati jika file .txt, .srt, atau .vtt yang cocok dengan nama file audio "
+"ditemukan di sebelahnya"
+
+#: buzz/plugins/skip_already_transcribed/plugin.py
+msgid "Check in transcription database"
+msgstr "Periksa di database transkripsi"
+
+#: buzz/plugins/skip_already_transcribed/plugin.py
+msgid ""
+"Skip if this file has already been transcribed and the record exists in the "
+"database"
+msgstr ""
+"Lewati jika file ini sudah ditranskripsi dan rekamannya ada di database"
+
+#: buzz/plugins/reexport_after_editing/plugin.py
+msgid "Re-export after editing"
+msgstr "Ekspor ulang setelah diedit"
+
+#: buzz/plugins/reexport_after_editing/plugin.py
+msgid ""
+"When a transcript is changed in the transcript viewer, export it again in "
+"the formats chosen when it was transcribed, once the viewer is closed. "
+"Transcripts that were not exported are skipped."
+msgstr ""
+"Jika transkrip diubah di penampil transkrip, ekspor lagi dalam format yang "
+"dipilih saat transkrip, setelah penampil ditutup. Transkrip yang tidak "
+"diekspor akan dilewati."
+
+#: buzz/plugins/reexport_after_editing/plugin.py
+msgid "File name"
+msgstr "Nama berkas"
+
+#: buzz/plugins/reexport_after_editing/plugin.py
+msgid ""
+"Name of the exported files, without extension. Available variables: {{ "
+"input_file_name }}, {{ task }}, {{ language }}, {{ model_type }}, {{ "
+"model_size }}, {{ date_time }}. A file with the same name is overwritten."
+msgstr ""
+"Nama file yang diekspor, tanpa ekstensi. Variabel yang tersedia: {{ "
+"input_file_name }}, {{ task }}, {{ language }}, {{ model_type }}, {{ "
+"model_size }}, {{ date_time }}. File dengan nama yang sama akan ditimpa."
+
+#: buzz/plugins/ai_summary/plugin.py
+msgid "AI Summary"
+msgstr "Ringkasan AI"
+
+#: buzz/plugins/ai_summary/plugin.py
+msgid ""
+"Generate an AI summary of the transcript via an OpenAI-compatible API and "
+"save it to the Notes field and/or a file."
+msgstr ""
+"Hasilkan ringkasan AI transkrip melalui API yang kompatibel dengan OpenAI "
+"dan simpan ke bidang Catatan dan/atau file."
+
+#: buzz/plugins/ai_summary/plugin.py
+msgid "API base URL"
+msgstr "URL dasar API"
+
+#: buzz/plugins/ai_summary/plugin.py
+msgid "API key"
+msgstr "Kunci API"
+
+#: buzz/plugins/ai_summary/plugin.py
+msgid "Summarization prompt"
+msgstr "Perintah peringkasan"
+
+#: buzz/plugins/ai_summary/plugin.py
+msgid "Save summary to Notes"
+msgstr "Simpan ringkasan ke Catatan"
+
+#: buzz/plugins/ai_summary/plugin.py
+msgid "Save summary to a file"
+msgstr "Simpan ringkasan ke file"
+
+#: buzz/plugins/ai_summary/plugin.py
+msgid "Output folder (for file)"
+msgstr "Folder keluaran (untuk file)"
+
+#: buzz/file_transcriber_queue_worker.py
+msgid ""
+"Speech extraction failed! Check your internet connection — a model may need "
+"to be downloaded."
+msgstr ""
+"Ekstraksi ucapan gagal! Periksa koneksi internet Anda — model mungkin perlu "
+"diunduh."
+
+#: buzz/widgets/empty_state_widget.py:1
+msgid "Advanced options"
+msgstr "Opsi lanjutan"
+
+#: buzz/widgets/empty_state_widget.py:1
+msgid "Drag and drop audio or video files here to get started"
+msgstr "Seret dan lepas file audio atau video di sini untuk memulai"
+
+#: buzz/widgets/empty_state_widget.py:1
+msgid "Transcribe audio and video easily"
+msgstr "Transkripsikan audio dan video dengan mudah"
+
+#: buzz/widgets/empty_state_widget.py:1
+msgid "File:"
+msgstr "Berkas:"
+
+#: buzz/widgets/empty_state_widget.py:1
+msgid "Files:"
+msgstr "File:"
+
+#: buzz/widgets/empty_state_widget.py:1
+msgid "Record audio from microphone"
+msgstr "Rekam audio dari mikrofon"
+
+#: buzz/widgets/empty_state_widget.py:1
+msgid "Transcribe audio or video file"
+msgstr "Transkripsikan file audio atau video"
+
+#: buzz/widgets/empty_state_widget.py:1
+msgid "Transcribe from audio URL"
+msgstr "Transkripsikan dari URL audio"
+
+#: buzz/widgets/empty_state_widget.py:1
+msgid "Open and view transcript"
+msgstr "Buka dan lihat transkrip"
+
+#: buzz/widgets/empty_state_widget.py:1
+msgid "Cancel transcription in progress"
+msgstr "Batalkan transkripsi yang sedang berlangsung"
+
+#: buzz/widgets/empty_state_widget.py:1
+msgid "Clear completed transcriptions"
+msgstr "Hapus transkripsi yang sudah selesai"
+
+#: buzz/widgets/transcription_viewer/transcription_viewer_widget.py
+msgid "Translate with AI"
+msgstr "Terjemahkan dengan AI"
+
+#: buzz/widgets/main_window_toolbar.py buzz/widgets/main_window.py
+msgid "Delete selected items"
+msgstr "Hapus item yang dipilih"
+
+#: buzz/widgets/main_window.py
+msgid ""
+"Are you sure you want to delete the selected transcription(s)? Running or "
+"queued tasks will be canceled. This action cannot be undone."
+msgstr ""
+"Apakah Anda yakin ingin menghapus transkripsi yang dipilih? Tugas yang "
+"sedang berjalan atau dalam antrean akan dibatalkan. Tindakan ini tidak dapat"
+" dibatalkan."
+
+#: buzz/widgets/transcriber/file_transcriber_widget.py
+msgid "{first_file} (+{count} other files)"
+msgstr "{first_file} (+{count} file lainnya)"
+
+#: buzz/widgets/transcriber/file_transcriber_widget.py
+msgid ""
+"Model path is empty. Check BUZZ_MODEL_ROOT and ensure the model is available"
+" offline"
+msgstr ""
+"Jalur model kosong. Periksa BUZZ_MODEL_ROOT dan pastikan model tersedia "
+"secara offline"
+
+#: buzz/transcriber/transcriber.py
+msgid ""
+"Large-v3-turbo does not support translation to English. Choose a "
+"multilingual model such as Small or Large-v3."
+msgstr ""
+"Large-v3-turbo tidak mendukung terjemahan ke bahasa Inggris. Pilih model "
+"multibahasa seperti Small atau Large-v3."
+
+#: buzz/widgets/transcription_tasks_table_widget.py
+msgid "ETA"
+msgstr "Perkiraan waktu"
+
+msgid "Cancel tasks in progress or queued"
+msgstr "Batalkan tugas yang sedang berjalan atau dalam antrean"
+
+msgid "View update"
+msgstr "Lihat pembaruan"
+
+msgid "{minutes} min {seconds} sec"
+msgstr "{minutes} mnt {seconds} dtk"
+
+msgid "{hours} hr {minutes} min {seconds} sec"
+msgstr "{hours} jam {minutes} mnt {seconds} detik"
+
+msgid "{seconds} sec"
+msgstr "{seconds} detik"
+
+msgid "Media files"
+msgstr "File media"
+
+msgid "Audio files"
+msgstr "File audio"
+
+msgid "Video files"
+msgstr "File video"
+
+msgid "Speed:"
+msgstr "Kecepatan:"
+
+msgid "add-model-id-here"
+msgstr "masukkan-id-model"
+
+msgid "(+{count} other files)"
+msgstr "(+{count} file lainnya)"

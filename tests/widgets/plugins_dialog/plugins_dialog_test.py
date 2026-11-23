@@ -3,9 +3,12 @@ from unittest.mock import MagicMock, patch
 import pytest
 from PyQt6.QtCore import Qt, QRect
 from PyQt6.QtGui import QPainter, QPixmap
-from PyQt6.QtWidgets import QDialog, QMessageBox, QStyleOptionViewItem
+from PyQt6.QtWidgets import QDialog, QLabel, QMessageBox, QStyleOptionViewItem
 
+from buzz.locale import get_active_ui_locale, load_ui_translation
 from buzz.plugins.base import PluginMetadata
+from buzz.plugins.loader import load_plugin_from_dir
+from buzz.widgets.plugins_dialog.plugin_settings_dialog import PluginSettingsDialog
 from buzz.widgets.plugins_dialog.plugins_dialog import PluginsDialog
 
 
@@ -62,6 +65,39 @@ def manager():
 
 
 class TestRefresh:
+    @pytest.mark.parametrize(
+        ("locale", "plugin_id", "name", "field_label"),
+        [
+            ("hi_IN", "ai_summary", "एआई सारांश", "एपीआई कुंजी"),
+            ("id_ID", "ai_summary", "Ringkasan AI", "Kunci API"),
+            ("hi_IN", "enhanced_language_detection", "उन्नत भाषा पहचान", "कोई मॉडल न हो तो Tiny मॉडल डाउनलोड करें"),
+            ("id_ID", "enhanced_language_detection", "Deteksi bahasa yang ditingkatkan", "Unduh model Tiny jika belum ada model"),
+        ],
+    )
+    def test_bundled_plugin_uses_loaded_locale(self, qtbot, locale, plugin_id, name, field_label):
+        original_locale = get_active_ui_locale()
+        try:
+            load_ui_translation(locale)
+            plugin = load_plugin_from_dir(f"buzz/plugins/{plugin_id}")
+            assert plugin.metadata.name == name
+            assert not plugin.metadata.description.startswith(("Generate ", "Detect "))
+            manager = _FakeManager([plugin])
+            manager.plugins = {plugin_id: plugin}
+            manager.get_config = lambda _: {}
+            dialog = PluginsDialog(manager)
+            qtbot.add_widget(dialog)
+            assert name in dialog.list_widget.item(0).text()
+            assert plugin.metadata.description in dialog.list_widget.item(0).text()
+
+            settings = PluginSettingsDialog(manager, plugin_id)
+            qtbot.add_widget(settings)
+            assert settings.windowTitle() == name
+            labels = {label.text() for label in settings.findChildren(QLabel)}
+            assert plugin.metadata.description in labels
+            assert field_label in labels
+        finally:
+            load_ui_translation(original_locale)
+
     def test_localizes_bundled_plugin_metadata(self, qtbot, monkeypatch):
         monkeypatch.setattr(
             "buzz.widgets.plugins_dialog.plugins_dialog._", lambda text: f"vi {text}"

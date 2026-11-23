@@ -95,7 +95,7 @@ class TranscriptionOptionsGroupBox(QGroupBox):
         self.languages_combo_box = LanguagesComboBox(
             default_language=map_language_from_mms(self.transcription_options.language), parent=self
         )
-        self.languages_combo_box.languageChanged.connect(self.on_language_changed)
+        self.languages_combo_box.languageSelected.connect(self.on_language_changed)
 
         # MMS language input (text field for ISO 639-3 codes)
         self.mms_language_line_edit = MMSLanguageLineEdit(parent=self)

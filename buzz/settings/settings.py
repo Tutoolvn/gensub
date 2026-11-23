@@ -120,6 +120,12 @@ class Settings:
         self.settings.setValue(key.value, value)
         self.settings.sync()
 
+    def contains(self, key: Key) -> bool:
+        return self.settings.contains(key.value)
+
+    def ui_locale(self) -> str:
+        return self.value(self.Key.UI_LOCALE, DEFAULT_UI_LOCALE)
+
     def save_custom_model_id(self, model) -> None:
         from buzz.model_loader import ModelType
         match model.model_type:

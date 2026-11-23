@@ -7,10 +7,11 @@ import tempfile
 
 from unittest.mock import patch, MagicMock
 from pytestqt.qtbot import QtBot
+from PyQt6.QtCore import QSettings, Qt
 from PyQt6.QtWidgets import QColorDialog
 from PyQt6.QtGui import QColor
 
-from buzz.locale import _
+from buzz.locale import _, get_active_ui_locale, load_ui_translation, select_initial_ui_locale
 from buzz.settings.recording_transcriber_mode import RecordingTranscriberMode
 from buzz.widgets.recording_transcriber_widget import RecordingTranscriberWidget
 from buzz.widgets.presentation_window import PresentationWindow
@@ -20,6 +21,70 @@ from tests.mock_sounddevice import MockSoundDevice, MockInputStream
 
 
 class TestRecordingTranscriberWidget:
+    @pytest.mark.parametrize(
+        ("active_locale", "saved_language", "language"),
+        [("en_US", None, "en"), ("id_ID", None, "id"), ("id_ID", "fr", "fr"), ("id_ID", "", None)],
+    )
+    def test_recording_language_follows_ui_until_explicitly_saved(
+        self, qtbot, monkeypatch, tmp_path, active_locale, saved_language, language
+    ):
+        settings = Settings()
+        settings.settings = QSettings(str(tmp_path / "Buzz.ini"), QSettings.Format.IniFormat)
+        settings.set_value(Settings.Key.UI_LOCALE, "id_ID")
+        if saved_language is not None:
+            settings.set_value(Settings.Key.RECORDING_TRANSCRIBER_LANGUAGE, saved_language)
+        monkeypatch.setattr(
+            "buzz.widgets.recording_transcriber_widget.Settings",
+            MagicMock(return_value=settings, Key=Settings.Key),
+        )
+        original_locale = get_active_ui_locale()
+        try:
+            load_ui_translation(active_locale)
+            widget = RecordingTranscriberWidget(custom_sounddevice=MockSoundDevice())
+            qtbot.add_widget(widget)
+            assert widget.transcription_options.language == language
+            assert widget.transcription_options.use_default_language == (saved_language is None)
+            assert widget.transcription_options.uses_default_faster_whisper_turbo
+        finally:
+            load_ui_translation(original_locale)
+
+    def test_confirming_displayed_language_preserves_it_after_ui_locale_change(
+        self, qtbot, monkeypatch, tmp_path
+    ):
+        settings_path = str(tmp_path / "Buzz.ini")
+        settings = Settings()
+        settings.settings = QSettings(settings_path, QSettings.Format.IniFormat)
+        monkeypatch.setattr(
+            "buzz.widgets.recording_transcriber_widget.Settings",
+            MagicMock(return_value=settings, Key=Settings.Key),
+        )
+        original_locale = get_active_ui_locale()
+        try:
+            load_ui_translation("vi_VN")
+            widget = RecordingTranscriberWidget(custom_sounddevice=MockSoundDevice())
+            qtbot.add_widget(widget)
+            widget.show()
+            combo = widget.transcription_options_group_box.languages_combo_box
+            assert widget.transcription_options.language == "vi"
+            assert widget.transcription_options.use_default_language
+            combo.showPopup()
+            qtbot.keyClick(combo.view(), Qt.Key.Key_Return)
+            widget.close()
+            assert settings.value(Settings.Key.RECORDING_TRANSCRIBER_LANGUAGE, "") == "vi"
+
+            settings.set_value(Settings.Key.UI_LOCALE, "id_ID")
+            settings.settings.sync()
+            settings.settings = QSettings(settings_path, QSettings.Format.IniFormat)
+            load_ui_translation(select_initial_ui_locale(settings, "en-US"))
+            assert get_active_ui_locale() == "id_ID"
+
+            reopened = RecordingTranscriberWidget(custom_sounddevice=MockSoundDevice())
+            qtbot.add_widget(reopened)
+            assert reopened.transcription_options.language == "vi"
+            assert not reopened.transcription_options.use_default_language
+        finally:
+            load_ui_translation(original_locale)
+
     def test_should_set_window_title(self, qtbot: QtBot):
         with (patch("sounddevice.InputStream", side_effect=MockInputStream),
               patch("buzz.transcriber.recording_transcriber.RecordingTranscriber.get_device_sample_rate",

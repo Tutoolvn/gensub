@@ -1,28 +1,45 @@
+from __future__ import annotations
+
 import logging
 import os
 import sys
 import locale
 import platform
 import threading
+from typing import TYPE_CHECKING
 import darkdetect
 import humanize
 import psutil
 
 from posthog import Posthog
 
-from PyQt6.QtCore import Qt, QEvent, QObject
+from PyQt6.QtCore import Qt, QEvent, QLocale, QObject
 from PyQt6.QtGui import QFont, QKeySequence
 from PyQt6.QtWidgets import QApplication, QStyleFactory
 
 from buzz.__version__ import VERSION
-from buzz.db.dao.transcription_dao import TranscriptionDAO
-from buzz.db.dao.transcription_segment_dao import TranscriptionSegmentDAO
-from buzz.db.db import setup_app_db
-from buzz.db.service.transcription_service import TranscriptionService
+from buzz.locale import load_ui_translation, select_initial_ui_locale
 from buzz.settings.settings import APP_NAME, Settings
 
-from buzz.transcriber.transcriber import FileTranscriptionTask
-from buzz.widgets.main_window import MainWindow
+if TYPE_CHECKING:
+    from buzz.transcriber.transcriber import FileTranscriptionTask
+    from buzz.widgets.main_window import MainWindow
+
+
+def load_initial_ui_translation(settings: Settings, arguments: list[str]) -> None:
+    from buzz.cli import allows_initial_language_prompt
+    from buzz.widgets.language_picker_dialog import LanguagePickerDialog
+
+    system_languages = QLocale.system().uiLanguages()
+    choose_language = (
+        LanguagePickerDialog.choose_language
+        if allows_initial_language_prompt(arguments)
+        else None
+    )
+    ui_locale = select_initial_ui_locale(
+        settings, next(iter(system_languages), ""), choose_language
+    )
+    load_ui_translation(ui_locale)
 
 
 class CloseWindowShortcutFilter(QObject):
@@ -50,7 +67,7 @@ class CloseWindowShortcutFilter(QObject):
 class Application(QApplication):
     window: MainWindow
 
-    def __init__(self, argv: list) -> None:
+    def __init__(self, argv: list, *, initialize_language: bool = False) -> None:
         super().__init__(argv)
 
         self.close_window_shortcut_filter = CloseWindowShortcutFilter(self)
@@ -96,6 +113,19 @@ class Application(QApplication):
             self.setFont(QFont("SF Pro", font_size))
         else:
             self.setFont(QFont(self.font().family(), font_size))
+
+        if initialize_language:
+            load_initial_ui_translation(self.settings, self.arguments())
+        else:
+            load_ui_translation(self.settings.ui_locale())
+
+        # Some labels are translated at import time, so load the main UI
+        # only after the startup language has been selected.
+        from buzz.db.dao.transcription_dao import TranscriptionDAO
+        from buzz.db.dao.transcription_segment_dao import TranscriptionSegmentDAO
+        from buzz.db.db import setup_app_db
+        from buzz.db.service.transcription_service import TranscriptionService
+        from buzz.widgets.main_window import MainWindow
 
         self.db = setup_app_db()
         transcription_service = TranscriptionService(

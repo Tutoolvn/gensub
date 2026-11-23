@@ -37,10 +37,9 @@ logger = logging.getLogger(__name__)
 def _current_locale() -> str:
     """Return the active UI locale name, e.g. ``lv_LV`` or ``en_US``."""
     try:
-        from PyQt6.QtCore import QLocale
-        from buzz.settings.settings import Settings
+        from buzz.locale import get_active_ui_locale
 
-        return Settings().value(Settings.Key.UI_LOCALE, QLocale().name())
+        return get_active_ui_locale()
     except Exception:  # pragma: no cover - defensive, e.g. no QApplication
         return "en_US"
 

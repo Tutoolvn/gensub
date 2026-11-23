@@ -28,7 +28,7 @@ from PyQt6.QtWidgets import (
 )
 
 from buzz.dialogs import show_model_download_error_dialog
-from buzz.locale import _
+from buzz.locale import _, default_transcription_language
 from buzz.model_loader import (
     ModelDownloader,
     TranscriptionModel,
@@ -37,7 +37,7 @@ from buzz.model_loader import (
 )
 from buzz.store.keyring_store import get_password, Key
 from buzz.recording import RecordingAmplitudeListener
-from buzz.settings.settings import DEFAULT_TRANSCRIPTION_LANGUAGE, Settings
+from buzz.settings.settings import Settings
 from buzz.settings.recording_transcriber_mode import RecordingTranscriberMode
 from buzz.transcriber.recording_transcriber import RecordingTranscriber
 from buzz.transcriber.transcriber import (
@@ -113,7 +113,7 @@ class RecordingTranscriberWidget(QWidget):
 
         default_language = self.settings.value(
             key=Settings.Key.RECORDING_TRANSCRIBER_LANGUAGE,
-            default_value=DEFAULT_TRANSCRIPTION_LANGUAGE,
+            default_value=default_transcription_language(),
         )
 
         model_types = [

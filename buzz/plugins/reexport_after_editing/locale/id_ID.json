@@ -1,0 +1,6 @@
+{
+  "Re-export after editing": "Ekspor ulang setelah diedit",
+  "When a transcript is changed in the transcript viewer, export it again in the formats chosen when it was transcribed, once the viewer is closed. Transcripts that were not exported are skipped.": "Jika transkrip diubah di penampil transkrip, ekspor lagi dalam format yang dipilih saat transkrip, setelah penampil ditutup. Transkrip yang tidak diekspor akan dilewati.",
+  "File name": "Nama berkas",
+  "Name of the exported files, without extension. Available variables: {{ input_file_name }}, {{ task }}, {{ language }}, {{ model_type }}, {{ model_size }}, {{ date_time }}. A file with the same name is overwritten.": "Nama file yang diekspor, tanpa ekstensi. Variabel yang tersedia: {{ input_file_name }}, {{ task }}, {{ language }}, {{ model_type }}, {{ model_size }}, {{ date_time }}. File dengan nama yang sama akan ditimpa."
+}

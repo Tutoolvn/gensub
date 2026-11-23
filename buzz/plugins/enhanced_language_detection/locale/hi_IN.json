@@ -1,0 +1,6 @@
+{
+  "Enhanced language detection": "उन्नत भाषा पहचान",
+  "Detect the spoken language with whisper.cpp before transcription (using the largest downloaded model, or the tiny model otherwise) and use it for the transcription and exported file names. Only runs when the language is set to auto-detect.": "प्रतिलेखन से पहले Whisper.cpp से बोली जाने वाली भाषा पहचानें और उसे प्रतिलेखन और निर्यात की गई फ़ाइलों के नाम में इस्तेमाल करें। इसके लिए सबसे बड़ा डाउनलोड किया गया मॉडल या, कोई मॉडल न होने पर, Tiny मॉडल इस्तेमाल होगा। यह तभी चलता है जब भाषा की अपने आप पहचान चालू हो।",
+  "Download tiny model if none available": "कोई मॉडल न हो तो Tiny मॉडल डाउनलोड करें",
+  "If no whisper.cpp model is downloaded, download the tiny model to use for language detection.": "अगर कोई Whisper.cpp मॉडल डाउनलोड नहीं है, तो भाषा पहचानने के लिए Tiny मॉडल डाउनलोड करें।"
+}

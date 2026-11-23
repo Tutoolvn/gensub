@@ -95,7 +95,6 @@ def main():
         stdout_handler.setFormatter(logging.Formatter(log_format))
         logging.getLogger().addHandler(stdout_handler)
 
-    from buzz.cli import parse_command_line
     from buzz.widgets.application import Application
 
     logging.debug("app_dir: %s", APP_BASE_DIR)
@@ -103,7 +102,9 @@ def main():
     logging.debug("cache_dir: %s", user_cache_dir("Buzz"))
     logging.debug("data_dir: %s", user_data_dir("Buzz"))
 
-    app = Application(sys.argv)
+    app = Application(sys.argv, initialize_language=True)
+    from buzz.cli import parse_command_line
+
     parse_command_line(app)
     app.show_main_window()
     sys.exit(app.exec())

@@ -2192,3 +2192,128 @@ msgid ""
 msgstr ""
 "Falha na extração de fala! Verifique sua conexão com a internet — pode ser "
 "necessário baixar um modelo."
+
+#: buzz/widgets/transcriber/file_transcriber_widget.py
+msgid "Choose a model or enter its Hugging Face ID."
+msgstr "Escolha um modelo ou digite seu ID do Hugging Face."
+
+#: buzz/widgets/transcriber/file_transcriber_widget.py
+msgid "Edit model"
+msgstr "Editar modelo"
+
+#: buzz/widgets/empty_state_widget.py:1
+msgid "Advanced options"
+msgstr "Opções avançadas"
+
+#: buzz/widgets/empty_state_widget.py:1
+msgid "Drag and drop audio or video files here to get started"
+msgstr "Arraste e solte arquivos de áudio ou vídeo aqui para começar"
+
+#: buzz/widgets/empty_state_widget.py:1
+msgid "Transcribe audio and video easily"
+msgstr "Transcreva áudio e vídeo com facilidade"
+
+#: buzz/widgets/empty_state_widget.py:1
+msgid "File:"
+msgstr "Arquivo:"
+
+#: buzz/widgets/empty_state_widget.py:1
+msgid "Files:"
+msgstr "Arquivos:"
+
+#: buzz/widgets/empty_state_widget.py:1
+msgid "Record audio from microphone"
+msgstr "Gravar áudio do microfone"
+
+#: buzz/widgets/empty_state_widget.py:1
+msgid "Transcribe audio or video file"
+msgstr "Transcrever um arquivo de áudio ou vídeo"
+
+#: buzz/widgets/empty_state_widget.py:1
+msgid "Transcribe from audio URL"
+msgstr "Transcrever áudio a partir de uma URL"
+
+#: buzz/widgets/empty_state_widget.py:1
+msgid "Open and view transcript"
+msgstr "Abrir e ver a transcrição"
+
+#: buzz/widgets/empty_state_widget.py:1
+msgid "Cancel transcription in progress"
+msgstr "Cancelar transcrição em andamento"
+
+#: buzz/widgets/empty_state_widget.py:1
+msgid "Clear completed transcriptions"
+msgstr "Limpar transcrições concluídas"
+
+#: buzz/widgets/transcription_viewer/transcription_viewer_widget.py
+msgid "Translate with AI"
+msgstr "Traduzir com IA"
+
+#: buzz/widgets/main_window_toolbar.py buzz/widgets/main_window.py
+msgid "Delete selected items"
+msgstr "Excluir itens selecionados"
+
+#: buzz/widgets/main_window.py
+msgid ""
+"Are you sure you want to delete the selected transcription(s)? Running or "
+"queued tasks will be canceled. This action cannot be undone."
+msgstr ""
+"Tem certeza de que deseja excluir as transcrições selecionadas? As tarefas "
+"em andamento ou na fila serão canceladas. Esta ação não pode ser desfeita."
+
+#: buzz/widgets/transcriber/file_transcriber_widget.py
+msgid "{first_file} (+{count} other files)"
+msgstr "{first_file} (+{count} outros arquivos)"
+
+#: buzz/widgets/transcriber/file_transcriber_widget.py
+msgid ""
+"Model path is empty. Check BUZZ_MODEL_ROOT and ensure the model is available"
+" offline"
+msgstr ""
+"O caminho do modelo está vazio. Verifique BUZZ_MODEL_ROOT e confirme que o "
+"modelo está disponível offline."
+
+#: buzz/transcriber/transcriber.py
+msgid ""
+"Large-v3-turbo does not support translation to English. Choose a "
+"multilingual model such as Small or Large-v3."
+msgstr ""
+"O Large-v3-turbo não traduz para o inglês. Escolha um modelo multilíngue, "
+"como Small ou Large-v3."
+
+#: buzz/widgets/transcription_tasks_table_widget.py
+msgid "ETA"
+msgstr "Tempo estimado"
+
+msgid "Cancel tasks in progress or queued"
+msgstr "Cancelar tarefas em andamento ou na fila"
+
+msgid "View update"
+msgstr "Ver atualização"
+
+msgid "{minutes} min {seconds} sec"
+msgstr "{minutes} min {seconds} s"
+
+msgid "{hours} hr {minutes} min {seconds} sec"
+msgstr "{hours} h {minutes} min {seconds} s"
+
+msgid "{seconds} sec"
+msgstr "{seconds} s"
+
+msgid "Media files"
+msgstr "Arquivos de mídia"
+
+msgid "Audio files"
+msgstr "Arquivos de áudio"
+
+msgid "Video files"
+msgstr "Arquivos de vídeo"
+
+msgid "Speed:"
+msgstr "Velocidade:"
+
+msgid "add-model-id-here"
+msgstr "digite-o-id-do-modelo"
+
+msgid "(+{count} other files)"
+msgstr "(+{count} outros arquivos)"

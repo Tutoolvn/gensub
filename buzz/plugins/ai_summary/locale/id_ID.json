@@ -1,0 +1,12 @@
+{
+  "AI Summary": "Ringkasan AI",
+  "Generate an AI summary of the transcript via an OpenAI-compatible API and save it to the Notes field and/or a file.": "Hasilkan ringkasan AI transkrip melalui API yang kompatibel dengan OpenAI dan simpan ke bidang Catatan dan/atau file.",
+  "API base URL": "URL dasar API",
+  "API key": "Kunci API",
+  "Model": "Model",
+  "Summarization prompt": "Perintah peringkasan",
+  "Save summary to Notes": "Simpan ringkasan ke Catatan",
+  "Save summary to a file": "Simpan ringkasan ke file",
+  "Output folder (for file)": "Folder keluaran (untuk file)",
+  "Leave empty to save next to the source file.": "Biarkan kosong untuk menyimpan di sebelah file sumber."
+}

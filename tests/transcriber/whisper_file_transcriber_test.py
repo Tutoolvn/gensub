@@ -374,12 +374,12 @@ class TestWhisperFileTranscriber:
 
         mock_completed.assert_called()
         segments = mock_completed.call_args[0][0]
-        assert len(segments) >= 0
-        for i, expected_segment in enumerate(segments):
-            assert segments[i].start >= 0
-            assert segments[i].end > 0
-            assert len(segments[i].text) > 0
-            logging.debug(f"{segments[i].start} {segments[i].end} {segments[i].text}")
+        assert segments
+        for segment in segments:
+            assert segment.start >= 0
+            assert segment.end > 0
+            assert segment.text.strip()
+            logging.debug(f"{segment.start} {segment.end} {segment.text}")
 
         transcriber.stop()
         time.sleep(3)

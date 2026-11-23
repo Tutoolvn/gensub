@@ -3,7 +3,7 @@ import requests
 from typing import Optional
 from platformdirs import user_documents_dir
 
-from PyQt6.QtCore import QRunnable, QObject, pyqtSignal, QThreadPool, QLocale
+from PyQt6.QtCore import QRunnable, QObject, pyqtSignal, QThreadPool
 from PyQt6.QtWidgets import (
     QWidget,
     QFormLayout,
@@ -25,7 +25,7 @@ from buzz.settings.settings import Settings
 from buzz.store.keyring_store import get_password, Key
 from buzz.widgets.line_edit import LineEdit
 from buzz.widgets.openai_api_key_line_edit import OpenAIAPIKeyLineEdit
-from buzz.locale import _
+from buzz.locale import FIRST_RUN_LANGUAGES, _, get_active_ui_locale
 from buzz.paths import resolve_document_portal_path
 from buzz.widgets.system_tray import is_minimize_to_tray_supported
 from buzz.widgets.icon import INFO_ICON_PATH
@@ -35,7 +35,9 @@ BASE64_PATTERN = re.compile(r'^[A-Za-z0-9+/=_-]*$')
 
 ui_locales = {
     "en_US": _("English"),
-    "vi_VN": "Tiếng Việt",
+    "vi_VN": FIRST_RUN_LANGUAGES["vi_VN"],
+    "hi_IN": FIRST_RUN_LANGUAGES["hi_IN"],
+    "id_ID": FIRST_RUN_LANGUAGES["id_ID"],
     "ca_ES": _("Catalan"),
     "da_DK": _("Danish"),
     "nl": _("Dutch"),
@@ -72,16 +74,12 @@ class GeneralPreferencesWidget(QWidget):
         layout.setVerticalSpacing(3)
 
         self.ui_language_combo_box = QComboBox(self)
-        self.ui_language_combo_box.addItems(ui_locales.values())
-        system_locale = self.settings.value(Settings.Key.UI_LOCALE, QLocale().name())
-        locale_index = 0
-        for i, (code, language) in enumerate(ui_locales.items()):
-            if code == system_locale:
-                locale_index = i
-                break
-        self.ui_language_combo_box.setCurrentIndex(locale_index)
+        for code, language in ui_locales.items():
+            self.ui_language_combo_box.addItem(language, code)
+        locale_index = self.ui_language_combo_box.findData(self.settings.ui_locale())
+        self.ui_language_combo_box.setCurrentIndex(max(0, locale_index))
         self.ui_language_combo_box.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Fixed)
-        self.ui_language_combo_box.currentIndexChanged.connect(self.on_language_changed)
+        self.ui_language_combo_box.activated.connect(self.on_language_changed)
 
         self.ui_locale_layout = QHBoxLayout()
         self.ui_locale_layout.setContentsMargins(0, 0, 0, 0)
@@ -346,11 +344,8 @@ class GeneralPreferencesWidget(QWidget):
         )
 
     def on_language_changed(self, index):
-        selected_language = self.ui_language_combo_box.itemText(index)
-        locale_code = next((code for code, lang in ui_locales.items() if lang == selected_language), "en_US")
-
-        self.load_note_tooltip_icon.setVisible(True)
-
+        locale_code = self.ui_language_combo_box.itemData(index)
+        self.load_note_tooltip_icon.setVisible(locale_code != get_active_ui_locale())
         self.settings.set_value(Settings.Key.UI_LOCALE, locale_code)
 
     def on_font_size_changed(self, value):

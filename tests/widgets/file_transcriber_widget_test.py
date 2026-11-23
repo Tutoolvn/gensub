@@ -5,7 +5,7 @@ import pytest
 from PyQt6.QtCore import QObject, QSettings, Qt, pyqtSignal
 from pytestqt.qtbot import QtBot
 
-from buzz.locale import _
+from buzz.locale import _, get_active_ui_locale, load_ui_translation, select_initial_ui_locale
 from buzz.model_loader import ModelType, TranscriptionModel, WhisperModelSize
 from buzz.settings.settings import Settings
 from buzz.transcriber.transcriber import Task, TranscriptionOptions
@@ -140,6 +140,36 @@ class TestFileTranscriberWidget:
         settings = FileTranscriberWidget.settings.settings
         assert not settings.contains("file_transcriber/language")
         assert not settings.contains("file_transcriber/model")
+
+    def test_confirming_displayed_language_preserves_it_after_ui_locale_change(self, qtbot):
+        settings = FileTranscriberWidget.settings
+        settings_path = settings.settings.fileName()
+        original_locale = get_active_ui_locale()
+        try:
+            load_ui_translation("vi_VN")
+            widget = FileTranscriberWidget(file_paths=[test_audio_path])
+            qtbot.add_widget(widget)
+            widget.show()
+            combo = widget.form_widget.transcription_options_group_box.languages_combo_box
+            assert widget.transcription_options.language == "vi"
+            assert widget.transcription_options.use_default_language
+            combo.showPopup()
+            qtbot.keyClick(combo.view(), Qt.Key.Key_Return)
+            widget.close()
+            assert settings.settings.value("file_transcriber/language") == "vi"
+
+            settings.set_value(Settings.Key.UI_LOCALE, "id_ID")
+            settings.settings.sync()
+            settings.settings = QSettings(settings_path, QSettings.Format.IniFormat)
+            load_ui_translation(select_initial_ui_locale(settings, "en-US"))
+            assert get_active_ui_locale() == "id_ID"
+
+            reopened = FileTranscriberWidget(file_paths=[test_audio_path])
+            qtbot.add_widget(reopened)
+            assert reopened.transcription_options.language == "vi"
+            assert not reopened.transcription_options.use_default_language
+        finally:
+            load_ui_translation(original_locale)
 
     @pytest.mark.parametrize("model_type", [ModelType.FASTER_WHISPER, ModelType.HUGGING_FACE])
     def test_reopened_dialog_explains_missing_model_id(self, qtbot, monkeypatch, model_type):

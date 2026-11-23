@@ -1,5 +1,8 @@
 import os
+import subprocess
+import sys
 from tempfile import mkdtemp
+from textwrap import dedent
 from types import SimpleNamespace
 from unittest.mock import Mock
 
@@ -9,8 +12,77 @@ from pytestqt.qtbot import QtBot
 
 from buzz import cli
 from buzz.cli import parse_command_line
+from buzz.locale import get_active_ui_locale, load_ui_translation
 from buzz.model_loader import ModelType, TranscriptionModel, WhisperModelSize
+from buzz.settings.settings import Settings
+from buzz.widgets import application
+from buzz.widgets.language_picker_dialog import LanguagePickerDialog
 from tests.audio import test_audio_path, test_multibyte_utf8_audio_path
+
+
+def test_cli_help_all_prints_help_without_prompt_on_a_new_profile(tmp_path):
+    # Qt exits the process after printing help.
+    script = dedent("""
+        import sys
+        from types import SimpleNamespace
+
+        from PyQt6.QtCore import QSettings
+        from PyQt6.QtWidgets import QApplication
+
+        from buzz.cli import parse_command_line
+        from buzz.settings.settings import Settings
+        from buzz.widgets import application
+        from buzz.widgets.language_picker_dialog import LanguagePickerDialog
+
+        def unexpected_picker():
+            raise AssertionError("Opening --help-all must skip the language picker")
+
+        system = SimpleNamespace(uiLanguages=lambda: ["en-US"])
+        application.QLocale = SimpleNamespace(system=lambda: system)
+        LanguagePickerDialog.choose_language = staticmethod(unexpected_picker)
+        settings = Settings()
+        settings.settings = QSettings(sys.argv[1], QSettings.Format.IniFormat)
+        app = QApplication(["buzz", "--help-all"])
+        application.load_initial_ui_translation(settings, app.arguments())
+        assert not settings.contains(Settings.Key.UI_LOCALE)
+        parse_command_line(app)
+    """)
+    result = subprocess.run(
+        [sys.executable, "-c", script, str(tmp_path / "Buzz.ini")],
+        capture_output=True, text=True, timeout=90,
+    )
+    assert result.returncode == 0, result.stderr
+    assert "Usage:" in result.stdout
+    assert "--help-all" in result.stdout
+
+
+@pytest.mark.parametrize("command", [["add", "--txt"], []])
+def test_cli_add_does_not_prompt_on_a_new_profile(tmp_path, monkeypatch, command):
+    settings = Settings()
+    settings.settings = QSettings(str(tmp_path / "Buzz.ini"), QSettings.Format.IniFormat)
+    system = SimpleNamespace(uiLanguages=lambda: ["en-US"])
+    monkeypatch.setattr(application, "QLocale", SimpleNamespace(system=lambda: system))
+    picker = Mock(return_value="en_US")
+    monkeypatch.setattr(LanguagePickerDialog, "choose_language", picker)
+    monkeypatch.setattr(cli, "Settings", lambda: settings)
+    monkeypatch.setattr(cli, "_resolve_model", Mock(return_value="model-path"))
+    arguments = ["buzz", *command, test_audio_path]
+    app = SimpleNamespace(arguments=lambda: arguments, add_task=Mock())
+
+    original_locale = get_active_ui_locale()
+    try:
+        application.load_initial_ui_translation(settings, arguments)
+        parse_command_line(app)
+    finally:
+        load_ui_translation(original_locale)
+
+    picker.assert_not_called()
+    assert not settings.contains(Settings.Key.UI_LOCALE)
+    app.add_task.assert_called_once()
+    task = app.add_task.call_args.args[0]
+    assert task.transcription_options.language == "vi"
+    if command:
+        assert {format.value for format in task.file_transcription_options.output_formats} == {"txt"}
 
 
 @pytest.mark.parametrize("saved_preferences, explicit_options", [

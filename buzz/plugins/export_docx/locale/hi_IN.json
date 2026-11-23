@@ -1,0 +1,7 @@
+{
+  "Export to DOCX": "DOCX पर निर्यात करें",
+  "Export the transcript to a Microsoft Word (.docx) file after transcription, optionally including timestamps.": "ट्रांसक्रिप्शन के बाद ट्रांसक्रिप्ट को वैकल्पिक रूप से टाइमस्टैम्प सहित, Microsoft Word (.docx) फ़ाइल में निर्यात करें।",
+  "Output folder": "आउटपुट फ़ोल्डर",
+  "Leave empty to save next to the source file.": "स्रोत फ़ाइल के आगे सहेजने के लिए खाली छोड़ दें।",
+  "Include timestamps": "टाइमस्टैम्प शामिल करें"
+}

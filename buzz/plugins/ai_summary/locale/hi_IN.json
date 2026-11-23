@@ -1,0 +1,12 @@
+{
+  "AI Summary": "एआई सारांश",
+  "Generate an AI summary of the transcript via an OpenAI-compatible API and save it to the Notes field and/or a file.": "ओपनएआई-संगत एपीआई के माध्यम से प्रतिलेख का एआई सारांश तैयार करें और इसे नोट्स फ़ील्ड और/या फ़ाइल में सहेजें।",
+  "API base URL": "एपीआई आधार यूआरएल",
+  "API key": "एपीआई कुंजी",
+  "Model": "मॉडल",
+  "Summarization prompt": "संक्षेपण संकेत",
+  "Save summary to Notes": "सारांश को नोट्स में सहेजें",
+  "Save summary to a file": "किसी फ़ाइल में सारांश सहेजें",
+  "Output folder (for file)": "आउटपुट फ़ोल्डर (फ़ाइल के लिए)",
+  "Leave empty to save next to the source file.": "स्रोत फ़ाइल के आगे सहेजने के लिए खाली छोड़ दें।"
+}

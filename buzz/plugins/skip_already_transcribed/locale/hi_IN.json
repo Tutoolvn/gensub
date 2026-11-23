@@ -1,0 +1,8 @@
+{
+  "Skip Already Transcribed": "पहले से लिखित को छोड़ें",
+  "Skip transcription if results already exist on disk or in the database": "यदि परिणाम पहले से ही डिस्क या डेटाबेस में मौजूद हैं तो ट्रांसक्रिप्शन छोड़ें",
+  "Check for existing result files": "मौजूदा परिणाम फ़ाइलों की जाँच करें",
+  "Skip if a .txt, .srt, or .vtt file matching the audio filename is found next to it": "यदि ऑडियो फ़ाइल नाम से मेल खाने वाली .txt, .srt, या .vtt फ़ाइल इसके आगे पाई जाती है तो इसे छोड़ दें",
+  "Check in transcription database": "प्रतिलेखन डेटाबेस में जाँच करें",
+  "Skip if this file has already been transcribed and the record exists in the database": "यदि यह फ़ाइल पहले ही ट्रांसक्राइब की जा चुकी है और रिकॉर्ड डेटाबेस में मौजूद है तो छोड़ें"
+}

@@ -4,8 +4,8 @@ from typing import Optional, Tuple, Set, List
 
 from PyQt6.QtCore import QSettings
 
+from buzz.locale import default_transcription_language
 from buzz.model_loader import TranscriptionModel
-from buzz.settings.settings import DEFAULT_TRANSCRIPTION_LANGUAGE
 from buzz.transcriber.transcriber import (
     Task,
     OutputFormat,
@@ -49,7 +49,7 @@ class FileTranscriptionPreferences:
     @classmethod
     def load(cls, settings: QSettings) -> "FileTranscriptionPreferences":
         use_default_language = not settings.contains("language")
-        language = settings.value("language", DEFAULT_TRANSCRIPTION_LANGUAGE)
+        language = settings.value("language", default_transcription_language())
         task = settings.value("task", Task.TRANSCRIBE)
         default_model = TranscriptionModel.default(for_translation=task == Task.TRANSLATE)
         model: TranscriptionModel = copy.deepcopy(settings.value("model", default_model))

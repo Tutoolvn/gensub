@@ -1717,15 +1717,15 @@ msgstr "Lituano"
 
 #: buzz/transcriber/transcriber.py
 msgid "Latin"
-msgstr "Latin"
+msgstr "Latín"
 
 #: buzz/transcriber/transcriber.py
 msgid "Maori"
-msgstr "Maori"
+msgstr "Maorí"
 
 #: buzz/transcriber/transcriber.py
 msgid "Malayalam"
-msgstr "Malayo"
+msgstr "Malabar (malayalam)"
 
 #: buzz/transcriber/transcriber.py
 msgid "Welsh"
@@ -1749,7 +1749,7 @@ msgstr "Bengalí"
 
 #: buzz/transcriber/transcriber.py
 msgid "Serbian"
-msgstr "Serbian"
+msgstr "Serbio"
 
 #: buzz/transcriber/transcriber.py
 msgid "Azerbaijani"
@@ -1761,7 +1761,7 @@ msgstr "Esloveno"
 
 #: buzz/transcriber/transcriber.py
 msgid "Kannada"
-msgstr "Kannada"
+msgstr "Canarés"
 
 #: buzz/transcriber/transcriber.py
 msgid "Estonian"
@@ -1773,7 +1773,7 @@ msgstr "Macedonio"
 
 #: buzz/transcriber/transcriber.py
 msgid "Breton"
-msgstr "Breton"
+msgstr "Bretón"
 
 #: buzz/transcriber/transcriber.py
 msgid "Basque"
@@ -1821,7 +1821,7 @@ msgstr "Maratí"
 
 #: buzz/transcriber/transcriber.py
 msgid "Punjabi"
-msgstr "Punjabi"
+msgstr "Punyabí"
 
 #: buzz/transcriber/transcriber.py
 msgid "Sinhala"
@@ -1861,7 +1861,7 @@ msgstr "Belorusia"
 
 #: buzz/transcriber/transcriber.py
 msgid "Tajik"
-msgstr "Tajik"
+msgstr "Tayiko"
 
 #: buzz/transcriber/transcriber.py
 msgid "Sindhi"
@@ -1877,7 +1877,7 @@ msgstr "Amharca"
 
 #: buzz/transcriber/transcriber.py
 msgid "Yiddish"
-msgstr "Yiddish"
+msgstr "Yidis"
 
 #: buzz/transcriber/transcriber.py
 msgid "Lao"
@@ -1893,7 +1893,7 @@ msgstr "Faroe"
 
 #: buzz/transcriber/transcriber.py
 msgid "Haitian Creole"
-msgstr "Haitian Creole"
+msgstr "Criollo haitiano"
 
 #: buzz/transcriber/transcriber.py
 msgid "Pashto"
@@ -1905,7 +1905,7 @@ msgstr "Turcomano"
 
 #: buzz/transcriber/transcriber.py
 msgid "Nynorsk"
-msgstr "Nynorsk"
+msgstr "Noruego nynorsk"
 
 #: buzz/transcriber/transcriber.py
 msgid "Maltese"
@@ -1921,7 +1921,7 @@ msgstr "Luxemburgo"
 
 #: buzz/transcriber/transcriber.py
 msgid "Myanmar"
-msgstr "Myanmar"
+msgstr "Birmano"
 
 #: buzz/transcriber/transcriber.py
 msgid "Tibetan"
@@ -1929,7 +1929,7 @@ msgstr "Tibetano"
 
 #: buzz/transcriber/transcriber.py
 msgid "Tagalog"
-msgstr "Tagalog"
+msgstr "Tagalo"
 
 #: buzz/transcriber/transcriber.py
 msgid "Malagasy"
@@ -2264,3 +2264,128 @@ msgid ""
 msgstr ""
 "¡Extracción de voz fallida! Compruebe su conexión a internet — es posible "
 "que sea necesario descargar un modelo."
+
+#: buzz/widgets/transcriber/file_transcriber_widget.py
+msgid "Choose a model or enter its Hugging Face ID."
+msgstr "Selecciona un modelo o ingresa su ID de Hugging Face."
+
+#: buzz/widgets/transcriber/file_transcriber_widget.py
+msgid "Edit model"
+msgstr "Editar modelo"
+
+#: buzz/widgets/empty_state_widget.py:1
+msgid "Advanced options"
+msgstr "Opciones avanzadas"
+
+#: buzz/widgets/empty_state_widget.py:1
+msgid "Drag and drop audio or video files here to get started"
+msgstr "Arrastra y suelta archivos de audio o video aquí para empezar"
+
+#: buzz/widgets/empty_state_widget.py:1
+msgid "Transcribe audio and video easily"
+msgstr "Transcribe audio y video fácilmente"
+
+#: buzz/widgets/empty_state_widget.py:1
+msgid "File:"
+msgstr "Archivo:"
+
+#: buzz/widgets/empty_state_widget.py:1
+msgid "Files:"
+msgstr "Archivos:"
+
+#: buzz/widgets/empty_state_widget.py:1
+msgid "Record audio from microphone"
+msgstr "Grabar audio del micrófono"
+
+#: buzz/widgets/empty_state_widget.py:1
+msgid "Transcribe audio or video file"
+msgstr "Transcribir un archivo de audio o video"
+
+#: buzz/widgets/empty_state_widget.py:1
+msgid "Transcribe from audio URL"
+msgstr "Transcribir audio desde una URL"
+
+#: buzz/widgets/empty_state_widget.py:1
+msgid "Open and view transcript"
+msgstr "Abrir y ver la transcripción"
+
+#: buzz/widgets/empty_state_widget.py:1
+msgid "Cancel transcription in progress"
+msgstr "Cancelar la transcripción en curso"
+
+#: buzz/widgets/empty_state_widget.py:1
+msgid "Clear completed transcriptions"
+msgstr "Limpiar transcripciones completadas"
+
+#: buzz/widgets/transcription_viewer/transcription_viewer_widget.py
+msgid "Translate with AI"
+msgstr "Traducir con IA"
+
+#: buzz/widgets/main_window_toolbar.py buzz/widgets/main_window.py
+msgid "Delete selected items"
+msgstr "Eliminar elementos seleccionados"
+
+#: buzz/widgets/main_window.py
+msgid ""
+"Are you sure you want to delete the selected transcription(s)? Running or "
+"queued tasks will be canceled. This action cannot be undone."
+msgstr ""
+"¿Seguro que quieres eliminar las transcripciones seleccionadas? Se "
+"cancelarán las tareas en curso o en cola. Esta acción no se puede deshacer."
+
+#: buzz/widgets/transcriber/file_transcriber_widget.py
+msgid "{first_file} (+{count} other files)"
+msgstr "{first_file} (+{count} archivos más)"
+
+#: buzz/widgets/transcriber/file_transcriber_widget.py
+msgid ""
+"Model path is empty. Check BUZZ_MODEL_ROOT and ensure the model is available"
+" offline"
+msgstr ""
+"La ruta del modelo está vacía. Revisa BUZZ_MODEL_ROOT y comprueba que el "
+"modelo esté disponible sin conexión."
+
+#: buzz/transcriber/transcriber.py
+msgid ""
+"Large-v3-turbo does not support translation to English. Choose a "
+"multilingual model such as Small or Large-v3."
+msgstr ""
+"Large-v3-turbo no permite traducir al inglés. Selecciona un modelo "
+"multilingüe, como Small o Large-v3."
+
+#: buzz/widgets/transcription_tasks_table_widget.py
+msgid "ETA"
+msgstr "Tiempo estimado"
+
+msgid "Cancel tasks in progress or queued"
+msgstr "Cancelar tareas en curso o en cola"
+
+msgid "View update"
+msgstr "Ver actualización"
+
+msgid "{minutes} min {seconds} sec"
+msgstr "{minutes} min {seconds} s"
+
+msgid "{hours} hr {minutes} min {seconds} sec"
+msgstr "{hours} h {minutes} min {seconds} s"
+
+msgid "{seconds} sec"
+msgstr "{seconds} s"
+
+msgid "Media files"
+msgstr "Archivos multimedia"
+
+msgid "Audio files"
+msgstr "Archivos de audio"
+
+msgid "Video files"
+msgstr "Archivos de video"
+
+msgid "Speed:"
+msgstr "Velocidad:"
+
+msgid "add-model-id-here"
+msgstr "agrega-el-id-del-modelo"
+
+msgid "(+{count} other files)"
+msgstr "(+{count} archivos más)"

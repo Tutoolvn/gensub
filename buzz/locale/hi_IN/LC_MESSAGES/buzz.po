@@ -1,0 +1,2306 @@
+# Buzz interface translations.
+# Distributed under the same license as Buzz.
+msgid ""
+msgstr ""
+"Project-Id-Version: Buzz\n"
+"Language: hi_IN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: buzz/widgets/import_url_dialog.py buzz/settings/shortcut.py
+msgid "Import URL"
+msgstr "यूआरएल आयात करें"
+
+#: buzz/widgets/import_url_dialog.py
+msgid "https://example.com/audio.mp3"
+msgstr "https://example.com/audio.mp3"
+
+#: buzz/widgets/import_url_dialog.py
+#: buzz/widgets/preferences_dialog/preferences_dialog.py
+#: buzz/widgets/preferences_dialog/models_preferences_widget.py
+#: buzz/widgets/transcriber/advanced_settings_dialog.py
+#: buzz/widgets/plugins_dialog/plugins_dialog.py
+#: buzz/widgets/plugins_dialog/plugin_settings_dialog.py
+#: buzz/widgets/main_window.py
+msgid "Ok"
+msgstr "ठीक है"
+
+#: buzz/widgets/import_url_dialog.py
+#: buzz/widgets/preferences_dialog/preferences_dialog.py
+#: buzz/widgets/preferences_dialog/models_preferences_widget.py
+#: buzz/widgets/plugins_dialog/plugins_dialog.py
+#: buzz/widgets/plugins_dialog/plugin_settings_dialog.py
+#: buzz/widgets/transcription_viewer/speaker_identification_widget.py
+#: buzz/widgets/model_download_progress_dialog.py buzz/widgets/main_window.py
+msgid "Cancel"
+msgstr "रद्द करें"
+
+#: buzz/widgets/import_url_dialog.py
+msgid "URL:"
+msgstr "यूआरएल:"
+
+#: buzz/widgets/import_url_dialog.py
+msgid "Invalid URL"
+msgstr "अमान्य यूआरएल"
+
+#: buzz/widgets/import_url_dialog.py
+msgid "The URL you entered is invalid."
+msgstr "आपके द्वारा दर्ज किया गया यूआरएल अमान्य है."
+
+#: buzz/widgets/presentation_window.py
+msgid "Live Transcript Presentation"
+msgstr "लाइव ट्रांसक्रिप्ट प्रस्तुति"
+
+#: buzz/widgets/system_tray.py
+msgid "Show Buzz"
+msgstr "बज़ दिखाएँ"
+
+#: buzz/widgets/system_tray.py buzz/widgets/menu_bar.py
+msgid "Quit"
+msgstr "बाहर निकलें"
+
+#: buzz/widgets/preferences_dialog/shortcuts_editor_preferences_widget.py
+msgid "Reset to Defaults"
+msgstr "डिफ़ॉल्ट पर रीसेट करें"
+
+#: buzz/widgets/preferences_dialog/general_preferences_widget.py
+#: buzz/transcriber/transcriber.py
+msgid "English"
+msgstr "अंग्रेज़ी"
+
+#: buzz/widgets/preferences_dialog/general_preferences_widget.py
+#: buzz/transcriber/transcriber.py
+msgid "Catalan"
+msgstr "कैटलन"
+
+#: buzz/widgets/preferences_dialog/general_preferences_widget.py
+#: buzz/transcriber/transcriber.py
+msgid "Danish"
+msgstr "डेनिश"
+
+#: buzz/widgets/preferences_dialog/general_preferences_widget.py
+#: buzz/transcriber/transcriber.py
+msgid "Dutch"
+msgstr "डच"
+
+#: buzz/widgets/preferences_dialog/general_preferences_widget.py
+#: buzz/transcriber/transcriber.py
+msgid "French"
+msgstr "फ़्रेंच"
+
+#: buzz/widgets/preferences_dialog/general_preferences_widget.py
+#: buzz/transcriber/transcriber.py
+msgid "German"
+msgstr "जर्मन"
+
+#: buzz/widgets/preferences_dialog/general_preferences_widget.py
+#: buzz/transcriber/transcriber.py
+msgid "Spanish"
+msgstr "स्पैनिश"
+
+#: buzz/widgets/preferences_dialog/general_preferences_widget.py
+#: buzz/transcriber/transcriber.py
+msgid "Italian"
+msgstr "इटालियन"
+
+#: buzz/widgets/preferences_dialog/general_preferences_widget.py
+#: buzz/transcriber/transcriber.py
+msgid "Japanese"
+msgstr "जापानी"
+
+#: buzz/widgets/preferences_dialog/general_preferences_widget.py
+#: buzz/transcriber/transcriber.py
+msgid "Latvian"
+msgstr "लातवियाई"
+
+#: buzz/widgets/preferences_dialog/general_preferences_widget.py
+#: buzz/transcriber/transcriber.py
+msgid "Polish"
+msgstr "पोलिश"
+
+#: buzz/widgets/preferences_dialog/general_preferences_widget.py
+msgid "Portuguese (Brazil)"
+msgstr "पुर्तगाली (ब्राजील)"
+
+#: buzz/widgets/preferences_dialog/general_preferences_widget.py
+#: buzz/transcriber/transcriber.py
+msgid "Russian"
+msgstr "रूसी"
+
+#: buzz/widgets/preferences_dialog/general_preferences_widget.py
+#: buzz/transcriber/transcriber.py
+msgid "Turkish"
+msgstr "तुर्की"
+
+#: buzz/widgets/preferences_dialog/general_preferences_widget.py
+#: buzz/transcriber/transcriber.py
+msgid "Ukrainian"
+msgstr "यूक्रेनी"
+
+#: buzz/widgets/preferences_dialog/general_preferences_widget.py
+msgid "Chinese (Simplified)"
+msgstr "चीनी (सरलीकृत)"
+
+#: buzz/widgets/preferences_dialog/general_preferences_widget.py
+msgid "Chinese (Traditional)"
+msgstr "चीनी (पारंपरिक)"
+
+#: buzz/widgets/preferences_dialog/general_preferences_widget.py
+msgid "Restart required!"
+msgstr "ऐप फिर से खोलें!"
+
+#: buzz/widgets/preferences_dialog/general_preferences_widget.py
+msgid "Ui Language"
+msgstr "इंटरफ़ेस की भाषा"
+
+#: buzz/widgets/preferences_dialog/general_preferences_widget.py
+msgid "Font Size"
+msgstr "फ़ॉन्ट आकार"
+
+#: buzz/widgets/preferences_dialog/general_preferences_widget.py
+msgid "Minimize to system tray"
+msgstr "सिस्टम ट्रे में छोटा करें"
+
+#: buzz/widgets/preferences_dialog/general_preferences_widget.py
+msgid "Close to system tray"
+msgstr "बंद करने पर सिस्टम ट्रे में रखें"
+
+#: buzz/widgets/preferences_dialog/general_preferences_widget.py
+msgid ""
+"Keep Buzz running when the main window is closed. Use Quit in the tray menu "
+"to exit."
+msgstr ""
+"मुख्य विंडो बंद होने पर भी Buzz चलता रहे। ऐप बंद करने के लिए ट्रे मेनू में "
+"«बाहर निकलें» चुनें।"
+
+#: buzz/widgets/preferences_dialog/general_preferences_widget.py
+msgid "Test"
+msgstr "परीक्षण"
+
+#: buzz/widgets/preferences_dialog/general_preferences_widget.py
+msgid "OpenAI API key"
+msgstr "ओपनएआई एपीआई कुंजी"
+
+#: buzz/widgets/preferences_dialog/general_preferences_widget.py
+msgid "OpenAI base url"
+msgstr "OpenAI बेस यूआरएल"
+
+#: buzz/widgets/preferences_dialog/general_preferences_widget.py
+msgid "OpenAI API model"
+msgstr "ओपनएआई एपीआई मॉडल"
+
+#: buzz/widgets/preferences_dialog/general_preferences_widget.py
+msgid "Default export file name"
+msgstr "डिफ़ॉल्ट निर्यात फ़ाइल नाम"
+
+#: buzz/widgets/preferences_dialog/general_preferences_widget.py
+msgid "Enable live recording transcription export"
+msgstr "लाइव रिकॉर्डिंग ट्रांसक्रिप्शन निर्यात सक्षम करें"
+
+#: buzz/widgets/preferences_dialog/general_preferences_widget.py
+#: buzz/widgets/preferences_dialog/folder_watch_preferences_widget.py
+#: buzz/widgets/transcriber/advanced_settings_dialog.py
+msgid "Browse"
+msgstr "ब्राउज़ करें"
+
+#: buzz/widgets/preferences_dialog/general_preferences_widget.py
+msgid "Export folder"
+msgstr "निर्यात फ़ोल्डर"
+
+#: buzz/widgets/preferences_dialog/general_preferences_widget.py
+#: buzz/widgets/transcriber/advanced_settings_dialog.py
+msgid "Live recording mode"
+msgstr "लाइव रिकॉर्डिंग मोड"
+
+#: buzz/widgets/preferences_dialog/general_preferences_widget.py
+msgid ""
+"Note: Live recording export settings will be moved to the Advanced Settings "
+"in the Live Recording screen in a future version."
+msgstr ""
+"नोट: लाइव रिकॉर्डिंग निर्यात सेटिंग्स को भविष्य के संस्करण में लाइव "
+"रिकॉर्डिंग स्क्रीन में उन्नत सेटिंग्स में ले जाया जाएगा।"
+
+#: buzz/widgets/preferences_dialog/general_preferences_widget.py
+msgid "Use 8-bit quantization to reduce memory usage"
+msgstr "मेमोरी उपयोग को कम करने के लिए 8-बिट परिमाणीकरण का उपयोग करें"
+
+#: buzz/widgets/preferences_dialog/general_preferences_widget.py
+msgid ""
+"Applies to Huggingface and Faster Whisper models. Reduces GPU memory usage "
+"but may slightly decrease transcription quality."
+msgstr ""
+"Hugging Face और Faster Whisper मॉडल पर लागू होता है। इससे GPU मेमोरी की खपत "
+"घटती है, लेकिन प्रतिलेखन की गुणवत्ता थोड़ी घट सकती है।"
+
+#: buzz/widgets/preferences_dialog/general_preferences_widget.py
+msgid "Reduce GPU RAM"
+msgstr "GPU RAM कम करें"
+
+#: buzz/widgets/preferences_dialog/general_preferences_widget.py
+msgid "Use only CPU and disable GPU acceleration"
+msgstr "केवल सीपीयू का उपयोग करें और जीपीयू त्वरण अक्षम करें"
+
+#: buzz/widgets/preferences_dialog/general_preferences_widget.py
+msgid "Set this if larger models do not fit your GPU memory and Buzz crashes"
+msgstr ""
+"अगर बड़े मॉडल GPU मेमोरी में नहीं समाते और Buzz बंद हो जाता है, तो यह विकल्प"
+" चालू करें।"
+
+#: buzz/widgets/preferences_dialog/general_preferences_widget.py
+msgid "Disable GPU"
+msgstr "जीपीयू अक्षम करें"
+
+#: buzz/widgets/preferences_dialog/general_preferences_widget.py
+msgid "Prevent system sleep while transcriptions are queued"
+msgstr "ट्रांसक्रिप्शन कतारबद्ध होने पर सिस्टम स्लीप को रोकें"
+
+#: buzz/widgets/preferences_dialog/general_preferences_widget.py
+msgid "OpenAI API Key Test"
+msgstr "ओपनएआई एपीआई कुंजी परीक्षण"
+
+#: buzz/widgets/preferences_dialog/general_preferences_widget.py
+msgid ""
+"Your API key is valid. Buzz will use this key to perform Whisper API "
+"transcriptions and AI translations."
+msgstr ""
+"आपकी एपीआई कुंजी मान्य है. बज़ इस कुंजी का उपयोग व्हिस्पर एपीआई "
+"ट्रांसक्रिप्शन और एआई अनुवाद करने के लिए करेगा।"
+
+#: buzz/widgets/preferences_dialog/general_preferences_widget.py
+msgid "Invalid API key"
+msgstr "अमान्य एपीआई कुंजी"
+
+#: buzz/widgets/preferences_dialog/general_preferences_widget.py
+msgid ""
+"API supports only base64 characters (A-Za-z0-9+/=_-). Other characters in "
+"API key may cause errors."
+msgstr ""
+"API केवल base64 वर्णों (A-Za-z0-9+/=_-) को स्वीकार करता है। API कुंजी में "
+"दूसरे वर्णों से त्रुटियाँ हो सकती हैं।"
+
+#: buzz/widgets/preferences_dialog/general_preferences_widget.py
+#: buzz/widgets/transcriber/advanced_settings_dialog.py
+msgid "Select Export Folder"
+msgstr "निर्यात फ़ोल्डर चुनें"
+
+#: buzz/widgets/preferences_dialog/general_preferences_widget.py
+msgid ""
+"OpenAI API returned invalid response. Please check the API url or your key. "
+"Transcription and translation may still work if the API does not support key"
+" validation."
+msgstr ""
+"OpenAI API ने अमान्य प्रतिक्रिया दी। कृपया एपीआई यूआरएल या अपनी कुंजी "
+"जांचें। यदि एपीआई कुंजी सत्यापन का समर्थन नहीं करता है तो ट्रांसक्रिप्शन और "
+"अनुवाद अभी भी काम कर सकता है।"
+
+#: buzz/widgets/preferences_dialog/folder_watch_preferences_widget.py
+msgid "Enable folder watch"
+msgstr "फ़ोल्डर की निगरानी चालू करें"
+
+#: buzz/widgets/preferences_dialog/folder_watch_preferences_widget.py
+msgid "Delete processed files"
+msgstr "संसाधित फ़ाइलें हटाएँ"
+
+#: buzz/widgets/preferences_dialog/folder_watch_preferences_widget.py
+msgid "Note: Audio playback will not be available"
+msgstr "नोट: ऑडियो प्लेबैक उपलब्ध नहीं होगा"
+
+#: buzz/widgets/preferences_dialog/folder_watch_preferences_widget.py
+msgid "Input folder"
+msgstr "इनपुट फ़ोल्डर"
+
+#: buzz/widgets/preferences_dialog/folder_watch_preferences_widget.py
+#: buzz/plugins/export_docx/plugin.py
+msgid "Output folder"
+msgstr "आउटपुट फ़ोल्डर"
+
+#: buzz/widgets/preferences_dialog/folder_watch_preferences_widget.py
+#: buzz/widgets/transcriber/file_transcriber_widget.py
+msgid "Speaker identification"
+msgstr "वक्ता की पहचान"
+
+#: buzz/widgets/preferences_dialog/folder_watch_preferences_widget.py
+msgid "Select Input Folder"
+msgstr "इनपुट फ़ोल्डर चुनें"
+
+#: buzz/widgets/preferences_dialog/folder_watch_preferences_widget.py
+msgid "Select Output Folder"
+msgstr "आउटपुट फ़ोल्डर का चयन करें"
+
+#: buzz/widgets/preferences_dialog/folder_watch_preferences_widget.py
+#: buzz/widgets/preferences_dialog/models_preferences_widget.py
+#: buzz/widgets/transcription_tasks_table_widget.py
+#: buzz/widgets/update_dialog.py buzz/widgets/main_window.py
+#: buzz/model_loader.py
+msgid "Error"
+msgstr "त्रुटि"
+
+#: buzz/widgets/preferences_dialog/folder_watch_preferences_widget.py
+msgid ""
+"The output folder cannot be the input folder or a subfolder of it. This "
+"would cause transcriptions to be processed repeatedly. Please choose a "
+"different output folder."
+msgstr ""
+"आउटपुट फ़ोल्डर इनपुट फ़ोल्डर या उसका सबफ़ोल्डर नहीं हो सकता। इससे "
+"ट्रांसक्रिप्शन को बार-बार संसाधित करना पड़ेगा। कृपया कोई भिन्न आउटपुट "
+"फ़ोल्डर चुनें."
+
+#: buzz/widgets/preferences_dialog/preferences_dialog.py
+msgid "Preferences"
+msgstr "सेटिंग्स"
+
+#: buzz/widgets/preferences_dialog/preferences_dialog.py
+msgid "General"
+msgstr "सामान्य"
+
+#: buzz/widgets/preferences_dialog/preferences_dialog.py
+msgid "Models"
+msgstr "मॉडल"
+
+#: buzz/widgets/preferences_dialog/preferences_dialog.py
+msgid "Shortcuts"
+msgstr "शॉर्टकट"
+
+#: buzz/widgets/preferences_dialog/preferences_dialog.py
+msgid "Folder Watch"
+msgstr "फ़ोल्डर की निगरानी"
+
+#: buzz/widgets/preferences_dialog/models_preferences_widget.py
+msgid "What model should I use?"
+msgstr "मुझे किस मॉडल का उपयोग करना चाहिए?"
+
+#: buzz/widgets/preferences_dialog/models_preferences_widget.py
+msgid "Group"
+msgstr "समूह"
+
+#: buzz/widgets/preferences_dialog/models_preferences_widget.py
+msgid "Huggingface ID of a Faster whisper model"
+msgstr "Faster Whisper मॉडल की Hugging Face ID"
+
+#: buzz/widgets/preferences_dialog/models_preferences_widget.py
+msgid "Name for the custom model"
+msgstr "कस्टम मॉडल का नाम"
+
+#: buzz/widgets/preferences_dialog/models_preferences_widget.py
+msgid "Add local model file"
+msgstr "स्थानीय मॉडल फ़ाइल जोड़ें"
+
+#: buzz/widgets/preferences_dialog/models_preferences_widget.py
+msgid "Add model from URL"
+msgstr "URL से मॉडल जोड़ें"
+
+#: buzz/widgets/preferences_dialog/models_preferences_widget.py
+msgid "Download"
+msgstr "डाउनलोड करें"
+
+#: buzz/widgets/preferences_dialog/models_preferences_widget.py
+msgid "Show file location"
+msgstr "फ़ाइल स्थान दिखाएँ"
+
+#: buzz/widgets/preferences_dialog/models_preferences_widget.py
+msgid "Delete"
+msgstr "हटाएँ"
+
+#: buzz/widgets/preferences_dialog/models_preferences_widget.py
+msgid "Downloaded"
+msgstr "डाउनलोड किया गया"
+
+#: buzz/widgets/preferences_dialog/models_preferences_widget.py
+msgid "Available for Download"
+msgstr "डाउनलोड के लिए उपलब्ध है"
+
+#: buzz/widgets/preferences_dialog/models_preferences_widget.py
+msgid "Download link to Whisper.cpp ggml model file"
+msgstr "Whisper.cpp ggml मॉडल फ़ाइल का डाउनलोड लिंक"
+
+#: buzz/widgets/preferences_dialog/models_preferences_widget.py
+#: buzz/widgets/transcriber/transcription_options_group_box.py
+#: buzz/widgets/recording_transcriber_widget.py
+msgid "Custom"
+msgstr "कस्टम"
+
+#: buzz/widgets/preferences_dialog/models_preferences_widget.py
+msgid "Select Whisper.cpp model file"
+msgstr "Whisper.cpp मॉडल की फ़ाइल चुनें"
+
+#: buzz/widgets/preferences_dialog/models_preferences_widget.py
+msgid "Whisper.cpp model"
+msgstr "Whisper.cpp मॉडल"
+
+#: buzz/widgets/preferences_dialog/models_preferences_widget.py
+msgid "All files"
+msgstr "सभी फ़ाइलें"
+
+#: buzz/widgets/preferences_dialog/models_preferences_widget.py
+msgid "Delete Model"
+msgstr "मॉडल हटाएँ"
+
+#: buzz/widgets/preferences_dialog/models_preferences_widget.py
+msgid "Are you sure you want to delete the selected model?"
+msgstr "क्या आप वाकई चयनित मॉडल को हटाना चाहते हैं?"
+
+#: buzz/widgets/preferences_dialog/models_preferences_widget.py
+msgid "Download failed"
+msgstr "डाउनलोड विफल रहा"
+
+#: buzz/widgets/audio_file_player_loader.py
+msgid "Loading audio"
+msgstr "ऑडियो लोड हो रहा है"
+
+#: buzz/widgets/audio_file_player_loader.py
+#: buzz/widgets/transcription_viewer/speaker_identification_widget.py
+msgid "Could not load audio"
+msgstr "ऑडियो लोड नहीं हो सका"
+
+#: buzz/widgets/audio_file_player_loader.py
+msgid "Audio file not found: {}"
+msgstr "ऑडियो फ़ाइल नहीं मिली: {}"
+
+#: buzz/widgets/record_button.py buzz/widgets/main_window_toolbar.py
+msgid "Record"
+msgstr "रिकॉर्ड करें"
+
+#: buzz/widgets/record_button.py
+msgid "Stop"
+msgstr "रुकें"
+
+#: buzz/widgets/transcriber/languages_combo_box.py
+msgid "Detect Language"
+msgstr "भाषा का पता लगाएं"
+
+#: buzz/widgets/transcriber/mms_language_line_edit.py
+msgid "e.g., eng, fra, deu"
+msgstr "जैसे: eng, fra, deu"
+
+#: buzz/widgets/transcriber/mms_language_line_edit.py
+msgid ""
+"Enter an ISO 639-3 language code (3 letters).\n"
+"Examples: eng (English), fra (French), deu (German),\n"
+"spa (Spanish), lav (Latvian)"
+msgstr ""
+"तीन अक्षरों का ISO 639-3 भाषा कोड दर्ज करें।\n"
+"उदाहरण: eng (अंग्रेज़ी), fra (फ़्रेंच), deu (जर्मन),\n"
+"spa (स्पैनिश), lav (लातवियाई)"
+
+#: buzz/widgets/transcriber/file_transcriber_widget.py
+msgid "Run"
+msgstr "चलाएँ"
+
+#: buzz/widgets/transcriber/file_transcriber_widget.py
+msgid "Choose a model or enter its Hugging Face ID."
+msgstr "मॉडल चुनें या उसकी Hugging Face ID दर्ज करें।"
+
+#: buzz/widgets/transcriber/file_transcriber_widget.py
+msgid "Edit model"
+msgstr "मॉडल बदलें"
+
+#: buzz/widgets/transcriber/transcription_options_group_box.py
+#: buzz/widgets/transcription_viewer/speaker_identification_widget.py
+msgid "Model:"
+msgstr "मॉडल:"
+
+#: buzz/widgets/transcriber/transcription_options_group_box.py
+#: buzz/transcriber/recording_transcriber.py
+msgid "First time use of a model may take up to several minutest to load."
+msgstr ""
+"किसी मॉडल का पहली बार उपयोग करने पर लोड होने में कई मिनट तक का समय लग सकता "
+"है।"
+
+#: buzz/widgets/transcriber/transcription_options_group_box.py
+msgid "Api Key:"
+msgstr "API कुंजी:"
+
+#: buzz/widgets/transcriber/transcription_options_group_box.py
+msgid "Task:"
+msgstr "कार्य:"
+
+#: buzz/widgets/transcriber/transcription_options_group_box.py
+msgid "Language:"
+msgstr "भाषा:"
+
+#: buzz/widgets/transcriber/initial_prompt_text_edit.py
+msgid "Enter prompt..."
+msgstr "निर्देश दर्ज करें…"
+
+#: buzz/widgets/transcriber/advanced_settings_dialog.py
+msgid "Advanced Settings"
+msgstr "उन्नत सेटिंग्स"
+
+#: buzz/widgets/transcriber/advanced_settings_dialog.py
+msgid "Speech recognition settings"
+msgstr "वाक् पहचान सेटिंग्स"
+
+#: buzz/widgets/transcriber/advanced_settings_dialog.py
+msgid "Initial Prompt:"
+msgstr "शुरुआती निर्देश:"
+
+#: buzz/widgets/transcriber/advanced_settings_dialog.py
+msgid "Translation settings"
+msgstr "अनुवाद सेटिंग्स"
+
+#: buzz/widgets/transcriber/advanced_settings_dialog.py
+msgid "Enable AI translation"
+msgstr "एआई अनुवाद सक्षम करें"
+
+#: buzz/widgets/transcriber/advanced_settings_dialog.py
+msgid "AI model:"
+msgstr "एआई मॉडल:"
+
+#: buzz/widgets/transcriber/advanced_settings_dialog.py
+msgid "Open documentation for AI translation models"
+msgstr "एआई अनुवाद मॉडल के लिए दस्तावेज़ खोलें"
+
+#: buzz/widgets/transcriber/advanced_settings_dialog.py
+msgid ""
+"Please translate each text sent to you from English to Spanish. Translation "
+"will be used in an automated system, please do not add any comments or "
+"notes, just the translation."
+msgstr ""
+"कृपया आपको भेजे गए प्रत्येक पाठ का अंग्रेजी से स्पेनिश में अनुवाद करें। "
+"अनुवाद का उपयोग एक स्वचालित प्रणाली में किया जाएगा, कृपया कोई टिप्पणी या "
+"नोट्स न जोड़ें, केवल अनुवाद जोड़ें।"
+
+#: buzz/widgets/transcriber/advanced_settings_dialog.py
+msgid "Instructions for AI:"
+msgstr "एआई के लिए निर्देश:"
+
+#: buzz/widgets/transcriber/advanced_settings_dialog.py
+msgid "Recording settings"
+msgstr "रिकॉर्डिंग सेटिंग्स"
+
+#: buzz/widgets/transcriber/advanced_settings_dialog.py
+msgid "Silence threshold:"
+msgstr "मौन सीमा:"
+
+#: buzz/widgets/transcriber/advanced_settings_dialog.py
+msgid "Line separator:"
+msgstr "पंक्ति विभाजक:"
+
+#: buzz/widgets/transcriber/advanced_settings_dialog.py
+msgid "Transcription step:"
+msgstr "प्रतिलेखन चरण:"
+
+#: buzz/widgets/transcriber/advanced_settings_dialog.py
+msgid "Hide unconfirmed"
+msgstr "अपुष्ट पाठ छिपाएँ"
+
+#: buzz/widgets/transcriber/advanced_settings_dialog.py
+msgid "Enable live recording export"
+msgstr "लाइव रिकॉर्डिंग निर्यात सक्षम करें"
+
+#: buzz/widgets/transcriber/advanced_settings_dialog.py
+msgid "Export folder:"
+msgstr "निर्यात फ़ोल्डर:"
+
+#: buzz/widgets/transcriber/advanced_settings_dialog.py
+msgid "Export file name:"
+msgstr "निर्यात फ़ाइल नाम:"
+
+#: buzz/widgets/transcriber/advanced_settings_dialog.py
+msgid "Text file (.txt)"
+msgstr "टेक्स्ट फ़ाइल (.txt)"
+
+#: buzz/widgets/transcriber/advanced_settings_dialog.py
+msgid "CSV (.csv)"
+msgstr "CSV (.csv)"
+
+#: buzz/widgets/transcriber/advanced_settings_dialog.py
+msgid "Export file type:"
+msgstr "निर्यात फ़ाइल प्रकार:"
+
+#: buzz/widgets/transcriber/advanced_settings_dialog.py
+msgid ""
+"Limit export entries\n"
+"(0 = export all):"
+msgstr ""
+"निर्यात प्रविष्टियाँ सीमित करें\n"
+"(0 = सभी निर्यात करें):"
+
+#: buzz/widgets/transcriber/file_transcription_form_widget.py
+msgid "Word-level timings"
+msgstr "हर शब्द का समय"
+
+#: buzz/widgets/transcriber/file_transcription_form_widget.py
+msgid "Extract speech"
+msgstr "बोली अलग करें"
+
+#: buzz/widgets/transcriber/file_transcription_form_widget.py
+msgid "Export:"
+msgstr "निर्यात:"
+
+#: buzz/widgets/transcriber/speaker_identification_options_widget.py
+msgid "Identify speakers"
+msgstr "वक्ताओं को पहचानें"
+
+#: buzz/widgets/transcriber/speaker_identification_options_widget.py
+msgid ""
+"Identify speakers after transcription and add speaker labels to the exported"
+" transcripts. Transcription will take longer."
+msgstr ""
+"प्रतिलेखन के बाद वक्ताओं की पहचान करें और निर्यात किए गए प्रतिलेखों में उनके"
+" लेबल जोड़ें। प्रतिलेखन में अधिक समय लगेगा।"
+
+#: buzz/widgets/transcriber/speaker_identification_options_widget.py
+#: buzz/widgets/transcription_viewer/speaker_identification_widget.py
+msgid "MSDD"
+msgstr "MSDD"
+
+#: buzz/widgets/transcriber/speaker_identification_options_widget.py
+#: buzz/widgets/transcription_viewer/speaker_identification_widget.py
+msgid "Sortformer"
+msgstr "Sortformer"
+
+#: buzz/widgets/transcriber/speaker_identification_options_widget.py
+#: buzz/widgets/transcription_viewer/speaker_identification_widget.py
+msgid "Auto"
+msgstr "स्वचालित"
+
+#: buzz/widgets/transcriber/speaker_identification_options_widget.py
+#: buzz/widgets/transcription_viewer/speaker_identification_widget.py
+msgid "Set the known number of speakers, or use Auto to detect it."
+msgstr ""
+"ज्ञात वक्ताओं की संख्या दर्ज करें या पता लगाने के लिए «स्वचालित» चुनें।"
+
+#: buzz/widgets/transcriber/speaker_identification_options_widget.py
+#: buzz/widgets/transcription_viewer/speaker_identification_widget.py
+msgid "Merge speaker sentences"
+msgstr "वक्ता वाक्यों को मर्ज करें"
+
+#: buzz/widgets/transcriber/speaker_identification_options_widget.py
+#: buzz/widgets/transcription_viewer/speaker_identification_widget.py
+msgid "Speakers:"
+msgstr "वक्ता:"
+
+#: buzz/widgets/transcriber/speaker_identification_options_widget.py
+#: buzz/widgets/transcription_tasks_table_widget.py
+#: buzz/plugins/ai_summary/plugin.py
+msgid "Model"
+msgstr "मॉडल"
+
+#: buzz/widgets/transcriber/hugging_face_search_line_edit.py
+msgid "Huggingface ID of a model"
+msgstr "मॉडल की Hugging Face ID"
+
+#: buzz/widgets/transcriber/advanced_settings_button.py
+msgid "Advanced..."
+msgstr "उन्नत..."
+
+#: buzz/widgets/main_window_toolbar.py
+msgid "New File Transcription"
+msgstr "नई फ़ाइल का प्रतिलेखन"
+
+#: buzz/widgets/main_window_toolbar.py
+msgid "New URL Transcription"
+msgstr "नया URL प्रतिलेखन"
+
+#: buzz/widgets/main_window_toolbar.py
+msgid "Open Transcript"
+msgstr "प्रतिलेख खोलें"
+
+#: buzz/widgets/main_window_toolbar.py buzz/settings/shortcut.py
+msgid "Cancel Transcription"
+msgstr "प्रतिलेखन रद्द करें"
+
+#: buzz/widgets/main_window_toolbar.py buzz/widgets/main_window.py
+#: buzz/settings/shortcut.py
+msgid "Clear History"
+msgstr "साफ़ इतिहास"
+
+#: buzz/widgets/main_window_toolbar.py buzz/widgets/update_dialog.py
+msgid "Update Available"
+msgstr "अद्यतन उपलब्ध है"
+
+#: buzz/widgets/transcription_tasks_table_widget.py
+msgid "In Progress"
+msgstr "प्रगति पर है"
+
+#: buzz/widgets/transcription_tasks_table_widget.py
+msgid "Completed"
+msgstr "पूरा हुआ"
+
+#: buzz/widgets/transcription_tasks_table_widget.py
+msgid "Failed"
+msgstr "असफल"
+
+#: buzz/widgets/transcription_tasks_table_widget.py
+msgid "Canceled"
+msgstr "रद्द कर दिया गया"
+
+#: buzz/widgets/transcription_tasks_table_widget.py
+msgid "Queued"
+msgstr "कतारबद्ध"
+
+#: buzz/widgets/transcription_tasks_table_widget.py
+msgid "Skipped"
+msgstr "छोड़ दिया गया"
+
+#: buzz/widgets/transcription_tasks_table_widget.py
+msgid "File Name / URL"
+msgstr "फ़ाइल का नाम/यूआरएल"
+
+#: buzz/widgets/transcription_tasks_table_widget.py
+msgid "Task"
+msgstr "कार्य"
+
+#: buzz/widgets/transcription_tasks_table_widget.py
+msgid "Status"
+msgstr "स्थिति"
+
+#: buzz/widgets/transcription_tasks_table_widget.py
+msgid "Date Completed"
+msgstr "पूरा होने की तारीख"
+
+#: buzz/widgets/transcription_tasks_table_widget.py
+msgid "Date Added"
+msgstr "जोड़ने की तारीख"
+
+#: buzz/widgets/transcription_tasks_table_widget.py
+msgid "Notes"
+msgstr "टिप्पणियाँ"
+
+#: buzz/widgets/transcription_tasks_table_widget.py
+msgid "Reset Column Order"
+msgstr "कॉलम क्रम रीसेट करें"
+
+#: buzz/widgets/transcription_tasks_table_widget.py
+msgid "Restart Transcription"
+msgstr "प्रतिलेखन पुनः प्रारंभ करें"
+
+#: buzz/widgets/transcription_tasks_table_widget.py
+msgid "Rename"
+msgstr "नाम बदलें"
+
+#: buzz/widgets/transcription_tasks_table_widget.py
+msgid "Add/Edit Notes"
+msgstr "नोट्स जोड़ें/संपादित करें"
+
+#: buzz/widgets/transcription_tasks_table_widget.py
+msgid "Rename Transcription"
+msgstr "प्रतिलेखन का नाम बदलें"
+
+#: buzz/widgets/transcription_tasks_table_widget.py
+msgid "Enter new name:"
+msgstr "नया नाम दर्ज करें:"
+
+#: buzz/widgets/transcription_tasks_table_widget.py
+msgid "Enter some relevant notes for this transcription:"
+msgstr "इस प्रतिलेखन के बारे में ज़रूरी नोट्स दर्ज करें:"
+
+#: buzz/widgets/transcription_tasks_table_widget.py
+msgid "Cannot Restart"
+msgstr "पुनः प्रारंभ नहीं किया जा सकता"
+
+#: buzz/widgets/transcription_tasks_table_widget.py
+msgid "Only failed, canceled, or skipped transcriptions can be restarted."
+msgstr ""
+"केवल विफल, रद्द किए गए या छोड़े गए ट्रांस्क्रिप्शन को ही पुनः प्रारंभ किया "
+"जा सकता है।"
+
+#: buzz/widgets/transcription_tasks_table_widget.py
+msgid "Failed to restart transcription: {}"
+msgstr "प्रतिलेखन पुनः प्रारंभ करने में विफल: {}"
+
+#: buzz/widgets/transcription_tasks_table_widget.py
+msgid ""
+"Could not restart transcription: model not available and could not be "
+"downloaded."
+msgstr ""
+"प्रतिलेखन पुनः आरंभ नहीं किया जा सका: मॉडल उपलब्ध नहीं है और डाउनलोड नहीं "
+"किया जा सका."
+
+#: buzz/widgets/transcription_tasks_table_widget.py
+msgid "Could not restart transcription: transcriber worker not found."
+msgstr ""
+"प्रतिलेखन फिर से शुरू नहीं हो सका: पृष्ठभूमि में प्रतिलेखन चलाने वाली "
+"प्रक्रिया नहीं मिली।"
+
+#: buzz/widgets/cuda_installer_widget.py
+msgid "Nvidia GPU Acceleration"
+msgstr "एनवीडिया जीपीयू त्वरण"
+
+#: buzz/widgets/cuda_installer_widget.py
+msgid "Install Nvidia GPU Acceleration?"
+msgstr "एनवीडिया जीपीयू एक्सेलेरेशन स्थापित करें?"
+
+#: buzz/widgets/cuda_installer_widget.py
+msgid ""
+"Installing GPU acceleration for Nvidia GPUS allows Buzz to transcribe audio significantly faster using CUDA. For other GPU brands this acceleration will have no effect. CUDA is not needed to run whisper.cpp.\n"
+"\n"
+"This will download and install PyTorch with CUDA support (~8 GB). Buzz must be restarted after installation."
+msgstr ""
+"NVIDIA GPU के लिए त्वरण इंस्टॉल करने से Buzz, CUDA की मदद से ऑडियो का प्रतिलेखन काफ़ी तेज़ी से कर सकता है। अन्य ब्रांड के GPU पर इसका असर नहीं होगा। Whisper.cpp चलाने के लिए CUDA की ज़रूरत नहीं है।\n"
+"\n"
+"इससे CUDA समर्थन वाला PyTorch (लगभग 8 GB) डाउनलोड और इंस्टॉल होगा। इंस्टॉल होने पर Buzz को फिर से खोलें।"
+
+#: buzz/widgets/cuda_installer_widget.py
+msgid "Install GPU Support"
+msgstr "जीपीयू समर्थन स्थापित करें"
+
+#: buzz/widgets/cuda_installer_widget.py
+msgid "Not Now"
+msgstr "अभी नहीं"
+
+#: buzz/widgets/cuda_installer_widget.py
+msgid "Installation complete! Restart Buzz to enable GPU acceleration."
+msgstr "स्थापना पूर्ण! GPU त्वरण को सक्षम करने के लिए बज़ को पुनरारंभ करें।"
+
+#: buzz/widgets/cuda_installer_widget.py buzz/widgets/about_dialog.py
+msgid "Close"
+msgstr "बंद करें"
+
+#: buzz/widgets/cuda_installer_widget.py
+msgid "Installation failed: {}"
+msgstr "इंस्टालेशन विफल: {}"
+
+#: buzz/widgets/recording_transcriber_widget.py
+msgid "Live Recording"
+msgstr "लाइव रिकॉर्डिंग"
+
+#: buzz/widgets/recording_transcriber_widget.py
+msgid "Click Record to begin..."
+msgstr "आरंभ करने के लिए रिकॉर्ड पर क्लिक करें..."
+
+#: buzz/widgets/recording_transcriber_widget.py
+msgid "Waiting for AI translation..."
+msgstr "एआई अनुवाद की प्रतीक्षा है..."
+
+#: buzz/widgets/recording_transcriber_widget.py
+msgid "Microphone:"
+msgstr "माइक्रोफ़ोन:"
+
+#: buzz/widgets/recording_transcriber_widget.py
+msgid "Show in new window"
+msgstr "नई विंडो में दिखाएँ"
+
+#: buzz/widgets/recording_transcriber_widget.py
+msgid "Text Size:"
+msgstr "पाठ का आकार:"
+
+#: buzz/widgets/recording_transcriber_widget.py
+msgid "Theme"
+msgstr "थीम"
+
+#: buzz/widgets/recording_transcriber_widget.py
+msgid "Light"
+msgstr "हल्की"
+
+#: buzz/widgets/recording_transcriber_widget.py
+msgid "Dark"
+msgstr "गहरी"
+
+#: buzz/widgets/recording_transcriber_widget.py
+msgid "Text Color"
+msgstr "पाठ का रंग"
+
+#: buzz/widgets/recording_transcriber_widget.py
+msgid "Background Color"
+msgstr "पृष्ठभूमि का रंग"
+
+#: buzz/widgets/recording_transcriber_widget.py
+msgid "Fullscreen"
+msgstr "फ़ुलस्क्रीन"
+
+#: buzz/widgets/recording_transcriber_widget.py
+msgid "Copy"
+msgstr "कॉपी करें"
+
+#: buzz/widgets/recording_transcriber_widget.py
+msgid "Copy transcription to clipboard"
+msgstr "प्रतिलेखन को क्लिपबोर्ड पर कॉपी करें"
+
+#: buzz/widgets/recording_transcriber_widget.py
+msgid "Nothing to copy!"
+msgstr "कॉपी करने के लिए कुछ नहीं है!"
+
+#: buzz/widgets/recording_transcriber_widget.py
+msgid "Copy failed"
+msgstr "कॉपी नहीं हुआ"
+
+#: buzz/widgets/recording_transcriber_widget.py
+msgid "Copied!"
+msgstr "कॉपी हो गया!"
+
+#: buzz/widgets/recording_transcriber_widget.py
+msgid "Select Text Color"
+msgstr "टेक्स्ट का रंग चुनें"
+
+#: buzz/widgets/recording_transcriber_widget.py
+msgid "Select Background Color"
+msgstr "पृष्ठभूमि रंग चुनें"
+
+#: buzz/widgets/recording_transcriber_widget.py
+msgid "An error occurred while starting a new recording:"
+msgstr "नई रिकॉर्डिंग प्रारंभ करते समय एक त्रुटि उत्पन्न हुई:"
+
+#: buzz/widgets/recording_transcriber_widget.py
+msgid ""
+"Please check your audio devices or check the application logs for more "
+"information."
+msgstr ""
+"अधिक जानकारी के लिए कृपया अपने ऑडियो डिवाइस जांचें या एप्लिकेशन लॉग जांचें।"
+
+#: buzz/widgets/plugins_dialog/plugins_dialog.py
+msgid "Plugins"
+msgstr "प्लगइन्स"
+
+#: buzz/widgets/plugins_dialog/plugins_dialog.py
+msgid ""
+"Plugins run with full access to your system. Only install plugins from "
+"sources you trust."
+msgstr ""
+"प्लगइन्स आपके सिस्टम तक पूर्ण पहुंच के साथ चलते हैं। केवल उन्हीं स्रोतों से "
+"प्लगइन इंस्टॉल करें जिन पर आपको भरोसा है।"
+
+#: buzz/widgets/plugins_dialog/plugins_dialog.py
+msgid "Add by URL..."
+msgstr "यूआरएल द्वारा जोड़ें..."
+
+#: buzz/widgets/plugins_dialog/plugins_dialog.py
+msgid "Settings..."
+msgstr "सेटिंग्स..."
+
+#: buzz/widgets/plugins_dialog/plugins_dialog.py
+msgid "Move Up"
+msgstr "ऊपर ले जाएँ"
+
+#: buzz/widgets/plugins_dialog/plugins_dialog.py
+msgid "Move Down"
+msgstr "नीचे ले जाएँ"
+
+#: buzz/widgets/plugins_dialog/plugins_dialog.py
+msgid "Remove"
+msgstr "हटाएँ"
+
+#: buzz/widgets/plugins_dialog/plugins_dialog.py
+msgid "Remove plugin"
+msgstr "प्लगइन हटाएँ"
+
+#: buzz/widgets/plugins_dialog/plugins_dialog.py
+msgid "Remove plugin '{}'?"
+msgstr "प्लगइन '{}' हटाएं?"
+
+#: buzz/widgets/plugins_dialog/plugins_dialog.py
+msgid "Add plugin"
+msgstr "प्लगइन जोड़ें"
+
+#: buzz/widgets/plugins_dialog/plugins_dialog.py
+msgid "Plugin URL (.zip):"
+msgstr "प्लगइन यूआरएल (.ज़िप):"
+
+#: buzz/widgets/plugins_dialog/plugins_dialog.py
+msgid "Installing plugin..."
+msgstr "प्लगइन इंस्टॉल हो रहा है..."
+
+#: buzz/widgets/plugins_dialog/plugins_dialog.py
+msgid "Add plugin failed"
+msgstr "प्लगइन जोड़ें विफल रहा"
+
+#: buzz/widgets/plugins_dialog/plugins_dialog.py
+msgid ""
+"Could not install the plugin:\n"
+"{}"
+msgstr ""
+"प्लगइन स्थापित नहीं किया जा सका:\n"
+"{}"
+
+#: buzz/widgets/plugins_dialog/plugin_settings_dialog.py
+msgid "Plugin not available."
+msgstr "प्लगइन उपलब्ध नहीं है."
+
+#: buzz/widgets/update_dialog.py
+msgid "A new version of Buzz is available!"
+msgstr "बज़ का एक नया संस्करण उपलब्ध है!"
+
+#: buzz/widgets/update_dialog.py
+msgid "Current version:"
+msgstr "वर्तमान संस्करण:"
+
+#: buzz/widgets/update_dialog.py
+msgid "New version:"
+msgstr "नया संस्करण:"
+
+#: buzz/widgets/update_dialog.py
+msgid "Release Notes:"
+msgstr "रिलीज़ नोट्स:"
+
+#: buzz/widgets/update_dialog.py
+msgid "Download and Install"
+msgstr "डाउनलोड करें और इंस्टॉल करें"
+
+#: buzz/widgets/update_dialog.py
+msgid "No download URL available for your platform."
+msgstr "आपके प्लेटफ़ॉर्म के लिए कोई डाउनलोड URL उपलब्ध नहीं है."
+
+#: buzz/widgets/update_dialog.py
+msgid "Downloading file {} of {}..."
+msgstr "फ़ाइल {} / {} डाउनलोड हो रही है…"
+
+#: buzz/widgets/update_dialog.py
+msgid "Downloading file {} of {} ({:.1f} MB / {:.1f} MB)..."
+msgstr "फ़ाइल {} / {} डाउनलोड हो रही है ({:.1f} MB / {:.1f} MB)…"
+
+#: buzz/widgets/update_dialog.py
+msgid "Download Failed"
+msgstr "डाउनलोड विफल"
+
+#: buzz/widgets/update_dialog.py
+msgid "Failed to download the update: {}"
+msgstr "अद्यतन डाउनलोड करने में विफल: {}"
+
+#: buzz/widgets/update_dialog.py
+msgid "Failed to save the installer: {}"
+msgstr "इंस्टॉलर को सहेजने में विफल: {}"
+
+#: buzz/widgets/update_dialog.py
+msgid "Download complete!"
+msgstr "डाउनलोड पूरा हुआ!"
+
+#: buzz/widgets/update_dialog.py
+msgid "Failed to run the installer: {}"
+msgstr "इंस्टॉलर चलाने में विफल: {}"
+
+#: buzz/widgets/about_dialog.py buzz/widgets/menu_bar.py
+msgid "About"
+msgstr "परिचय"
+
+#: buzz/widgets/about_dialog.py
+msgid "Version"
+msgstr "संस्करण"
+
+#: buzz/widgets/about_dialog.py
+msgid "Check for updates"
+msgstr "अपडेट के लिए जांचें"
+
+#: buzz/widgets/about_dialog.py
+msgid "Show logs"
+msgstr "लॉग दिखाएं"
+
+#: buzz/widgets/about_dialog.py
+msgid "Install CUDA Acceleration"
+msgstr "CUDA एक्सेलेरेशन स्थापित करें"
+
+#: buzz/widgets/about_dialog.py
+msgid "You're up to date!"
+msgstr "आपके पास नवीनतम संस्करण है!"
+
+#: buzz/widgets/audio_meter_widget.py
+msgid "Average volume"
+msgstr "औसत आवाज़"
+
+#: buzz/widgets/audio_meter_widget.py
+msgid "Queue"
+msgstr "कतार"
+
+#: buzz/widgets/transcription_viewer/transcription_segments_editor_widget.py
+#: buzz/widgets/transcription_viewer/transcription_viewer_widget.py
+#: buzz/widgets/transcription_viewer/export_transcription_menu.py
+msgid "Unassigned"
+msgstr "असाइन नहीं किया गया"
+
+#: buzz/widgets/transcription_viewer/transcription_segments_editor_widget.py
+msgid "Choose an identified speaker or type a new speaker name."
+msgstr "कोई पहचाना गया स्पीकर चुनें या नया स्पीकर नाम टाइप करें।"
+
+#: buzz/widgets/transcription_viewer/transcription_segments_editor_widget.py
+msgid "Start"
+msgstr "प्रारंभ करें"
+
+#: buzz/widgets/transcription_viewer/transcription_segments_editor_widget.py
+msgid "End"
+msgstr "ख़त्म"
+
+#: buzz/widgets/transcription_viewer/transcription_segments_editor_widget.py
+msgid "Speaker"
+msgstr "वक्ता"
+
+#: buzz/widgets/transcription_viewer/transcription_segments_editor_widget.py
+#: buzz/widgets/transcription_viewer/transcription_view_mode_tool_button.py
+#: buzz/widgets/transcription_viewer/export_transcription_menu.py
+msgid "Text"
+msgstr "पाठ"
+
+#: buzz/widgets/transcription_viewer/transcription_segments_editor_widget.py
+#: buzz/widgets/transcription_viewer/transcription_view_mode_tool_button.py
+#: buzz/widgets/transcription_viewer/export_transcription_menu.py
+msgid "Translation"
+msgstr "अनुवाद"
+
+#: buzz/widgets/transcription_viewer/transcription_segments_editor_widget.py
+msgid ""
+"Double-click to edit. Select multiple rows and right-click to assign "
+"speakers."
+msgstr ""
+"संपादित करने के लिए डबल-क्लिक करें। एकाधिक पंक्तियों का चयन करें और स्पीकर "
+"निर्दिष्ट करने के लिए राइट-क्लिक करें।"
+
+#: buzz/widgets/transcription_viewer/transcription_segments_editor_widget.py
+msgid "Assign Speaker"
+msgstr "वक्ता तय करें"
+
+#: buzz/widgets/transcription_viewer/transcription_segments_editor_widget.py
+msgid "New Speaker…"
+msgstr "नया वक्ता…"
+
+#: buzz/widgets/transcription_viewer/transcription_segments_editor_widget.py
+msgid "New Speaker"
+msgstr "नया वक्ता"
+
+#: buzz/widgets/transcription_viewer/transcription_segments_editor_widget.py
+msgid "Speaker name:"
+msgstr "वक्ता का नाम:"
+
+#: buzz/widgets/transcription_viewer/transcription_view_mode_tool_button.py
+msgid "View"
+msgstr "देखें"
+
+#: buzz/widgets/transcription_viewer/transcription_view_mode_tool_button.py
+msgid "Timestamps"
+msgstr "टाइमस्टैम्प"
+
+#: buzz/widgets/transcription_viewer/transcription_view_mode_tool_button.py
+msgid "Speakers"
+msgstr "वक्ता"
+
+#: buzz/widgets/transcription_viewer/transcription_viewer_widget.py
+msgid "Speaker:"
+msgstr "वक्ता:"
+
+#: buzz/widgets/transcription_viewer/transcription_viewer_widget.py
+msgid "Export"
+msgstr "निर्यात करें"
+
+#: buzz/widgets/transcription_viewer/transcription_viewer_widget.py
+msgid "Translate"
+msgstr "अंग्रेज़ी में अनुवाद करें"
+
+#: buzz/widgets/transcription_viewer/transcription_viewer_widget.py
+#: buzz/widgets/transcription_viewer/transcription_resizer_widget.py
+msgid "Resize"
+msgstr "आकार बदलें"
+
+#: buzz/widgets/transcription_viewer/transcription_viewer_widget.py
+msgid "Identify Speakers"
+msgstr "वक्ताओं को पहचानें"
+
+#: buzz/widgets/transcription_viewer/transcription_viewer_widget.py
+msgid "Find"
+msgstr "खोजें"
+
+#: buzz/widgets/transcription_viewer/transcription_viewer_widget.py
+msgid "Show/Hide Search Bar (Ctrl+F)"
+msgstr "खोज बार दिखाएँ/छिपाएँ (Ctrl+F)"
+
+#: buzz/widgets/transcription_viewer/transcription_viewer_widget.py
+msgid "Find:"
+msgstr "खोजें:"
+
+#: buzz/widgets/transcription_viewer/transcription_viewer_widget.py
+msgid "Enter text to find..."
+msgstr "खोजने के लिए टेक्स्ट दर्ज करें…"
+
+#: buzz/widgets/transcription_viewer/transcription_viewer_widget.py
+msgid "Previous match (Shift+Enter)"
+msgstr "पिछला मिलान (Shift+Enter)"
+
+#: buzz/widgets/transcription_viewer/transcription_viewer_widget.py
+msgid "Next match (Ctrl+Enter)"
+msgstr "अगला मिलान (Ctrl+Enter)"
+
+#: buzz/widgets/transcription_viewer/transcription_viewer_widget.py
+msgid "Clear"
+msgstr "साफ़ करें"
+
+#: buzz/widgets/transcription_viewer/transcription_viewer_widget.py
+msgid "Playback Controls:"
+msgstr "प्लेबैक नियंत्रण:"
+
+#: buzz/widgets/transcription_viewer/transcription_viewer_widget.py
+msgid "Loop Segment"
+msgstr "खंड बार-बार चलाएँ"
+
+#: buzz/widgets/transcription_viewer/transcription_viewer_widget.py
+msgid "Enable/disable looping when clicking on transcript segments"
+msgstr "ट्रांसक्रिप्ट सेगमेंट पर क्लिक करते समय लूपिंग सक्षम/अक्षम करें"
+
+#: buzz/widgets/transcription_viewer/transcription_viewer_widget.py
+msgid "Follow Audio"
+msgstr "ऑडियो का पालन करें"
+
+#: buzz/widgets/transcription_viewer/transcription_viewer_widget.py
+msgid ""
+"Enable/disable following the current audio position in the transcript. When "
+"enabled, automatically scrolls to current text."
+msgstr ""
+"प्रतिलेख में वर्तमान ऑडियो स्थिति का अनुसरण करके सक्षम/अक्षम करें। सक्षम "
+"होने पर, स्वचालित रूप से वर्तमान पाठ पर स्क्रॉल हो जाता है।"
+
+#: buzz/widgets/transcription_viewer/transcription_viewer_widget.py
+msgid "Scroll to Current"
+msgstr "मौजूदा पाठ पर जाएँ"
+
+#: buzz/widgets/transcription_viewer/transcription_viewer_widget.py
+msgid "Scroll to the currently spoken text"
+msgstr "वर्तमान में बोले गए पाठ तक स्क्रॉल करें"
+
+#: buzz/widgets/transcription_viewer/transcription_viewer_widget.py
+msgid "1 of 100+ matches"
+msgstr "1 / 100+ मिलान"
+
+#: buzz/widgets/transcription_viewer/transcription_viewer_widget.py
+msgid "1 of "
+msgstr "1 / "
+
+#: buzz/widgets/transcription_viewer/transcription_viewer_widget.py
+msgid " matches"
+msgstr " मिलान"
+
+#: buzz/widgets/transcription_viewer/transcription_viewer_widget.py
+msgid "No matches found"
+msgstr "कोई मिलान नहीं मिला"
+
+#: buzz/widgets/transcription_viewer/transcription_viewer_widget.py
+msgid " of 100+ matches"
+msgstr " / 100+ मिलान"
+
+#: buzz/widgets/transcription_viewer/transcription_viewer_widget.py
+msgid " of "
+msgstr " / "
+
+#: buzz/widgets/transcription_viewer/transcription_viewer_widget.py
+msgid "All speakers"
+msgstr "सभी वक्ता"
+
+#: buzz/widgets/transcription_viewer/transcription_viewer_widget.py
+msgid "No segments for this speaker."
+msgstr "इस स्पीकर के लिए कोई खंड नहीं."
+
+#: buzz/widgets/transcription_viewer/transcription_viewer_widget.py
+msgid "API Key Required"
+msgstr "एपीआई कुंजी आवश्यक"
+
+#: buzz/widgets/transcription_viewer/transcription_viewer_widget.py
+msgid "Please enter OpenAI API Key in preferences"
+msgstr "कृपया प्राथमिकताओं में OpenAI API कुंजी दर्ज करें"
+
+#: buzz/widgets/transcription_viewer/transcription_viewer_widget.py
+msgid "Speaker identification is already in progress in another window"
+msgstr "दूसरी विंडो में स्पीकर की पहचान पहले से ही प्रगति पर है"
+
+#: buzz/widgets/transcription_viewer/transcription_resizer_widget.py
+msgid "Settings"
+msgstr "सेटिंग्स"
+
+#: buzz/widgets/transcription_viewer/transcription_resizer_widget.py
+msgid "Create new transcript"
+msgstr "नया प्रतिलेख बनाएँ"
+
+#: buzz/widgets/transcription_viewer/transcription_resizer_widget.py
+msgid "Extend end time"
+msgstr "समाप्ति समय बढ़ाएँ"
+
+#: buzz/widgets/transcription_viewer/transcription_resizer_widget.py
+msgid "Extend endings by up to (seconds)"
+msgstr "अंत को (सेकंड) तक बढ़ाएँ"
+
+#: buzz/widgets/transcription_viewer/transcription_resizer_widget.py
+msgid "Extend endings"
+msgstr "अंत बढ़ाएँ"
+
+#: buzz/widgets/transcription_viewer/transcription_resizer_widget.py
+msgid "Resize Options"
+msgstr "आकार बदलने के विकल्प"
+
+#: buzz/widgets/transcription_viewer/transcription_resizer_widget.py
+msgid "Desired subtitle length"
+msgstr "वांछित उपशीर्षक लंबाई"
+
+#: buzz/widgets/transcription_viewer/transcription_resizer_widget.py
+msgid ""
+"Available only if word level timings were disabled during transcription"
+msgstr ""
+"केवल तभी उपलब्ध है जब प्रतिलेखन के दौरान शब्द स्तर का समय अक्षम किया गया हो"
+
+#: buzz/widgets/transcription_viewer/transcription_resizer_widget.py
+msgid "Merge Options"
+msgstr "जोड़ने के विकल्प"
+
+#: buzz/widgets/transcription_viewer/transcription_resizer_widget.py
+#: buzz/plugins/transcript_resizer/plugin.py
+msgid "Merge by gap"
+msgstr "अंतराल के आधार पर जोड़ें"
+
+#: buzz/widgets/transcription_viewer/transcription_resizer_widget.py
+#: buzz/plugins/transcript_resizer/plugin.py
+msgid "Split by punctuation"
+msgstr "विराम चिह्न द्वारा विभाजित करें"
+
+#: buzz/widgets/transcription_viewer/transcription_resizer_widget.py
+#: buzz/plugins/transcript_resizer/plugin.py
+msgid "Split by max length"
+msgstr "अधिकतम लंबाई से विभाजित करें"
+
+#: buzz/widgets/transcription_viewer/transcription_resizer_widget.py
+msgid "Merge"
+msgstr "विलय"
+
+#: buzz/widgets/transcription_viewer/transcription_resizer_widget.py
+msgid "Available only if word level timings were enabled during transcription"
+msgstr ""
+"केवल तभी उपलब्ध है जब प्रतिलेखन के दौरान शब्द स्तरीय समय सक्षम किया गया हो"
+
+#: buzz/widgets/transcription_viewer/speaker_identification_widget.py
+msgid "3/8 Loading alignment model (retrying with cache...)"
+msgstr "3/8 संरेखण मॉडल लोड हो रहा है (कैश के साथ पुनः प्रयास कर रहा है...)"
+
+#: buzz/widgets/transcription_viewer/speaker_identification_widget.py
+msgid ""
+"Failed to load alignment model. Please check your internet connection and "
+"try again."
+msgstr ""
+"संरेखण मॉडल लोड करने में विफल. अपने इंटरनेट कनेक्शन की जाँच करें और पुन: "
+"प्रयास करें।"
+
+#: buzz/widgets/transcription_viewer/speaker_identification_widget.py
+msgid "5/8 Preparing transcripts"
+msgstr "5/8 प्रतिलेख तैयार करना"
+
+#: buzz/widgets/transcription_viewer/speaker_identification_widget.py
+msgid "0/0 Error identifying speakers"
+msgstr "0/0 स्पीकर पहचानने में त्रुटि"
+
+#: buzz/widgets/transcription_viewer/speaker_identification_widget.py
+msgid ""
+"Speaker identification is not available: failed to load required libraries."
+msgstr "स्पीकर पहचान उपलब्ध नहीं है: आवश्यक लाइब्रेरी लोड करने में विफल।"
+
+#: buzz/widgets/transcription_viewer/speaker_identification_widget.py
+msgid "1/8 Collecting transcripts"
+msgstr "1/8 प्रतिलेख एकत्रित करना"
+
+#: buzz/widgets/transcription_viewer/speaker_identification_widget.py
+msgid "2/8 Loading audio"
+msgstr "2/8 ऑडियो लोड हो रहा है"
+
+#: buzz/widgets/transcription_viewer/speaker_identification_widget.py
+msgid "3/8 Loading alignment model"
+msgstr "3/8 संरेखण मॉडल लोड हो रहा है"
+
+#: buzz/widgets/transcription_viewer/speaker_identification_widget.py
+msgid "4/8 Processing audio"
+msgstr "4/8 ऑडियो प्रोसेसिंग"
+
+#: buzz/widgets/transcription_viewer/speaker_identification_widget.py
+msgid "6/8 Identifying speakers"
+msgstr "6/8 वक्ताओं की पहचान करना"
+
+#: buzz/widgets/transcription_viewer/speaker_identification_widget.py
+msgid "7/8 Mapping speakers to transcripts"
+msgstr "7/8 स्पीकर को ट्रांसक्रिप्ट में मैप करना"
+
+#: buzz/widgets/transcription_viewer/speaker_identification_widget.py
+msgid "8/8 Identification done"
+msgstr "8/8 पहचान हो गई"
+
+#: buzz/widgets/transcription_viewer/speaker_identification_widget.py
+msgid "Step 1: Identify speakers"
+msgstr "चरण 1: वक्ताओं की पहचान करें"
+
+#: buzz/widgets/transcription_viewer/speaker_identification_widget.py
+msgid "Identify"
+msgstr "पहचानें"
+
+#: buzz/widgets/transcription_viewer/speaker_identification_widget.py
+msgid "Ready to identify speakers"
+msgstr "वक्ताओं की पहचान करने के लिए तैयार"
+
+#: buzz/widgets/transcription_viewer/speaker_identification_widget.py
+msgid "Audio file not found"
+msgstr "ऑडियो फ़ाइल नहीं मिली"
+
+#: buzz/widgets/transcription_viewer/speaker_identification_widget.py
+msgid "Step 2: Name speakers"
+msgstr "चरण 2: वक्ताओं का नाम बताएं"
+
+#: buzz/widgets/transcription_viewer/speaker_identification_widget.py
+msgid "Play sample"
+msgstr "नमूना चलाएँ"
+
+#: buzz/widgets/transcription_viewer/speaker_identification_widget.py
+msgid "Save as new recording"
+msgstr "नई रिकॉर्डिंग के रूप में सहेजें"
+
+#: buzz/widgets/transcription_viewer/speaker_identification_widget.py
+msgid "Save"
+msgstr "सहेजें"
+
+#: buzz/widgets/transcription_viewer/speaker_identification_widget.py
+msgid "Cancelling..."
+msgstr "रद्द किया जा रहा है..."
+
+#: buzz/widgets/transcription_viewer/speaker_identification_widget.py
+msgid "Cancelled"
+msgstr "रद्द कर दिया गया"
+
+#: buzz/widgets/transcription_viewer/speaker_identification_widget.py
+msgid "Showing the result of the previous identification"
+msgstr "पिछली पहचान का परिणाम दिखाया जा रहा है"
+
+#: buzz/widgets/transcription_viewer/export_transcription_menu.py
+msgid "DOCX – Speakers"
+msgstr "DOCX - स्पीकर"
+
+#: buzz/widgets/transcription_viewer/export_transcription_menu.py
+msgid "Save File"
+msgstr "फ़ाइल सहेजें"
+
+#: buzz/widgets/transcription_viewer/export_transcription_menu.py
+msgid "Text files"
+msgstr "पाठ फ़ाइलें"
+
+#: buzz/widgets/transcription_viewer/export_transcription_menu.py
+msgid "Include timestamps for each speaker turn?"
+msgstr "प्रत्येक स्पीकर टर्न के लिए टाइमस्टैम्प शामिल करें?"
+
+#: buzz/widgets/transcription_viewer/export_transcription_menu.py
+msgid "Word documents"
+msgstr "Word दस्तावेज़"
+
+#: buzz/widgets/transcription_viewer/export_transcription_menu.py
+msgid "Export Failed"
+msgstr "निर्यात विफल"
+
+#: buzz/widgets/model_download_progress_dialog.py
+msgid "Downloading model"
+msgstr "मॉडल डाउनलोड हो रहा है"
+
+#: buzz/widgets/model_download_progress_dialog.py
+msgid "remaining"
+msgstr "शेष"
+
+#: buzz/widgets/menu_bar.py
+msgid "Import File..."
+msgstr "फ़ाइल आयात करें..."
+
+#: buzz/widgets/menu_bar.py
+msgid "Import URL..."
+msgstr "यूआरएल आयात करें..."
+
+#: buzz/widgets/menu_bar.py
+msgid "Import Folder..."
+msgstr "फ़ोल्डर आयात करें..."
+
+#: buzz/widgets/menu_bar.py
+msgid "Preferences..."
+msgstr "प्राथमिकताएँ..."
+
+#: buzz/widgets/menu_bar.py
+msgid "Help"
+msgstr "मदद"
+
+#: buzz/widgets/menu_bar.py
+msgid "Plugins..."
+msgstr "प्लगइन्स..."
+
+#: buzz/widgets/menu_bar.py
+msgid "File"
+msgstr "फ़ाइल"
+
+#: buzz/widgets/main_window.py
+msgid ""
+"Are you sure you want to delete the selected transcription(s)? This action "
+"cannot be undone."
+msgstr ""
+"क्या आप वाकई चयनित प्रतिलेखन को हटाना चाहते हैं? इस एक्शन को वापस नहीं किया "
+"जा सकता।"
+
+#: buzz/widgets/main_window.py
+msgid "Select audio file"
+msgstr "ऑडियो फ़ाइल चुनें"
+
+#: buzz/widgets/main_window.py
+msgid "Select folder"
+msgstr "फ़ोल्डर चुनें"
+
+#: buzz/widgets/main_window.py
+msgid "Unable to save OpenAI API key to keyring"
+msgstr "OpenAI API कुंजी को कीरिंग में सहेजने में असमर्थ"
+
+#: buzz/transcriber/local_whisper_cpp_server_transcriber.py
+#: buzz/transcriber/recording_transcriber.py
+msgid "Whisper server failed to start. Check logs for details."
+msgstr "Whisper सर्वर शुरू नहीं हुआ। विवरण के लिए लॉग देखें।"
+
+#: buzz/transcriber/local_whisper_cpp_server_transcriber.py
+#: buzz/transcriber/recording_transcriber.py
+msgid ""
+"Whisper server failed to start due to insufficient memory. Please try again "
+"with a smaller model. To force CPU mode use BUZZ_FORCE_CPU=TRUE environment "
+"variable."
+msgstr ""
+"मेमोरी कम होने के कारण Whisper सर्वर शुरू नहीं हुआ। किसी छोटे मॉडल के साथ "
+"फिर कोशिश करें। सिर्फ़ CPU इस्तेमाल करने के लिए परिवेश चर "
+"BUZZ_FORCE_CPU=TRUE सेट करें।"
+
+#: buzz/transcriber/transcriber.py
+msgid "Translate to English"
+msgstr "अंग्रेज़ी में अनुवाद करें"
+
+#: buzz/transcriber/transcriber.py
+msgid "Transcribe"
+msgstr "प्रतिलेखन करें"
+
+#: buzz/transcriber/transcriber.py
+msgid "Chinese"
+msgstr "चीनी"
+
+#: buzz/transcriber/transcriber.py
+msgid "Korean"
+msgstr "कोरियाई"
+
+#: buzz/transcriber/transcriber.py
+msgid "Portuguese"
+msgstr "पुर्तगाली"
+
+#: buzz/transcriber/transcriber.py
+msgid "Arabic"
+msgstr "अरबी"
+
+#: buzz/transcriber/transcriber.py
+msgid "Swedish"
+msgstr "स्वीडिश"
+
+#: buzz/transcriber/transcriber.py
+msgid "Indonesian"
+msgstr "इंडोनेशियाई"
+
+#: buzz/transcriber/transcriber.py
+msgid "Hindi"
+msgstr "हिन्दी"
+
+#: buzz/transcriber/transcriber.py
+msgid "Finnish"
+msgstr "फ़िनिश"
+
+#: buzz/transcriber/transcriber.py
+msgid "Vietnamese"
+msgstr "वियतनामी"
+
+#: buzz/transcriber/transcriber.py
+msgid "Hebrew"
+msgstr "हिब्रू"
+
+#: buzz/transcriber/transcriber.py
+msgid "Greek"
+msgstr "यूनानी"
+
+#: buzz/transcriber/transcriber.py
+msgid "Malay"
+msgstr "मलय"
+
+#: buzz/transcriber/transcriber.py
+msgid "Czech"
+msgstr "चेक"
+
+#: buzz/transcriber/transcriber.py
+msgid "Romanian"
+msgstr "रोमानियाई"
+
+#: buzz/transcriber/transcriber.py
+msgid "Hungarian"
+msgstr "हंगेरियन"
+
+#: buzz/transcriber/transcriber.py
+msgid "Tamil"
+msgstr "तमिल"
+
+#: buzz/transcriber/transcriber.py
+msgid "Norwegian"
+msgstr "नॉर्वेजियन"
+
+#: buzz/transcriber/transcriber.py
+msgid "Thai"
+msgstr "थाई"
+
+#: buzz/transcriber/transcriber.py
+msgid "Urdu"
+msgstr "उर्दू"
+
+#: buzz/transcriber/transcriber.py
+msgid "Croatian"
+msgstr "क्रोएशियाई"
+
+#: buzz/transcriber/transcriber.py
+msgid "Bulgarian"
+msgstr "बल्गेरियाई"
+
+#: buzz/transcriber/transcriber.py
+msgid "Lithuanian"
+msgstr "लिथुआनियाई"
+
+#: buzz/transcriber/transcriber.py
+msgid "Latin"
+msgstr "लैटिन"
+
+#: buzz/transcriber/transcriber.py
+msgid "Maori"
+msgstr "माओरी"
+
+#: buzz/transcriber/transcriber.py
+msgid "Malayalam"
+msgstr "मलयालम"
+
+#: buzz/transcriber/transcriber.py
+msgid "Welsh"
+msgstr "वेल्श"
+
+#: buzz/transcriber/transcriber.py
+msgid "Slovak"
+msgstr "स्लोवाक"
+
+#: buzz/transcriber/transcriber.py
+msgid "Telugu"
+msgstr "तेलुगु"
+
+#: buzz/transcriber/transcriber.py
+msgid "Persian"
+msgstr "फ़ारसी"
+
+#: buzz/transcriber/transcriber.py
+msgid "Bengali"
+msgstr "बंगाली"
+
+#: buzz/transcriber/transcriber.py
+msgid "Serbian"
+msgstr "सर्बियाई"
+
+#: buzz/transcriber/transcriber.py
+msgid "Azerbaijani"
+msgstr "अज़रबैजानी"
+
+#: buzz/transcriber/transcriber.py
+msgid "Slovenian"
+msgstr "स्लोवेनियाई"
+
+#: buzz/transcriber/transcriber.py
+msgid "Kannada"
+msgstr "कन्नडा"
+
+#: buzz/transcriber/transcriber.py
+msgid "Estonian"
+msgstr "एस्टोनियाई"
+
+#: buzz/transcriber/transcriber.py
+msgid "Macedonian"
+msgstr "मैसेडोनियन"
+
+#: buzz/transcriber/transcriber.py
+msgid "Breton"
+msgstr "ब्रेटन"
+
+#: buzz/transcriber/transcriber.py
+msgid "Basque"
+msgstr "बास्क"
+
+#: buzz/transcriber/transcriber.py
+msgid "Icelandic"
+msgstr "आइसलैंडिक"
+
+#: buzz/transcriber/transcriber.py
+msgid "Armenian"
+msgstr "अर्मेनियाई"
+
+#: buzz/transcriber/transcriber.py
+msgid "Nepali"
+msgstr "नेपाली"
+
+#: buzz/transcriber/transcriber.py
+msgid "Mongolian"
+msgstr "मंगोलियाई"
+
+#: buzz/transcriber/transcriber.py
+msgid "Bosnian"
+msgstr "बोस्नियाई"
+
+#: buzz/transcriber/transcriber.py
+msgid "Kazakh"
+msgstr "कज़ाख"
+
+#: buzz/transcriber/transcriber.py
+msgid "Albanian"
+msgstr "अल्बानियाई"
+
+#: buzz/transcriber/transcriber.py
+msgid "Swahili"
+msgstr "स्वाहिली"
+
+#: buzz/transcriber/transcriber.py
+msgid "Galician"
+msgstr "गैलिशियन्"
+
+#: buzz/transcriber/transcriber.py
+msgid "Marathi"
+msgstr "मराठी"
+
+#: buzz/transcriber/transcriber.py
+msgid "Punjabi"
+msgstr "पंजाबी"
+
+#: buzz/transcriber/transcriber.py
+msgid "Sinhala"
+msgstr "सिंहल"
+
+#: buzz/transcriber/transcriber.py
+msgid "Khmer"
+msgstr "खमेर"
+
+#: buzz/transcriber/transcriber.py
+msgid "Shona"
+msgstr "शोना"
+
+#: buzz/transcriber/transcriber.py
+msgid "Yoruba"
+msgstr "योरूबा"
+
+#: buzz/transcriber/transcriber.py
+msgid "Somali"
+msgstr "सोमाली"
+
+#: buzz/transcriber/transcriber.py
+msgid "Afrikaans"
+msgstr "अफ़्रीकांस"
+
+#: buzz/transcriber/transcriber.py
+msgid "Occitan"
+msgstr "ओसीटान"
+
+#: buzz/transcriber/transcriber.py
+msgid "Georgian"
+msgstr "जॉर्जियाई"
+
+#: buzz/transcriber/transcriber.py
+msgid "Belarusian"
+msgstr "बेलारूसी"
+
+#: buzz/transcriber/transcriber.py
+msgid "Tajik"
+msgstr "ताजिक"
+
+#: buzz/transcriber/transcriber.py
+msgid "Sindhi"
+msgstr "सिंधी"
+
+#: buzz/transcriber/transcriber.py
+msgid "Gujarati"
+msgstr "गुजराती"
+
+#: buzz/transcriber/transcriber.py
+msgid "Amharic"
+msgstr "अम्हारिक्"
+
+#: buzz/transcriber/transcriber.py
+msgid "Yiddish"
+msgstr "यिडिश"
+
+#: buzz/transcriber/transcriber.py
+msgid "Lao"
+msgstr "लाओ"
+
+#: buzz/transcriber/transcriber.py
+msgid "Uzbek"
+msgstr "उज़्बेक"
+
+#: buzz/transcriber/transcriber.py
+msgid "Faroese"
+msgstr "फिरोज़ी"
+
+#: buzz/transcriber/transcriber.py
+msgid "Haitian Creole"
+msgstr "हाईटियन क्रियोल"
+
+#: buzz/transcriber/transcriber.py
+msgid "Pashto"
+msgstr "पश्तो"
+
+#: buzz/transcriber/transcriber.py
+msgid "Turkmen"
+msgstr "तुर्कमेन"
+
+#: buzz/transcriber/transcriber.py
+msgid "Nynorsk"
+msgstr "नाइनोर्स्क"
+
+#: buzz/transcriber/transcriber.py
+msgid "Maltese"
+msgstr "माल्टीज़"
+
+#: buzz/transcriber/transcriber.py
+msgid "Sanskrit"
+msgstr "संस्कृत"
+
+#: buzz/transcriber/transcriber.py
+msgid "Luxembourgish"
+msgstr "लक्ज़मबर्ग"
+
+#: buzz/transcriber/transcriber.py
+msgid "Myanmar"
+msgstr "म्यांमार"
+
+#: buzz/transcriber/transcriber.py
+msgid "Tibetan"
+msgstr "तिब्बती"
+
+#: buzz/transcriber/transcriber.py
+msgid "Tagalog"
+msgstr "तागालोग"
+
+#: buzz/transcriber/transcriber.py
+msgid "Malagasy"
+msgstr "मालागासी"
+
+#: buzz/transcriber/transcriber.py
+msgid "Assamese"
+msgstr "असमिया"
+
+#: buzz/transcriber/transcriber.py
+msgid "Tatar"
+msgstr "तातार"
+
+#: buzz/transcriber/transcriber.py
+msgid "Hawaiian"
+msgstr "हवाईयन"
+
+#: buzz/transcriber/transcriber.py
+msgid "Lingala"
+msgstr "लिंगला"
+
+#: buzz/transcriber/transcriber.py
+msgid "Hausa"
+msgstr "हौसा"
+
+#: buzz/transcriber/transcriber.py
+msgid "Bashkir"
+msgstr "बश्किर"
+
+#: buzz/transcriber/transcriber.py
+msgid "Javanese"
+msgstr "जावानीस"
+
+#: buzz/transcriber/transcriber.py
+msgid "Sundanese"
+msgstr "सुंडानी"
+
+#: buzz/transcriber/transcriber.py
+msgid "Cantonese"
+msgstr "कैंटोनीज़"
+
+#: buzz/transcriber/speaker_identifier.py
+msgid ""
+"Most of the transcript does not match the audio. Check that the audio file, "
+"language and timestamps are correct."
+msgstr ""
+"अधिकांश प्रतिलेख ऑडियो से मेल नहीं खाता. जाँचें कि ऑडियो फ़ाइल, भाषा और "
+"टाइमस्टैम्प सही हैं।"
+
+#: buzz/transcriber/speaker_identifier.py
+msgid ""
+"This transcript is too long to align at once. Its segments may have no "
+"usable timestamps."
+msgstr ""
+"यह प्रतिलेख एक बार में संरेखित करने के लिए बहुत लंबा है। इसके खंडों में कोई "
+"उपयोग योग्य टाइमस्टैम्प नहीं हो सकता है।"
+
+#: buzz/transcriber/recording_transcriber.py buzz/model_loader.py
+msgid "A connection error occurred"
+msgstr "एक कनेक्शन त्रुटि उत्पन्न हुई"
+
+#: buzz/transcriber/recording_transcriber.py
+msgid "Starting Whisper.cpp..."
+msgstr "Whisper.cpp प्रारंभ हो रहा है..."
+
+#: buzz/transcriber/recording_transcriber.py
+msgid "Starting transcription..."
+msgstr "प्रतिलेखन प्रारंभ हो रहा है..."
+
+#: buzz/model_loader.py
+msgid "Custom model URL is not provided"
+msgstr "कस्टम मॉडल URL प्रदान नहीं किया गया है"
+
+#: buzz/settings/shortcut.py
+msgid "Open Record Window"
+msgstr "रिकॉर्ड विंडो खोलें"
+
+#: buzz/settings/shortcut.py
+msgid "Import File"
+msgstr "फ़ाइल आयात करें"
+
+#: buzz/settings/shortcut.py
+msgid "Open Preferences Window"
+msgstr "प्राथमिकताएँ विंडो खोलें"
+
+#: buzz/settings/shortcut.py
+msgid "View Transcript Text"
+msgstr "प्रतिलेख पाठ देखें"
+
+#: buzz/settings/shortcut.py
+msgid "View Transcript Translation"
+msgstr "प्रतिलेख अनुवाद देखें"
+
+#: buzz/settings/shortcut.py
+msgid "View Transcript Timestamps"
+msgstr "ट्रांसक्रिप्ट टाइमस्टैम्प देखें"
+
+#: buzz/settings/shortcut.py
+msgid "Search Transcript"
+msgstr "प्रतिलेख खोजें"
+
+#: buzz/settings/shortcut.py
+msgid "Go to Next Transcript Search Result"
+msgstr "अगले ट्रांस्क्रिप्ट खोज परिणाम पर जाएँ"
+
+#: buzz/settings/shortcut.py
+msgid "Go to Previous Transcript Search Result"
+msgstr "पिछले प्रतिलेख खोज परिणाम पर जाएँ"
+
+#: buzz/settings/shortcut.py
+msgid "Scroll to Current Text"
+msgstr "वर्तमान पाठ तक स्क्रॉल करें"
+
+#: buzz/settings/shortcut.py
+msgid "Play/Pause Audio"
+msgstr "ऑडियो चलाएं/रोकें"
+
+#: buzz/settings/shortcut.py
+msgid "Replay Current Segment"
+msgstr "वर्तमान खंड पुनः चलायें"
+
+#: buzz/settings/shortcut.py
+msgid "Toggle Playback Controls"
+msgstr "प्लेबैक नियंत्रण टॉगल करें"
+
+#: buzz/settings/shortcut.py
+msgid "Decrease Segment Start Time"
+msgstr "खंड प्रारंभ समय घटाएँ"
+
+#: buzz/settings/shortcut.py
+msgid "Increase Segment Start Time"
+msgstr "सेगमेंट प्रारंभ समय बढ़ाएँ"
+
+#: buzz/settings/shortcut.py
+msgid "Decrease Segment End Time"
+msgstr "खंड समाप्ति समय घटाएँ"
+
+#: buzz/settings/shortcut.py
+msgid "Increase Segment End Time"
+msgstr "खंड समाप्ति समय बढ़ाएँ"
+
+#: buzz/settings/recording_transcriber_mode.py
+msgid "Append below"
+msgstr "नीचे संलग्न करें"
+
+#: buzz/settings/recording_transcriber_mode.py
+msgid "Append above"
+msgstr "ऊपर संलग्न करें"
+
+#: buzz/settings/recording_transcriber_mode.py
+msgid "Append and correct"
+msgstr "जोड़ें और सही करें"
+
+#: buzz/plugins/enhanced_language_detection/plugin.py
+msgid "Enhanced language detection"
+msgstr "उन्नत भाषा पहचान"
+
+#: buzz/plugins/enhanced_language_detection/plugin.py
+msgid ""
+"Detect the spoken language with whisper.cpp before transcription (using the "
+"largest downloaded model, or the tiny model otherwise) and use it for the "
+"transcription and exported file names. Only runs when the language is set to"
+" auto-detect."
+msgstr ""
+"प्रतिलेखन से पहले Whisper.cpp से बोली जाने वाली भाषा पहचानें और उसे "
+"प्रतिलेखन और निर्यात की गई फ़ाइलों के नाम में इस्तेमाल करें। इसके लिए सबसे "
+"बड़ा डाउनलोड किया गया मॉडल या, कोई मॉडल न होने पर, Tiny मॉडल इस्तेमाल होगा। "
+"यह तभी चलता है जब भाषा की अपने आप पहचान चालू हो।"
+
+#: buzz/plugins/enhanced_language_detection/plugin.py
+msgid "Download tiny model if none available"
+msgstr "कोई मॉडल न हो तो Tiny मॉडल डाउनलोड करें"
+
+#: buzz/plugins/enhanced_language_detection/plugin.py
+msgid ""
+"If no whisper.cpp model is downloaded, download the tiny model to use for "
+"language detection."
+msgstr ""
+"अगर कोई Whisper.cpp मॉडल डाउनलोड नहीं है, तो भाषा पहचानने के लिए Tiny मॉडल "
+"डाउनलोड करें।"
+
+#: buzz/plugins/export_docx/plugin.py
+msgid "Export to DOCX"
+msgstr "DOCX पर निर्यात करें"
+
+#: buzz/plugins/export_docx/plugin.py
+msgid ""
+"Export the transcript to a Microsoft Word (.docx) file after transcription, "
+"optionally including timestamps."
+msgstr ""
+"ट्रांसक्रिप्शन के बाद ट्रांसक्रिप्ट को वैकल्पिक रूप से टाइमस्टैम्प सहित, "
+"Microsoft Word (.docx) फ़ाइल में निर्यात करें।"
+
+#: buzz/plugins/export_docx/plugin.py buzz/plugins/ai_summary/plugin.py
+msgid "Leave empty to save next to the source file."
+msgstr "स्रोत फ़ाइल के आगे सहेजने के लिए खाली छोड़ दें।"
+
+#: buzz/plugins/export_docx/plugin.py
+msgid "Include timestamps"
+msgstr "टाइमस्टैम्प शामिल करें"
+
+#: buzz/plugins/transcript_resizer/plugin.py
+msgid "Automatic Transcript Resizer"
+msgstr "स्वचालित ट्रांस्क्रिप्ट रिसाइज़र"
+
+#: buzz/plugins/transcript_resizer/plugin.py
+msgid ""
+"When a transcription has word-level timings, automatically regroup the words"
+" into properly sized subtitles and replace the result. Mirrors the Merge "
+"options of the transcript resizer."
+msgstr ""
+"जब किसी प्रतिलेखन में शब्द-स्तरीय समय होता है, तो स्वचालित रूप से शब्दों को "
+"उचित आकार के उपशीर्षक में पुन: समूहित किया जाता है और परिणाम को बदल दिया "
+"जाता है। ट्रांस्क्रिप्ट रिसाइज़र के मर्ज विकल्पों को प्रतिबिंबित करता है।"
+
+#: buzz/plugins/transcript_resizer/plugin.py
+msgid "Merge gap (seconds)"
+msgstr "जोड़ने का अंतराल (सेकंड)"
+
+#: buzz/plugins/transcript_resizer/plugin.py
+msgid "Punctuation"
+msgstr "विराम चिह्न"
+
+#: buzz/plugins/transcript_resizer/plugin.py
+msgid "Maximum subtitle length"
+msgstr "अधिकतम उपशीर्षक लंबाई"
+
+#: buzz/plugins/skip_already_transcribed/plugin.py
+msgid "Skip Already Transcribed"
+msgstr "पहले से लिखित को छोड़ें"
+
+#: buzz/plugins/skip_already_transcribed/plugin.py
+msgid "Skip transcription if results already exist on disk or in the database"
+msgstr ""
+"यदि परिणाम पहले से ही डिस्क या डेटाबेस में मौजूद हैं तो ट्रांसक्रिप्शन "
+"छोड़ें"
+
+#: buzz/plugins/skip_already_transcribed/plugin.py
+msgid "Check for existing result files"
+msgstr "मौजूदा परिणाम फ़ाइलों की जाँच करें"
+
+#: buzz/plugins/skip_already_transcribed/plugin.py
+msgid ""
+"Skip if a .txt, .srt, or .vtt file matching the audio filename is found next"
+" to it"
+msgstr ""
+"यदि ऑडियो फ़ाइल नाम से मेल खाने वाली .txt, .srt, या .vtt फ़ाइल इसके आगे पाई "
+"जाती है तो इसे छोड़ दें"
+
+#: buzz/plugins/skip_already_transcribed/plugin.py
+msgid "Check in transcription database"
+msgstr "प्रतिलेखन डेटाबेस में जाँच करें"
+
+#: buzz/plugins/skip_already_transcribed/plugin.py
+msgid ""
+"Skip if this file has already been transcribed and the record exists in the "
+"database"
+msgstr ""
+"यदि यह फ़ाइल पहले ही ट्रांसक्राइब की जा चुकी है और रिकॉर्ड डेटाबेस में मौजूद"
+" है तो छोड़ें"
+
+#: buzz/plugins/reexport_after_editing/plugin.py
+msgid "Re-export after editing"
+msgstr "संपादन के बाद पुनः निर्यात करें"
+
+#: buzz/plugins/reexport_after_editing/plugin.py
+msgid ""
+"When a transcript is changed in the transcript viewer, export it again in "
+"the formats chosen when it was transcribed, once the viewer is closed. "
+"Transcripts that were not exported are skipped."
+msgstr ""
+"जब किसी ट्रांसक्रिप्ट को ट्रांसक्रिप्ट व्यूअर में बदला जाता है, तो व्यूअर "
+"बंद होने के बाद उसे ट्रांसक्रिप्ट करते समय चुने गए प्रारूपों में फिर से "
+"निर्यात करें। जो प्रतिलेख निर्यात नहीं किए गए थे उन्हें छोड़ दिया गया है।"
+
+#: buzz/plugins/reexport_after_editing/plugin.py
+msgid "File name"
+msgstr "फ़ाइल का नाम"
+
+#: buzz/plugins/reexport_after_editing/plugin.py
+msgid ""
+"Name of the exported files, without extension. Available variables: {{ "
+"input_file_name }}, {{ task }}, {{ language }}, {{ model_type }}, {{ "
+"model_size }}, {{ date_time }}. A file with the same name is overwritten."
+msgstr ""
+"निर्यात की गई फ़ाइलों का नाम, बिना एक्सटेंशन के। उपलब्ध चर: {{ "
+"input_file_name }}, {{ task }}, {{ language }}, {{ model_type }}, {{ "
+"model_size }}, {{ date_time }}। अगर उसी नाम की कोई फ़ाइल पहले से मौजूद है, "
+"तो उसे अधिलेखित कर दिया जाएगा।"
+
+#: buzz/plugins/ai_summary/plugin.py
+msgid "AI Summary"
+msgstr "एआई सारांश"
+
+#: buzz/plugins/ai_summary/plugin.py
+msgid ""
+"Generate an AI summary of the transcript via an OpenAI-compatible API and "
+"save it to the Notes field and/or a file."
+msgstr ""
+"ओपनएआई-संगत एपीआई के माध्यम से प्रतिलेख का एआई सारांश तैयार करें और इसे "
+"नोट्स फ़ील्ड और/या फ़ाइल में सहेजें।"
+
+#: buzz/plugins/ai_summary/plugin.py
+msgid "API base URL"
+msgstr "एपीआई आधार यूआरएल"
+
+#: buzz/plugins/ai_summary/plugin.py
+msgid "API key"
+msgstr "एपीआई कुंजी"
+
+#: buzz/plugins/ai_summary/plugin.py
+msgid "Summarization prompt"
+msgstr "संक्षेपण संकेत"
+
+#: buzz/plugins/ai_summary/plugin.py
+msgid "Save summary to Notes"
+msgstr "सारांश को नोट्स में सहेजें"
+
+#: buzz/plugins/ai_summary/plugin.py
+msgid "Save summary to a file"
+msgstr "किसी फ़ाइल में सारांश सहेजें"
+
+#: buzz/plugins/ai_summary/plugin.py
+msgid "Output folder (for file)"
+msgstr "आउटपुट फ़ोल्डर (फ़ाइल के लिए)"
+
+#: buzz/file_transcriber_queue_worker.py
+msgid ""
+"Speech extraction failed! Check your internet connection — a model may need "
+"to be downloaded."
+msgstr ""
+"बोली अलग नहीं की जा सकी! अपना इंटरनेट कनेक्शन जाँचें — शायद मॉडल डाउनलोड "
+"करना पड़े।"
+
+#: buzz/widgets/empty_state_widget.py:1
+msgid "Advanced options"
+msgstr "उन्नत विकल्प"
+
+#: buzz/widgets/empty_state_widget.py:1
+msgid "Drag and drop audio or video files here to get started"
+msgstr "शुरू करने के लिए ऑडियो या वीडियो फ़ाइलें यहाँ खींचकर छोड़ें"
+
+#: buzz/widgets/empty_state_widget.py:1
+msgid "Transcribe audio and video easily"
+msgstr "ऑडियो और वीडियो का आसानी से प्रतिलेखन करें"
+
+#: buzz/widgets/empty_state_widget.py:1
+msgid "File:"
+msgstr "फ़ाइल:"
+
+#: buzz/widgets/empty_state_widget.py:1
+msgid "Files:"
+msgstr "फ़ाइलें:"
+
+#: buzz/widgets/empty_state_widget.py:1
+msgid "Record audio from microphone"
+msgstr "माइक्रोफ़ोन से ऑडियो रिकॉर्ड करें"
+
+#: buzz/widgets/empty_state_widget.py:1
+msgid "Transcribe audio or video file"
+msgstr "ऑडियो या वीडियो फ़ाइल का प्रतिलेखन करें"
+
+#: buzz/widgets/empty_state_widget.py:1
+msgid "Transcribe from audio URL"
+msgstr "ऑडियो URL से प्रतिलेखन करें"
+
+#: buzz/widgets/empty_state_widget.py:1
+msgid "Open and view transcript"
+msgstr "प्रतिलेख खोलें और देखें"
+
+#: buzz/widgets/empty_state_widget.py:1
+msgid "Cancel transcription in progress"
+msgstr "चल रहा प्रतिलेखन रद्द करें"
+
+#: buzz/widgets/empty_state_widget.py:1
+msgid "Clear completed transcriptions"
+msgstr "पूर्ण किए गए प्रतिलेखन साफ़ करें"
+
+#: buzz/widgets/transcription_viewer/transcription_viewer_widget.py
+msgid "Translate with AI"
+msgstr "एआई के साथ अनुवाद करें"
+
+#: buzz/widgets/main_window_toolbar.py buzz/widgets/main_window.py
+msgid "Delete selected items"
+msgstr "चयनित आइटम हटाएँ"
+
+#: buzz/widgets/main_window.py
+msgid ""
+"Are you sure you want to delete the selected transcription(s)? Running or "
+"queued tasks will be canceled. This action cannot be undone."
+msgstr ""
+"क्या आप वाकई चयनित प्रतिलेखन को हटाना चाहते हैं? चल रहे या कतारबद्ध कार्य "
+"रद्द कर दिए जाएंगे. इस एक्शन को वापस नहीं किया जा सकता।"
+
+#: buzz/widgets/transcriber/file_transcriber_widget.py
+msgid "{first_file} (+{count} other files)"
+msgstr "{first_file} (+{count} अन्य फ़ाइलें)"
+
+#: buzz/widgets/transcriber/file_transcriber_widget.py
+msgid ""
+"Model path is empty. Check BUZZ_MODEL_ROOT and ensure the model is available"
+" offline"
+msgstr ""
+"मॉडल पथ खाली है. BUZZ_MODEL_ROOT जांचें और सुनिश्चित करें कि मॉडल ऑफ़लाइन "
+"उपलब्ध है"
+
+#: buzz/transcriber/transcriber.py
+msgid ""
+"Large-v3-turbo does not support translation to English. Choose a "
+"multilingual model such as Small or Large-v3."
+msgstr ""
+"Large-v3-turbo से अंग्रेज़ी में अनुवाद नहीं किया जा सकता। Small या Large-v3 "
+"जैसा बहुभाषी मॉडल चुनें।"
+
+#: buzz/widgets/transcription_tasks_table_widget.py
+msgid "ETA"
+msgstr "अनुमानित समय"
+
+msgid "Cancel tasks in progress or queued"
+msgstr "चल रहे या कतार में लगे काम रद्द करें"
+
+msgid "View update"
+msgstr "अद्यतन देखें"
+
+msgid "{minutes} min {seconds} sec"
+msgstr "{minutes} मिनट {seconds} सेकंड"
+
+msgid "{hours} hr {minutes} min {seconds} sec"
+msgstr "{hours} घंटा {minutes} मिनट {seconds} सेकंड"
+
+msgid "{seconds} sec"
+msgstr "{seconds} सेकंड"
+
+msgid "Media files"
+msgstr "मीडिया फ़ाइलें"
+
+msgid "Audio files"
+msgstr "ऑडियो फ़ाइलें"
+
+msgid "Video files"
+msgstr "वीडियो फ़ाइलें"
+
+msgid "Speed:"
+msgstr "गति:"
+
+msgid "add-model-id-here"
+msgstr "मॉडल-ID-यहाँ-डालें"
+
+msgid "(+{count} other files)"
+msgstr "(+{count} अन्य फ़ाइलें)"

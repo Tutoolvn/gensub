@@ -1,0 +1,6 @@
+{
+  "Re-export after editing": "संपादन के बाद पुनः निर्यात करें",
+  "When a transcript is changed in the transcript viewer, export it again in the formats chosen when it was transcribed, once the viewer is closed. Transcripts that were not exported are skipped.": "जब किसी ट्रांसक्रिप्ट को ट्रांसक्रिप्ट व्यूअर में बदला जाता है, तो व्यूअर बंद होने के बाद उसे ट्रांसक्रिप्ट करते समय चुने गए प्रारूपों में फिर से निर्यात करें। जो प्रतिलेख निर्यात नहीं किए गए थे उन्हें छोड़ दिया गया है।",
+  "File name": "फ़ाइल का नाम",
+  "Name of the exported files, without extension. Available variables: {{ input_file_name }}, {{ task }}, {{ language }}, {{ model_type }}, {{ model_size }}, {{ date_time }}. A file with the same name is overwritten.": "निर्यात की गई फ़ाइलों का नाम, बिना एक्सटेंशन के। उपलब्ध चर: {{ input_file_name }}, {{ task }}, {{ language }}, {{ model_type }}, {{ model_size }}, {{ date_time }}। अगर उसी नाम की कोई फ़ाइल पहले से मौजूद है, तो उसे अधिलेखित कर दिया जाएगा।"
+}

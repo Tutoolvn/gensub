@@ -1,0 +1,6 @@
+{
+  "Enhanced language detection": "Deteksi bahasa yang ditingkatkan",
+  "Detect the spoken language with whisper.cpp before transcription (using the largest downloaded model, or the tiny model otherwise) and use it for the transcription and exported file names. Only runs when the language is set to auto-detect.": "Deteksi bahasa yang diucapkan dengan Whisper.cpp sebelum transkripsi, lalu gunakan bahasa itu untuk transkripsi dan nama file ekspor. Gunakan model terbesar yang sudah diunduh, atau model Tiny jika belum ada. Hanya berjalan jika bahasa diatur ke deteksi otomatis.",
+  "Download tiny model if none available": "Unduh model Tiny jika belum ada model",
+  "If no whisper.cpp model is downloaded, download the tiny model to use for language detection.": "Jika belum ada model Whisper.cpp yang diunduh, unduh model Tiny untuk mendeteksi bahasa."
+}

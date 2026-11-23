@@ -1,0 +1,8 @@
+{
+  "Skip Already Transcribed": "Lewati yang sudah ditranskripsi",
+  "Skip transcription if results already exist on disk or in the database": "Lewati transkripsi jika hasilnya sudah ada di disk atau di database",
+  "Check for existing result files": "Periksa file hasil yang ada",
+  "Skip if a .txt, .srt, or .vtt file matching the audio filename is found next to it": "Lewati jika file .txt, .srt, atau .vtt yang cocok dengan nama file audio ditemukan di sebelahnya",
+  "Check in transcription database": "Periksa di database transkripsi",
+  "Skip if this file has already been transcribed and the record exists in the database": "Lewati jika file ini sudah ditranskripsi dan rekamannya ada di database"
+}
