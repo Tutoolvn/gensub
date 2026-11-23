@@ -1,9 +1,21 @@
 import platform
 from typing import Optional, List
 
-from PyQt6.QtCore import pyqtSignal, QLocale, QSignalBlocker
+from PyQt6.QtCore import pyqtSignal, QLocale, QSignalBlocker, Qt
 from PyQt6.QtGui import QIcon
-from PyQt6.QtWidgets import QGroupBox, QWidget, QFormLayout, QComboBox, QLabel, QHBoxLayout
+from PyQt6.QtWidgets import (
+    QButtonGroup,
+    QComboBox,
+    QFormLayout,
+    QFrame,
+    QGroupBox,
+    QHBoxLayout,
+    QLabel,
+    QSizePolicy,
+    QToolButton,
+    QVBoxLayout,
+    QWidget,
+)
 
 from buzz.locale import _
 from buzz.settings.settings import Settings
@@ -105,6 +117,10 @@ class TranscriptionOptionsGroupBox(QGroupBox):
         self.advanced_settings_button = AdvancedSettingsButton(self)
         self.advanced_settings_button.clicked.connect(self.open_advanced_settings)
 
+        self.transcribe_segment_button: Optional[QToolButton] = None
+        self.translate_segment_button: Optional[QToolButton] = None
+        self.task_button_group: Optional[QButtonGroup] = None
+
         if platform.system() == "Darwin" and platform.machine() == "arm64":
             self.whisper_model_size_layout = QHBoxLayout()
             self.whisper_model_size_layout.setContentsMargins(0, 0, 0, 0)
@@ -122,15 +138,88 @@ class TranscriptionOptionsGroupBox(QGroupBox):
             self.whisper_model_size_layout = None
 
         if self.compact_file_mode:
-            # Primary rows for beginner-friendly file transcription
-            self.form_layout.addRow(_("Task:"), self.tasks_combo_box)
-            self.form_layout.addRow(_("Language:"), self.languages_combo_box)
-            self.form_layout.addRow(_("Language:"), self.mms_language_line_edit)
+            self.setFlat(True)
+            self.setStyleSheet("QGroupBox { border: none; margin: 0; padding: 0; background: transparent; }")
+
+            self.languages_combo_box.setObjectName("gensubCombo")
+            self.model_type_combo_box.setObjectName("gensubCombo")
+            self.whisper_model_size_combo_box.setObjectName("gensubCombo")
+            self.tasks_combo_box.setVisible(False)
+
+            grid_layout = QHBoxLayout()
+            grid_layout.setContentsMargins(0, 0, 0, 0)
+            grid_layout.setSpacing(14)
+
+            # Left column: Language
+            lang_col = QVBoxLayout()
+            lang_col.setContentsMargins(0, 0, 0, 0)
+            lang_col.setSpacing(7)
+            lang_label = QLabel(_("Language"), self)
+            lang_label.setObjectName("fieldLabel")
+            lang_col.addWidget(lang_label)
+            lang_col.addWidget(self.languages_combo_box)
+            lang_col.addWidget(self.mms_language_line_edit)
+            grid_layout.addLayout(lang_col, 87)
+
+            # Right column: Task segmented control
+            task_col = QVBoxLayout()
+            task_col.setContentsMargins(0, 0, 0, 0)
+            task_col.setSpacing(7)
+            task_label = QLabel(_("Task"), self)
+            task_label.setObjectName("fieldLabel")
+            task_col.addWidget(task_label)
+
+            segments_frame = QFrame(self)
+            segments_frame.setObjectName("taskSegments")
+            segments_layout = QHBoxLayout(segments_frame)
+            segments_layout.setContentsMargins(3, 3, 3, 3)
+            segments_layout.setSpacing(3)
+
+            self.task_button_group = QButtonGroup(self)
+            self.task_button_group.setExclusive(True)
+
+            self.transcribe_segment_button = QToolButton(segments_frame)
+            self.transcribe_segment_button.setObjectName("segmentTab")
+            self.transcribe_segment_button.setText(_("Transcribe"))
+            self.transcribe_segment_button.setCheckable(True)
+            self.transcribe_segment_button.setCursor(Qt.CursorShape.PointingHandCursor)
+            self.transcribe_segment_button.setSizePolicy(
+                QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Fixed
+            )
+            self.transcribe_segment_button.clicked.connect(
+                lambda: self._select_task_from_segment(Task.TRANSCRIBE)
+            )
+            self.task_button_group.addButton(self.transcribe_segment_button)
+            segments_layout.addWidget(self.transcribe_segment_button, 75)
+
+            self.translate_segment_button = QToolButton(segments_frame)
+            self.translate_segment_button.setObjectName("segmentTab")
+            self.translate_segment_button.setText(_("Translate to English"))
+            self.translate_segment_button.setCheckable(True)
+            self.translate_segment_button.setCursor(Qt.CursorShape.PointingHandCursor)
+            self.translate_segment_button.setSizePolicy(
+                QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Fixed
+            )
+            self.translate_segment_button.clicked.connect(
+                lambda: self._select_task_from_segment(Task.TRANSLATE)
+            )
+            self.task_button_group.addButton(self.translate_segment_button)
+            segments_layout.addWidget(self.translate_segment_button, 125)
+
+            self._sync_task_segments(self.transcription_options.task)
+
+            task_col.addWidget(segments_frame)
+            grid_layout.addLayout(task_col, 133)
+
+            self.form_layout.setContentsMargins(0, 0, 0, 0)
+            self.form_layout.setSpacing(0)
+            self.form_layout.addRow(grid_layout)
 
             # Advanced rows placed in container widget
             self.advanced_container = QWidget(self)
             self.advanced_layout = QFormLayout(self.advanced_container)
             self.advanced_layout.setContentsMargins(0, 4, 0, 0)
+            self.advanced_layout.setSpacing(8)
 
             self.advanced_layout.addRow(_("Model:"), self.model_type_combo_box)
             if self.whisper_model_size_layout is not None:
@@ -160,6 +249,18 @@ class TranscriptionOptionsGroupBox(QGroupBox):
         self.reset_visible_rows(initial=True)
         self.setLayout(self.form_layout)
 
+    def _select_task_from_segment(self, task: Task):
+        with QSignalBlocker(self.tasks_combo_box):
+            if task in self.tasks_combo_box.tasks:
+                self.tasks_combo_box.setCurrentIndex(self.tasks_combo_box.tasks.index(task))
+        self.on_task_changed(task)
+
+    def _sync_task_segments(self, task: Task):
+        if self.transcribe_segment_button is not None:
+            self.transcribe_segment_button.setChecked(task == Task.TRANSCRIBE)
+        if self.translate_segment_button is not None:
+            self.translate_segment_button.setChecked(task == Task.TRANSLATE)
+
     def on_openai_access_token_edit_changed(self, access_token: str):
         self.transcription_options.openai_access_token = access_token
         self.transcription_options_changed.emit(self.transcription_options)
@@ -184,6 +285,7 @@ class TranscriptionOptionsGroupBox(QGroupBox):
 
     def on_task_changed(self, task: Task):
         self.transcription_options.task = task
+        self._sync_task_segments(task)
         if self.transcription_options.use_default_model:
             default_model = TranscriptionModel.default(for_translation=task == Task.TRANSLATE)
             self.transcription_options.model.whisper_model_size = default_model.whisper_model_size
@@ -350,8 +452,12 @@ class TranscriptionOptionsGroupBox(QGroupBox):
         is_mms = (model_type == ModelType.HUGGING_FACE and is_mms_model(model_id))
 
         # Show MMS language input for MMS models, show dropdown for others
-        self.form_layout.setRowVisible(self.mms_language_line_edit, is_mms)
-        self.form_layout.setRowVisible(self.languages_combo_box, not is_mms)
+        if self.compact_file_mode:
+            self.mms_language_line_edit.setVisible(is_mms)
+            self.languages_combo_box.setVisible(not is_mms)
+        else:
+            self.form_layout.setRowVisible(self.mms_language_line_edit, is_mms)
+            self.form_layout.setRowVisible(self.languages_combo_box, not is_mms)
 
         was_mms, self._using_mms = self._using_mms, is_mms
         if is_mms:

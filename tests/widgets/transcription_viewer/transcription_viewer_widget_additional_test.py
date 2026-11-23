@@ -1,17 +1,25 @@
 import platform
+import subprocess
 import uuid
 import sys
 import pytest
 from pytestqt.qtbot import QtBot
-from PyQt6.QtCore import QObject, Qt, QThread, pyqtSignal
+from PyQt6.QtCore import QItemSelectionModel, QObject, QSettings, Qt, QThread, pyqtSignal
 from PyQt6.QtMultimedia import QMediaPlayer
 from unittest.mock import MagicMock, patch
 
 from buzz.locale import _
 from buzz.db.entity.transcription import Transcription
 from buzz.db.entity.transcription_segment import TranscriptionSegment
+from buzz.ffmpeg_utils import find_ffmpeg
 from buzz.model_loader import ModelType, WhisperModelSize
+from buzz.settings.settings import Settings
 from buzz.transcriber.transcriber import Task
+from buzz.widgets.transcription_viewer.transcription_segments_editor_widget import (
+    Column,
+    TimeStampLineEdit,
+    CustomTextEdit,
+)
 from buzz.widgets.transcription_viewer.transcription_viewer_widget import (
     TranscriptionViewerWidget,
 )
@@ -53,6 +61,202 @@ class TestTranscriptionViewerWidgetAdditional:
         )
 
         return transcription_dao.find_by_id(str(id))
+
+    @pytest.mark.parametrize(
+        "legacy_sizes, expected_sizes",
+        [(None, [800, 200]), ([950, 0], [800, 200]), ([300, 260], [300, 260])],
+        ids=["new-profile", "old-zero-height", "old-custom-height"],
+    )
+    def test_video_splitter_opens_and_preserves_video_height(
+        self, qtbot, transcription, transcription_service, shortcuts, tmp_path, monkeypatch,
+        legacy_sizes, expected_sizes,
+    ):
+        settings = Settings()
+        settings.settings = QSettings(str(tmp_path / "viewer.ini"), QSettings.Format.IniFormat)
+        monkeypatch.setattr(TranscriptionViewerWidget, "settings", settings)
+        settings.begin_group(Settings.Key.TRANSCRIPTION_VIEWER)
+        if legacy_sizes is not None:
+            settings.settings.setValue("video_splitter_sizes", legacy_sizes)
+        settings.end_group()
+        video_path = tmp_path / "clip.mp4"
+        try:
+            subprocess.run(
+                [
+                    find_ffmpeg(), "-v", "error", "-f", "lavfi", "-i", "color=c=blue:s=320x240:r=10",
+                    "-f", "lavfi", "-i", "sine=frequency=440:sample_rate=44100",
+                    "-t", "2", "-c:v", "mpeg4", "-c:a", "aac", str(video_path),
+                ],
+                capture_output=True, check=True, timeout=15,
+            )
+        except FileNotFoundError:
+            pytest.skip("ffmpeg is unavailable")
+        transcription.file = str(video_path)
+        viewer = TranscriptionViewerWidget(transcription, transcription_service, shortcuts)
+        qtbot.addWidget(viewer)
+        viewer.resize(1280, 800)
+        viewer.show()
+        assert viewer.video_player._ffmpeg_player.has_video
+        qtbot.waitUntil(lambda: viewer.media_splitter.sizes()[1] > 80)
+
+        settings.begin_group(Settings.Key.TRANSCRIPTION_VIEWER)
+        assert settings.settings.value("video_splitter_sizes_v2") == expected_sizes
+        settings.end_group()
+        viewer.media_splitter.moveSplitter(viewer.media_splitter.height(), 1)
+        assert viewer.media_splitter.sizes()[1] == 0
+        viewer.close()
+
+        reopened = TranscriptionViewerWidget(transcription, transcription_service, shortcuts)
+        qtbot.addWidget(reopened)
+        reopened.show()
+        assert reopened.media_splitter.sizes()[1] == 0
+        reopened.close()
+
+    def test_review_options_restore_direct_segment_editing(
+        self, qtbot, transcription, transcription_service, shortcuts
+    ):
+        viewer = TranscriptionViewerWidget(transcription, transcription_service, shortcuts)
+        qtbot.addWidget(viewer)
+        viewer.show()
+        table = viewer.table_widget
+        model = table.model()
+        columns = (Column.START, Column.END, Column.TRANSLATION)
+        assert all(table.isColumnHidden(column.value) for column in columns)
+
+        viewer.review_options_button.click()
+        assert all(not table.isColumnHidden(column.value) for column in columns)
+        for column, milliseconds in ((Column.START, 100), (Column.END, 450)):
+            index = model.index(0, column.value)
+            table.setCurrentIndex(index)
+            table.edit(index)
+            editor = table.findChild(TimeStampLineEdit)
+            editor.set_milliseconds(milliseconds)
+            qtbot.keyClick(editor, Qt.Key.Key_Return)
+            qtbot.waitUntil(lambda: model.data(index, Qt.ItemDataRole.EditRole) == milliseconds)
+
+        table.edit(model.index(0, Column.TRANSLATION.value))
+        editor = table.findChild(CustomTextEdit)
+        editor.setPlainText("Manual translation")
+        viewer.review_options_button.click()
+        assert table.card_mode
+        segment = transcription_service.get_transcription_segments(transcription.id_as_uuid)[0]
+        assert (segment.start_time, segment.end_time, segment.translation) == (
+            100, 450, "Manual translation"
+        )
+        assert viewer.view_mode_tool_button.translation_action.isVisible()
+        viewer.close()
+
+    def test_inline_filter_deselects_hidden_speaker_assignments(
+        self, qtbot, transcription, transcription_service, shortcuts
+    ):
+        viewer = TranscriptionViewerWidget(transcription, transcription_service, shortcuts)
+        qtbot.addWidget(viewer)
+        table = viewer.table_widget
+        selection = table.selectionModel()
+        old_selection = [0, 1]
+        for row in old_selection:
+            selection.select(
+                table.model().index(row, Column.TEXT.value),
+                QItemSelectionModel.SelectionFlag.Select | QItemSelectionModel.SelectionFlag.Rows,
+            )
+        assert table.selected_rows() == old_selection
+        viewer.header_search_box.setText("First")
+        assert [index.row() for index in selection.selectedRows()] == [0]
+        table.assign_speaker_to_rows(old_selection, "Host")
+        assert table.model().record(0).value("speaker") == "Host"
+        assert not table.model().record(1).value("speaker")
+        viewer.close()
+
+    def test_header_search_matches_the_displayed_view(
+        self, qtbot, transcription, transcription_service, shortcuts
+    ):
+        viewer = TranscriptionViewerWidget(transcription, transcription_service, shortcuts)
+        qtbot.addWidget(viewer)
+        table = viewer.table_widget
+        table.assign_speaker_to_rows([0], "Host")
+        table.model().setData(table.model().index(0, Column.TRANSLATION.value), "Bonjour")
+
+        viewer.header_search_box.setText("Bonjour")
+        assert not table.isRowHidden(0)
+        assert table.isRowHidden(1)
+        viewer.on_view_mode_changed(ViewMode.TEXT)
+        assert viewer.segment_count_label.text() == _("No matches found")
+        viewer.on_view_mode_changed(ViewMode.TRANSLATION)
+        assert viewer.text_display_box.textCursor().selectedText() == "Bonjour"
+        assert viewer.segment_count_label.text() == viewer.search_results_label.text()
+
+        viewer.on_view_mode_changed(ViewMode.SPEAKERS)
+        viewer.header_search_box.setText("First")
+        assert viewer.text_display_box.textCursor().selectedText() == "First"
+        viewer.on_view_mode_changed(ViewMode.TIMESTAMPS)
+        assert not table.isRowHidden(0) and table.isRowHidden(1)
+        viewer.header_search_box.clear()
+        assert not table.isRowHidden(1)
+        viewer.close()
+
+    @pytest.mark.parametrize("column", [Column.TEXT, Column.TRANSLATION, Column.SPEAKER])
+    def test_header_search_refreshes_after_saving_segment(
+        self, qtbot, transcription, transcription_service, shortcuts, column
+    ):
+        viewer = TranscriptionViewerWidget(transcription, transcription_service, shortcuts)
+        qtbot.addWidget(viewer)
+        viewer.show()
+        table = viewer.table_widget
+        model = table.model()
+        model.setData(model.index(0, column.value), "Bonjour")
+
+        viewer.header_search_box.setText("Bonjour")
+        assert not table.isRowHidden(0)
+        assert len(viewer.search_results) == 1
+
+        if column == Column.SPEAKER:
+            table.assign_speaker_to_rows([0], "Salut")
+        else:
+            viewer.review_options_button.click()
+            table.edit(model.index(0, column.value))
+            table.findChild(CustomTextEdit).setPlainText("Salut")
+            viewer.review_options_button.click()
+
+        qtbot.waitUntil(lambda: table.isRowHidden(0))
+        assert viewer.search_results == []
+        assert viewer.segment_count_label.text() == _("No results")
+        assert viewer.search_results_label.text() == _("No matches found")
+        viewer.header_search_box.setText("Salut")
+        assert not table.isRowHidden(0)
+        assert viewer.segment_count_label.text() == _("{count} segments").format(count=1)
+        viewer.close()
+
+    def test_timestamp_buttons_update_loop_before_media_seek(
+        self, qtbot, transcription, transcription_service, shortcuts
+    ):
+        viewer = TranscriptionViewerWidget(transcription, transcription_service, shortcuts)
+        qtbot.addWidget(viewer)
+        viewer.show()
+        player = viewer.current_media_player
+        viewer.segment_looping_enabled = True
+        viewer.follow_audio_enabled = True
+        sequence = []
+        with (
+            patch.object(player, "set_range", side_effect=lambda value: sequence.append(("range", value))),
+            patch.object(player, "set_position", side_effect=lambda value: sequence.append(("seek", value))),
+            patch.object(player, "is_playing", return_value=False),
+            patch.object(player, "play", side_effect=lambda: sequence.append(("play",))),
+        ):
+            table = viewer.table_widget
+            cell = table.visualRect(table.model().index(1, Column.TEXT.value))
+            timestamp = table.card_delegate.time_button_rect(cell).center()
+            qtbot.mouseClick(table.viewport(), Qt.MouseButton.LeftButton, pos=timestamp)
+            assert sequence[-3:] == [("range", (500, 1000)), ("seek", 500), ("play",)]
+            sequence.clear()
+            viewer.on_audio_player_position_ms_changed(475)
+            assert viewer._active_segment_row == 1
+            assert sequence == []
+            viewer.step_segment(1)
+            viewer.step_segment(-1)
+            assert sequence == [
+                ("range", (1000, 1500)), ("seek", 1000),
+                ("range", (500, 1000)), ("seek", 500),
+            ]
+        viewer.close()
 
     def test_minimum_width_fits_visible_controls(self, qtbot: QtBot, transcription, transcription_service, shortcuts):
         """Narrowing the window must not crop the playback controls row"""

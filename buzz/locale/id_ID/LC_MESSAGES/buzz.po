@@ -2310,3 +2310,169 @@ msgstr "masukkan-id-model"
 
 msgid "(+{count} other files)"
 msgstr "(+{count} file lainnya)"
+
+msgid "Home"
+msgstr "Beranda"
+
+msgid "Transcriptions"
+msgstr "Transkripsi"
+
+msgid "On-device processing"
+msgstr "Diproses di perangkat"
+
+msgid "Your files stay on this computer."
+msgstr "File Anda tetap berada di komputer ini."
+
+msgid "Welcome to {app_name}"
+msgstr "Selamat datang di {app_name}"
+
+msgid "Speech to text and subtitles, offline, free"
+msgstr "Suara ke teks dan subtitle, offline, gratis"
+
+msgid "Drag and drop files here"
+msgstr "Seret dan lepas file di sini"
+
+msgid "Choose an audio or video file to get started."
+msgstr "Pilih file audio atau video untuk memulai."
+
+msgid "Transcribe File"
+msgstr "Transkripsikan file"
+
+msgid "Common formats"
+msgstr "Format umum"
+
+msgid "Have a link to audio or video?"
+msgstr "Punya tautan ke audio atau video?"
+
+msgid "Transcribe from link"
+msgstr "Transkripsikan dari tautan"
+
+msgid "Try listening here."
+msgstr "Coba dengarkan di sini."
+
+msgid "Track progress and reopen saved transcriptions."
+msgstr "Pantau progres dan buka kembali transkripsi tersimpan."
+
+msgid "All"
+msgstr "Semua"
+
+msgid "Running"
+msgstr "Berjalan"
+
+msgid "Done"
+msgstr "Selesai"
+
+msgid "Search by file name"
+msgstr "Cari nama file"
+
+msgid "Showing {count} items"
+msgstr "Menampilkan {count} tugas"
+
+msgid "No results"
+msgstr "Tidak ada hasil"
+
+msgid "Duration"
+msgstr "Durasi"
+
+msgid "Language"
+msgstr "Bahasa"
+
+msgid "Actions"
+msgstr "Tindakan"
+
+msgid "Auto-detect"
+msgstr "Deteksi otomatis"
+
+msgid "Transcribing"
+msgstr "Mentranskripsikan"
+
+msgid "Video"
+msgstr "Video"
+
+msgid "Audio"
+msgstr "Audio"
+
+msgid "Link"
+msgstr "Tautan"
+
+msgid "Open transcript"
+msgstr "Buka transkrip"
+
+msgid "Export subtitles"
+msgstr "Ekspor subtitle"
+
+msgid "Delete item"
+msgstr "Hapus tugas"
+
+msgid "Choose the language and formats you want to save."
+msgstr "Pilih bahasa dan format yang ingin disimpan."
+
+msgid "Close dialog"
+msgstr "Tutup dialog"
+
+msgid "Video file"
+msgstr "File video"
+
+msgid "Audio file"
+msgstr "File audio"
+
+msgid "Video subtitles"
+msgstr "Subtitle video"
+
+msgid "Web subtitles"
+msgstr "Subtitle web"
+
+msgid "Plain text"
+msgstr "Teks biasa"
+
+msgid "Files will be processed on this device."
+msgstr "File akan diproses di perangkat ini."
+
+msgid "Files will be sent to OpenAI API."
+msgstr "File akan dikirim ke OpenAI API."
+
+msgid "View Transcript"
+msgstr "Lihat transkrip"
+
+msgid "Transcript"
+msgstr "Isi transkrip"
+
+msgid "Search transcript"
+msgstr "Cari isi transkrip"
+
+msgid "Translate text"
+msgstr "Terjemahkan"
+
+msgid "{count} segments"
+msgstr "{count} segmen"
+
+msgid "Click a timestamp to listen from that segment."
+msgstr "Klik cap waktu untuk mendengarkan dari segmen tersebut."
+
+msgid "Playing"
+msgstr "Sedang diputar"
+
+msgid "Selected segment"
+msgstr "Segmen dipilih"
+
+msgid "Previous segment"
+msgstr "Segmen sebelumnya"
+
+msgid "Next segment"
+msgstr "Segmen berikutnya"
+
+msgid "Play"
+msgstr "Putar"
+
+msgid "Pause"
+msgstr "Jeda"
+
+msgid "API processing"
+msgstr "Pemrosesan melalui API"
+
+#, python-brace-format
+msgid "Audio will be sent to {server}."
+msgstr "Audio akan dikirim ke {server}."
+
+msgid "Audio will be sent to the configured API server."
+msgstr "Audio akan dikirim ke server API yang dikonfigurasi."

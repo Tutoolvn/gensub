@@ -4,7 +4,7 @@ from platformdirs import user_log_dir
 
 from PyQt6 import QtGui
 from PyQt6.QtCore import Qt, QUrl
-from PyQt6.QtGui import QIcon, QPixmap, QDesktopServices
+from PyQt6.QtGui import QDesktopServices
 from PyQt6.QtNetwork import QNetworkAccessManager, QNetworkRequest, QNetworkReply
 from PyQt6.QtWidgets import (
     QDialog,
@@ -17,10 +17,9 @@ from PyQt6.QtWidgets import (
 )
 
 from buzz.__version__ import VERSION
-from buzz.widgets.icon import BUZZ_ICON_PATH, BUZZ_LARGE_ICON_PATH
 from buzz.locale import _
-from buzz.settings.settings import APP_NAME
 from buzz.widgets.cuda_installer_widget import CudaInstallerDialog
+from buzz.widgets.theme import DISPLAY_APP_NAME, app_icon, svg_pixmap
 
 
 class AboutDialog(QDialog):
@@ -36,8 +35,8 @@ class AboutDialog(QDialog):
     ) -> None:
         super().__init__(parent)
 
-        self.setWindowIcon(QIcon(BUZZ_ICON_PATH))
-        self.setWindowTitle(f'{_("About")} {APP_NAME}')
+        self.setWindowIcon(app_icon())
+        self.setWindowTitle(f'{_("About")} {DISPLAY_APP_NAME}')
 
         if network_access_manager is None:
             network_access_manager = QNetworkAccessManager()
@@ -48,20 +47,14 @@ class AboutDialog(QDialog):
         layout = QVBoxLayout(self)
 
         image_label = QLabel()
-        pixmap = QPixmap(BUZZ_LARGE_ICON_PATH).scaled(
-            80,
-            80,
-            Qt.AspectRatioMode.KeepAspectRatio,
-            Qt.TransformationMode.SmoothTransformation,
-        )
-        image_label.setPixmap(pixmap)
+        image_label.setPixmap(svg_pixmap("app-icon", None, 80))
         image_label.setAlignment(
             Qt.AlignmentFlag(
                 Qt.AlignmentFlag.AlignVCenter | Qt.AlignmentFlag.AlignHCenter
             )
         )
 
-        buzz_label = QLabel(APP_NAME)
+        buzz_label = QLabel(DISPLAY_APP_NAME)
         buzz_label.setAlignment(
             Qt.AlignmentFlag(
                 Qt.AlignmentFlag.AlignVCenter | Qt.AlignmentFlag.AlignHCenter

@@ -2317,3 +2317,169 @@ msgstr "digite-o-id-do-modelo"
 
 msgid "(+{count} other files)"
 msgstr "(+{count} outros arquivos)"
+
+msgid "Home"
+msgstr "Início"
+
+msgid "Transcriptions"
+msgstr "Transcrições"
+
+msgid "On-device processing"
+msgstr "Processamento local"
+
+msgid "Your files stay on this computer."
+msgstr "Seus arquivos ficam neste computador."
+
+msgid "Welcome to {app_name}"
+msgstr "Boas-vindas ao {app_name}"
+
+msgid "Speech to text and subtitles, offline, free"
+msgstr "Voz para texto e legendas, offline e gratuito"
+
+msgid "Drag and drop files here"
+msgstr "Arraste e solte arquivos aqui"
+
+msgid "Choose an audio or video file to get started."
+msgstr "Escolha um arquivo de áudio ou vídeo para começar."
+
+msgid "Transcribe File"
+msgstr "Transcrever arquivo"
+
+msgid "Common formats"
+msgstr "Formatos comuns"
+
+msgid "Have a link to audio or video?"
+msgstr "Tem um link para áudio ou vídeo?"
+
+msgid "Transcribe from link"
+msgstr "Transcrever de link"
+
+msgid "Try listening here."
+msgstr "Ouça um trecho aqui."
+
+msgid "Track progress and reopen saved transcriptions."
+msgstr "Acompanhe o progresso e reabra transcrições salvas."
+
+msgid "All"
+msgstr "Todos"
+
+msgid "Running"
+msgstr "Em andamento"
+
+msgid "Done"
+msgstr "Concluído"
+
+msgid "Search by file name"
+msgstr "Buscar por nome do arquivo"
+
+msgid "Showing {count} items"
+msgstr "Mostrando {count} itens"
+
+msgid "No results"
+msgstr "Nenhum resultado"
+
+msgid "Duration"
+msgstr "Duração"
+
+msgid "Language"
+msgstr "Idioma"
+
+msgid "Actions"
+msgstr "Ações"
+
+msgid "Auto-detect"
+msgstr "Detectar automaticamente"
+
+msgid "Transcribing"
+msgstr "Transcrevendo"
+
+msgid "Video"
+msgstr "Vídeo"
+
+msgid "Audio"
+msgstr "Áudio"
+
+msgid "Link"
+msgstr "Link"
+
+msgid "Open transcript"
+msgstr "Abrir transcrição"
+
+msgid "Export subtitles"
+msgstr "Exportar legendas"
+
+msgid "Delete item"
+msgstr "Excluir tarefa"
+
+msgid "Choose the language and formats you want to save."
+msgstr "Escolha o idioma e os formatos que deseja salvar."
+
+msgid "Close dialog"
+msgstr "Fechar janela"
+
+msgid "Video file"
+msgstr "Arquivo de vídeo"
+
+msgid "Audio file"
+msgstr "Arquivo de áudio"
+
+msgid "Video subtitles"
+msgstr "Legendas para vídeo"
+
+msgid "Web subtitles"
+msgstr "Legendas para web"
+
+msgid "Plain text"
+msgstr "Texto simples"
+
+msgid "Files will be processed on this device."
+msgstr "Os arquivos serão processados neste dispositivo."
+
+msgid "Files will be sent to OpenAI API."
+msgstr "Os arquivos serão enviados para a API da OpenAI."
+
+msgid "View Transcript"
+msgstr "Ver transcrição"
+
+msgid "Transcript"
+msgstr "Transcrição"
+
+msgid "Search transcript"
+msgstr "Buscar no conteúdo"
+
+msgid "Translate text"
+msgstr "Traduzir"
+
+msgid "{count} segments"
+msgstr "{count} trechos"
+
+msgid "Click a timestamp to listen from that segment."
+msgstr "Clique em um tempo para ouvir a partir desse trecho."
+
+msgid "Playing"
+msgstr "Reproduzindo"
+
+msgid "Selected segment"
+msgstr "Trecho selecionado"
+
+msgid "Previous segment"
+msgstr "Trecho anterior"
+
+msgid "Next segment"
+msgstr "Próximo trecho"
+
+msgid "Play"
+msgstr "Reproduzir"
+
+msgid "Pause"
+msgstr "Pausar"
+
+msgid "API processing"
+msgstr "Processamento via API"
+
+#, python-brace-format
+msgid "Audio will be sent to {server}."
+msgstr "O áudio será enviado para {server}."
+
+msgid "Audio will be sent to the configured API server."
+msgstr "O áudio será enviado para o servidor de API configurado."

@@ -2304,3 +2304,169 @@ msgstr "मॉडल-ID-यहाँ-डालें"
 
 msgid "(+{count} other files)"
 msgstr "(+{count} अन्य फ़ाइलें)"
+
+msgid "Home"
+msgstr "होम"
+
+msgid "Transcriptions"
+msgstr "ट्रांसक्रिप्शन"
+
+msgid "On-device processing"
+msgstr "डिवाइस पर प्रोसेसिंग"
+
+msgid "Your files stay on this computer."
+msgstr "आपकी फ़ाइलें इसी कंप्यूटर पर रहती हैं।"
+
+msgid "Welcome to {app_name}"
+msgstr "{app_name} में आपका स्वागत है"
+
+msgid "Speech to text and subtitles, offline, free"
+msgstr "आवाज़ से टेक्स्ट और सबटाइटल, ऑफ़लाइन, मुफ़्त"
+
+msgid "Drag and drop files here"
+msgstr "फ़ाइलें यहाँ खींचकर छोड़ें"
+
+msgid "Choose an audio or video file to get started."
+msgstr "शुरू करने के लिए कोई ऑडियो या वीडियो फ़ाइल चुनें।"
+
+msgid "Transcribe File"
+msgstr "फ़ाइल ट्रांसक्राइब करें"
+
+msgid "Common formats"
+msgstr "लोकप्रिय फ़ॉर्मेट"
+
+msgid "Have a link to audio or video?"
+msgstr "क्या आपके पास ऑडियो या वीडियो का लिंक है?"
+
+msgid "Transcribe from link"
+msgstr "लिंक से ट्रांसक्राइब करें"
+
+msgid "Try listening here."
+msgstr "यहाँ सुनकर देखें।"
+
+msgid "Track progress and reopen saved transcriptions."
+msgstr "प्रगति देखें और सहेजे गए ट्रांसक्रिप्शन फिर से खोलें।"
+
+msgid "All"
+msgstr "सभी"
+
+msgid "Running"
+msgstr "चालू"
+
+msgid "Done"
+msgstr "पूर्ण"
+
+msgid "Search by file name"
+msgstr "फ़ाइल नाम से खोजें"
+
+msgid "Showing {count} items"
+msgstr "{count} कार्य दिख रहे हैं"
+
+msgid "No results"
+msgstr "कोई परिणाम नहीं"
+
+msgid "Duration"
+msgstr "अवधि"
+
+msgid "Language"
+msgstr "भाषा"
+
+msgid "Actions"
+msgstr "क्रियाएँ"
+
+msgid "Auto-detect"
+msgstr "स्वतः पहचानें"
+
+msgid "Transcribing"
+msgstr "ट्रांसक्राइब हो रहा है"
+
+msgid "Video"
+msgstr "वीडियो"
+
+msgid "Audio"
+msgstr "ऑडियो"
+
+msgid "Link"
+msgstr "लिंक"
+
+msgid "Open transcript"
+msgstr "ट्रांसक्रिप्ट खोलें"
+
+msgid "Export subtitles"
+msgstr "सबटाइटल निर्यात करें"
+
+msgid "Delete item"
+msgstr "कार्य हटाएँ"
+
+msgid "Choose the language and formats you want to save."
+msgstr "भाषा और वे फ़ॉर्मेट चुनें जिन्हें आप सहेजना चाहते हैं।"
+
+msgid "Close dialog"
+msgstr "डायलॉग बंद करें"
+
+msgid "Video file"
+msgstr "वीडियो फ़ाइल"
+
+msgid "Audio file"
+msgstr "ऑडियो फ़ाइल"
+
+msgid "Video subtitles"
+msgstr "वीडियो सबटाइटल"
+
+msgid "Web subtitles"
+msgstr "वेब सबटाइटल"
+
+msgid "Plain text"
+msgstr "सादा टेक्स्ट"
+
+msgid "Files will be processed on this device."
+msgstr "फ़ाइलें इसी डिवाइस पर प्रोसेस होंगी।"
+
+msgid "Files will be sent to OpenAI API."
+msgstr "फ़ाइलें OpenAI API को भेजी जाएँगी।"
+
+msgid "View Transcript"
+msgstr "ट्रांसक्रिप्ट देखें"
+
+msgid "Transcript"
+msgstr "ट्रांसक्रिप्ट सामग्री"
+
+msgid "Search transcript"
+msgstr "सामग्री में खोजें"
+
+msgid "Translate text"
+msgstr "अनुवाद"
+
+msgid "{count} segments"
+msgstr "{count} खंड"
+
+msgid "Click a timestamp to listen from that segment."
+msgstr "उस खंड से सुनने के लिए टाइमस्टैम्प चुनें।"
+
+msgid "Playing"
+msgstr "चल रहा है"
+
+msgid "Selected segment"
+msgstr "चयनित खंड"
+
+msgid "Previous segment"
+msgstr "पिछला खंड"
+
+msgid "Next segment"
+msgstr "अगला खंड"
+
+msgid "Play"
+msgstr "चलाएँ"
+
+msgid "Pause"
+msgstr "रोकें"
+
+msgid "API processing"
+msgstr "API के ज़रिए प्रोसेसिंग"
+
+#, python-brace-format
+msgid "Audio will be sent to {server}."
+msgstr "ऑडियो {server} को भेजा जाएगा।"
+
+msgid "Audio will be sent to the configured API server."
+msgstr "ऑडियो कॉन्फ़िगर किए गए API सर्वर को भेजा जाएगा।"

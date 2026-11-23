@@ -7,7 +7,6 @@ import locale
 import platform
 import threading
 from typing import TYPE_CHECKING
-import darkdetect
 import humanize
 import psutil
 
@@ -55,7 +54,9 @@ class CloseWindowShortcutFilter(QObject):
         ):
             window = QApplication.activeWindow()
             if window is not None:
-                window.close()
+                close_page = getattr(window, "close_current_page", None)
+                if close_page is None or not close_page():
+                    window.close()
                 return True
 
         # As QObject.eventFilter() does. Not passing `obj` back to Qt, as the
@@ -77,13 +78,7 @@ class Application(QApplication):
         self.setApplicationVersion(VERSION)
         self.hide_main_window = False
 
-        if darkdetect.isDark():
-            self.styleHints().setColorScheme(Qt.ColorScheme.Dark)
-            self.setStyleSheet(
-                "QCheckBox::indicator:unchecked,"
-                " QAbstractItemView::indicator:unchecked"
-                " { border: 1px solid white; }"
-            )
+        from buzz.widgets.theme import apply_theme, app_icon, preferred_ui_font_family
 
         if sys.platform.startswith("win"):
             self.setStyle(QStyleFactory.create("Fusion"))
@@ -112,7 +107,10 @@ class Application(QApplication):
         if sys.platform == "darwin":
             self.setFont(QFont("SF Pro", font_size))
         else:
-            self.setFont(QFont(self.font().family(), font_size))
+            self.setFont(QFont(preferred_ui_font_family(), font_size))
+
+        apply_theme(self, set_font=False)
+        self.setWindowIcon(app_icon())
 
         if initialize_language:
             load_initial_ui_translation(self.settings, self.arguments())

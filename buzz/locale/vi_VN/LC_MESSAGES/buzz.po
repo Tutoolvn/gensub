@@ -2293,3 +2293,169 @@ msgstr "nhập-id-mô-hình-tại-đây"
 
 msgid "(+{count} other files)"
 msgstr "(+{count} tệp khác)"
+
+msgid "Home"
+msgstr "Trang chủ"
+
+msgid "Transcriptions"
+msgstr "Bản chép lời"
+
+msgid "On-device processing"
+msgstr "Xử lý trên thiết bị"
+
+msgid "Your files stay on this computer."
+msgstr "Tệp của bạn ở lại trên máy."
+
+msgid "Welcome to {app_name}"
+msgstr "Chào mừng đến với {app_name}"
+
+msgid "Speech to text and subtitles, offline, free"
+msgstr "Giọng nói thành chữ và phụ đề, offline, miễn phí"
+
+msgid "Drag and drop files here"
+msgstr "Kéo thả tệp vào đây"
+
+msgid "Choose an audio or video file to get started."
+msgstr "Chọn tệp âm thanh hoặc video để bắt đầu."
+
+msgid "Transcribe File"
+msgstr "Chép lời tệp"
+
+msgid "Common formats"
+msgstr "Định dạng phổ biến"
+
+msgid "Have a link to audio or video?"
+msgstr "Có đường dẫn đến âm thanh hoặc video?"
+
+msgid "Transcribe from link"
+msgstr "Chép lời từ liên kết"
+
+msgid "Try listening here."
+msgstr "Mời bạn nghe thử."
+
+msgid "Track progress and reopen saved transcriptions."
+msgstr "Theo dõi tiến độ và mở lại các bản chép lời đã lưu."
+
+msgid "All"
+msgstr "Tất cả"
+
+msgid "Running"
+msgstr "Đang chạy"
+
+msgid "Done"
+msgstr "Hoàn tất"
+
+msgid "Search by file name"
+msgstr "Tìm theo tên tệp"
+
+msgid "Showing {count} items"
+msgstr "Hiển thị {count} việc"
+
+msgid "No results"
+msgstr "Không có kết quả"
+
+msgid "Duration"
+msgstr "Thời lượng"
+
+msgid "Language"
+msgstr "Ngôn ngữ"
+
+msgid "Actions"
+msgstr "Thao tác"
+
+msgid "Auto-detect"
+msgstr "Tự nhận diện"
+
+msgid "Transcribing"
+msgstr "Đang chép lời"
+
+msgid "Video"
+msgstr "Video"
+
+msgid "Audio"
+msgstr "Âm thanh"
+
+msgid "Link"
+msgstr "Liên kết"
+
+msgid "Open transcript"
+msgstr "Mở bản chép lời"
+
+msgid "Export subtitles"
+msgstr "Xuất phụ đề"
+
+msgid "Delete item"
+msgstr "Xoá việc"
+
+msgid "Choose the language and formats you want to save."
+msgstr "Chọn ngôn ngữ và định dạng bạn muốn lưu."
+
+msgid "Close dialog"
+msgstr "Đóng hộp thoại"
+
+msgid "Video file"
+msgstr "Tệp video"
+
+msgid "Audio file"
+msgstr "Tệp âm thanh"
+
+msgid "Video subtitles"
+msgstr "Phụ đề video"
+
+msgid "Web subtitles"
+msgstr "Phụ đề cho web"
+
+msgid "Plain text"
+msgstr "Văn bản thuần"
+
+msgid "Files will be processed on this device."
+msgstr "Tệp sẽ được xử lý trên máy này."
+
+msgid "Files will be sent to OpenAI API."
+msgstr "Tệp sẽ được gửi tới OpenAI API."
+
+msgid "View Transcript"
+msgstr "Xem bản chép lời"
+
+msgid "Transcript"
+msgstr "Nội dung chép lời"
+
+msgid "Search transcript"
+msgstr "Tìm kiếm nội dung"
+
+msgid "Translate text"
+msgstr "Dịch"
+
+msgid "{count} segments"
+msgstr "{count} đoạn"
+
+msgid "Click a timestamp to listen from that segment."
+msgstr "Chọn mốc thời gian để nghe từ đoạn đó."
+
+msgid "Playing"
+msgstr "Đang phát"
+
+msgid "Selected segment"
+msgstr "Đoạn đã chọn"
+
+msgid "Previous segment"
+msgstr "Đoạn trước"
+
+msgid "Next segment"
+msgstr "Đoạn sau"
+
+msgid "Play"
+msgstr "Phát"
+
+msgid "Pause"
+msgstr "Tạm dừng"
+
+msgid "API processing"
+msgstr "Xử lý qua API"
+
+#, python-brace-format
+msgid "Audio will be sent to {server}."
+msgstr "Âm thanh sẽ được gửi đến {server}."
+
+msgid "Audio will be sent to the configured API server."
+msgstr "Âm thanh sẽ được gửi đến máy chủ API đã cấu hình."

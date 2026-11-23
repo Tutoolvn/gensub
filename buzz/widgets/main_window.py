@@ -1,54 +1,68 @@
-import os
 import logging
-from typing import Tuple, List, Optional, Set
+import os
+from typing import List, Optional, Set, Tuple
 from uuid import UUID
 
 from PyQt6 import QtGui, sip
 from PyQt6.QtCore import (
+    QModelIndex,
+    QObject,
+    QPoint,
     Qt,
     QThread,
     QThreadPool,
-    QModelIndex,
     pyqtSignal,
     pyqtSlot,
 )
-
-from PyQt6.QtGui import QIcon
+from PyQt6.QtGui import QColor, QPainter
+from PyQt6.QtSql import QSqlQuery
 from PyQt6.QtWidgets import (
+    QDialog,
+    QFileDialog,
+    QGraphicsDropShadowEffect,
+    QHBoxLayout,
     QMainWindow,
     QMessageBox,
-    QFileDialog,
     QStackedWidget,
+    QVBoxLayout,
+    QWidget,
 )
 
 from buzz.db.entity.transcription import Transcription
 from buzz.db.service.transcription_service import TranscriptionService
 from buzz.file_transcriber_queue_worker import FileTranscriberQueueWorker
 from buzz.locale import _
+from buzz.model_loader import ModelType
 from buzz.paths import resolve_document_portal_path
 from buzz.plugins.manager import PluginManager
 from buzz.plugins.post_processing import FnRunnable
-from buzz.settings.settings import APP_NAME, Settings
-from buzz.sleep_inhibitor import SleepInhibitor
-from buzz.update_checker import UpdateChecker, UpdateInfo
-from buzz.widgets.update_dialog import UpdateDialog
+from buzz.settings.settings import Settings
 from buzz.settings.shortcuts import Shortcuts
-from buzz.store.keyring_store import set_password, Key
+from buzz.sleep_inhibitor import SleepInhibitor
+from buzz.store.keyring_store import Key, set_password
 from buzz.transcriber.transcriber import (
-    FileTranscriptionTask,
-    TranscriptionOptions,
-    FileTranscriptionOptions,
     SUPPORTED_AUDIO_FORMATS,
     SUPPORTED_EXTENSIONS,
+    FileTranscriptionOptions,
+    FileTranscriptionTask,
     Segment,
+    TranscriptionOptions,
 )
+from buzz.update_checker import UpdateChecker, UpdateInfo
 from buzz.widgets.empty_state_widget import EmptyStateWidget
-from buzz.widgets.icon import BUZZ_ICON_PATH
-from buzz.widgets.import_url_dialog import ImportURLDialog
+from buzz.widgets.jobs_page_widget import JobsPageWidget
 from buzz.widgets.main_window_toolbar import MainWindowToolbar
 from buzz.widgets.menu_bar import MenuBar
-from buzz.widgets.system_tray import SystemTray
 from buzz.widgets.preferences_dialog.models.preferences import Preferences
+from buzz.widgets.sidebar_widget import SidebarWidget
+from buzz.widgets.system_tray import SystemTray
+from buzz.widgets.theme import (
+    DIALOG_SCRIM_COLOR,
+    DIALOG_SHADOW_COLOR,
+    DISPLAY_APP_NAME,
+    app_icon,
+    ensure_widget_theme,
+)
 from buzz.widgets.transcriber.file_transcriber_widget import FileTranscriberWidget
 from buzz.widgets.transcriber.speaker_identification_options_widget import (
     SpeakerIdentificationOptions,
@@ -59,9 +73,13 @@ from buzz.widgets.transcription_task_folder_watcher import (
 from buzz.widgets.transcription_tasks_table_widget import (
     TranscriptionTasksTableWidget,
 )
+from buzz.widgets.transcription_viewer.export_transcription_menu import (
+    ExportTranscriptionMenu,
+)
 from buzz.widgets.transcription_viewer.transcription_viewer_widget import (
     TranscriptionViewerWidget,
 )
+from buzz.widgets.update_dialog import UpdateDialog
 
 
 def find_media_files_in_folder(folder: str) -> List[str]:
@@ -73,16 +91,91 @@ def find_media_files_in_folder(folder: str) -> List[str]:
     return file_paths
 
 
+class _DummyTranslationSignal(QObject):
+    translation = pyqtSignal(str, int)
+
+
+class ModalDialogOverlay(QDialog):
+    """Translucent backdrop hosting FileTranscriberWidget centered over MainWindow (Screen 3)."""
+
+    def __init__(self, parent: QWidget) -> None:
+        super().__init__(parent, Qt.WindowType.Dialog | Qt.WindowType.FramelessWindowHint)
+        self.setWindowModality(Qt.WindowModality.WindowModal)
+        self.setAttribute(Qt.WidgetAttribute.WA_TranslucentBackground)
+        self._layout = QVBoxLayout(self)
+        self._layout.setContentsMargins(24, 24, 24, 24)
+        self._layout.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        self._dialog: Optional[QWidget] = None
+        self.hide()
+
+    def present(self, dialog: QWidget) -> None:
+        self.clear()
+        self._dialog = dialog
+        dialog.setParent(self)
+
+        shadow = QGraphicsDropShadowEffect(dialog)
+        shadow.setBlurRadius(48)
+        shadow.setOffset(0, 16)
+        shadow.setColor(QColor(*DIALOG_SHADOW_COLOR))
+        dialog.setGraphicsEffect(shadow)
+
+        self._layout.addWidget(dialog, 0, Qt.AlignmentFlag.AlignCenter)
+        self.follow_parent_geometry()
+        self.show()
+        self.raise_()
+        self.activateWindow()
+        dialog.show()
+        dialog.setFocus()
+
+    def follow_parent_geometry(self) -> None:
+        parent = self.parentWidget()
+        self.setGeometry(parent.rect().translated(parent.mapToGlobal(QPoint())))
+
+    def paintEvent(self, event) -> None:
+        painter = QPainter(self)
+        painter.fillRect(event.rect(), QColor(*DIALOG_SCRIM_COLOR))
+
+    def clear(self) -> None:
+        if self._dialog is not None:
+            self._dialog.close()
+
+    def dismiss(self) -> None:
+        if self._dialog is not None:
+            dlg = self._dialog
+            self._dialog = None
+            if not sip.isdeleted(dlg):
+                self._layout.removeWidget(dlg)
+                dlg.hide()
+                dlg.deleteLater()
+        self.hide()
+
+    def reject(self) -> None:
+        self.clear()
+        super().reject()
+
+    def closeEvent(self, event) -> None:
+        self.clear()
+        super().closeEvent(event)
+
+    def mousePressEvent(self, event) -> None:
+        if self._dialog is not None and not sip.isdeleted(self._dialog):
+            if not self._dialog.geometry().contains(event.position().toPoint()):
+                self._dialog.close()
+                event.accept()
+                return
+        super().mousePressEvent(event)
+
+
 class MainWindow(QMainWindow):
     table_widget: TranscriptionTasksTableWidget
     transcriptions_updated = pyqtSignal(UUID)
 
     def __init__(self, transcription_service: TranscriptionService):
         super().__init__(flags=Qt.WindowType.Window)
+        ensure_widget_theme(self)
 
-        self.setWindowTitle(APP_NAME)
-        self.setWindowIcon(QIcon(BUZZ_ICON_PATH))
-
+        self.setWindowTitle(DISPLAY_APP_NAME)
+        self.setWindowIcon(app_icon())
         self.setAcceptDrops(True)
 
         self.settings = Settings()
@@ -96,10 +189,11 @@ class MainWindow(QMainWindow):
         self.shortcuts = Shortcuts(settings=self.settings)
 
         self.quit_on_complete = False
-        # Set when the window closes, plugin hooks then run synchronously
         self._quitting = False
         self.pending_quit_task_uids: Set[UUID] = set()
         self.transcription_service = transcription_service
+        self._user_selected_page: Optional[str] = None
+        self._open_viewers: List[TranscriptionViewerWidget] = []
 
         self.plugin_manager = PluginManager(self.transcription_service, self.settings)
         try:
@@ -107,9 +201,9 @@ class MainWindow(QMainWindow):
         except Exception as exc:
             logging.error(f"Failed to initialize plugins: {exc}", exc_info=True)
 
-        #update checker
         self._update_info: Optional[UpdateInfo] = None
 
+        # Keep legacy toolbar for shortcuts, actions & tests, hidden in Gen✓Sub UI
         self.toolbar = MainWindowToolbar(shortcuts=self.shortcuts, parent=self)
         self.toolbar.new_transcription_action_triggered.connect(
             self.on_new_transcription_action_triggered
@@ -128,6 +222,7 @@ class MainWindow(QMainWindow):
         )
         self.addToolBar(self.toolbar)
         self.toolbar.update_action_triggered.connect(self.on_update_action_triggered)
+        self.toolbar.setVisible(False)
         self.setUnifiedTitleAndToolBarOnMac(True)
 
         self.preferences = self.load_preferences(settings=self.settings)
@@ -152,40 +247,109 @@ class MainWindow(QMainWindow):
         )
         self.menu_bar.preferences_changed.connect(self.on_preferences_changed)
         self.setMenuBar(self.menu_bar)
+        self.menu_bar.setVisible(False)
+
+        # Register key actions on MainWindow so shortcuts remain active while menubar/toolbar are hidden
+        self.addActions(
+            [
+                self.menu_bar.import_action,
+                self.menu_bar.import_url_action,
+                self.menu_bar.preferences_action,
+                self.toolbar.record_action,
+                self.toolbar.stop_transcription_action,
+                self.toolbar.clear_history_action,
+            ]
+        )
+
+        # Workspace shell: left 224px sidebar + right stacked pages
+        self.workspace_widget = QWidget(self)
+        self.workspace_widget.setObjectName("gensubWorkspace")
+        workspace_layout = QHBoxLayout(self.workspace_widget)
+        workspace_layout.setContentsMargins(0, 0, 0, 0)
+        workspace_layout.setSpacing(0)
+
+        self.sidebar = SidebarWidget(self.workspace_widget)
+        self.sidebar.home_clicked.connect(self.show_home_page)
+        self.sidebar.jobs_clicked.connect(self.show_jobs_page)
+        self.sidebar.import_folder_requested.connect(
+            self.on_import_folder_action_triggered
+        )
+        self.sidebar.preferences_requested.connect(
+            self.menu_bar.on_preferences_action_triggered
+        )
+        self.sidebar.plugins_requested.connect(
+            self.menu_bar.on_plugins_action_triggered
+        )
+        self.sidebar.about_requested.connect(self.menu_bar.on_about_action_triggered)
+        self.sidebar.help_requested.connect(self.menu_bar.on_help_action_triggered)
+        self.sidebar.update_action.triggered.connect(self.on_update_action_triggered)
+        workspace_layout.addWidget(self.sidebar)
 
         self.table_widget = TranscriptionTasksTableWidget(self)
         self.table_widget.transcription_service = self.transcription_service
         self.table_widget.doubleClicked.connect(self.on_table_double_clicked)
         self.table_widget.return_clicked.connect(self.open_transcript_viewer)
-        self.table_widget.delete_requested.connect(self.on_clear_history_action_triggered)
+        self.table_widget.delete_requested.connect(
+            self.on_clear_history_action_triggered
+        )
+        self.table_widget.stop_requested.connect(
+            self.on_stop_transcription_action_triggered
+        )
+        self.table_widget.open_row_requested.connect(self.open_transcription_viewer)
+        self.table_widget.export_row_requested.connect(self.on_export_row_requested)
+        self.table_widget.delete_row_requested.connect(self.on_delete_row_requested)
         self.table_widget.selectionModel().selectionChanged.connect(
             self.on_table_selection_changed
         )
-        self.transcriptions_updated.connect(
-            self.on_transcriptions_updated
-        )
+        self.transcriptions_updated.connect(self.on_transcriptions_updated)
 
-        self.empty_state_widget = EmptyStateWidget(self)
+        self.empty_state_widget = EmptyStateWidget(self.workspace_widget)
         self.empty_state_widget.new_transcription_clicked.connect(
             self.on_new_transcription_action_triggered
         )
         self.empty_state_widget.record_clicked.connect(
             self.toolbar.on_record_action_triggered
         )
+        self.empty_state_widget.url_transcription_clicked.connect(
+            self.on_new_url_transcription_action_triggered
+        )
 
-        self.stacked_widget = QStackedWidget(self)
+        self.jobs_page = JobsPageWidget(self.table_widget, self.workspace_widget)
+        self.jobs_page.new_transcription_clicked.connect(
+            self.on_new_transcription_action_triggered
+        )
+        self.jobs_page.record_clicked.connect(
+            self.toolbar.on_record_action_triggered
+        )
+        self.jobs_page.total_count_changed.connect(self.sidebar.set_jobs_count)
+
+        self.viewer_host = QWidget(self.workspace_widget)
+        self.viewer_host.setObjectName("reviewPage")
+        self.viewer_host_layout = QVBoxLayout(self.viewer_host)
+        self.viewer_host_layout.setContentsMargins(0, 0, 0, 0)
+        self.viewer_host_layout.setSpacing(0)
+
+        self.stacked_widget = QStackedWidget(self.workspace_widget)
         self.stacked_widget.addWidget(self.empty_state_widget)
-        self.stacked_widget.addWidget(self.table_widget)
-        self.setCentralWidget(self.stacked_widget)
+        self.stacked_widget.addWidget(self.jobs_page)
+        self.stacked_widget.addWidget(self.viewer_host)
+        workspace_layout.addWidget(self.stacked_widget, 1)
 
-        self.table_widget.model().rowsInserted.connect(lambda *_: self.update_empty_state())
-        self.table_widget.model().rowsRemoved.connect(lambda *_: self.update_empty_state())
+        self.setCentralWidget(self.workspace_widget)
+
+        self.dialog_overlay = ModalDialogOverlay(self)
+
+        self.table_widget.model().rowsInserted.connect(
+            lambda *_: self.update_empty_state()
+        )
+        self.table_widget.model().rowsRemoved.connect(
+            lambda *_: self.update_empty_state()
+        )
         self.table_widget.model().modelReset.connect(self.update_empty_state)
         self.update_empty_state()
 
         # Start transcriber thread
         self.transcriber_thread = QThread()
-
         self.transcriber_worker = FileTranscriberQueueWorker()
         self.transcriber_worker.plugin_manager = self.plugin_manager
         self.transcriber_worker.moveToThread(self.transcriber_thread)
@@ -201,11 +365,8 @@ class MainWindow(QMainWindow):
             self.on_queue_busy_changed,
             Qt.ConnectionType.QueuedConnection,
         )
-
         self.transcriber_worker.completed.connect(self.transcriber_thread.quit)
-
         self.transcriber_thread.started.connect(self.transcriber_worker.run)
-
         self.transcriber_thread.start()
 
         self.load_geometry()
@@ -221,21 +382,92 @@ class MainWindow(QMainWindow):
         )
         self.folder_watcher.find_tasks()
 
-        self.transcription_viewer_widget = None
+        self.transcription_viewer_widget: Optional[TranscriptionViewerWidget] = None
 
-        #Initialize and run update checker
         self._init_update_checker()
-
-        #Offer CUDA installation on Windows if not done before
         self._maybe_show_cuda_prompt()
 
         self.system_tray = SystemTray(self, self.settings)
-        # Quit through the tray controller so close-to-tray does not just hide the window.
         self.menu_bar.quit_action_triggered.connect(lambda: self.system_tray.quit())
+
+    def show_home_page(self) -> None:
+        self._close_embedded_viewer(switch_to_jobs=False)
+        self._user_selected_page = "home"
+        self.stacked_widget.setCurrentWidget(self.empty_state_widget)
+        self.sidebar.set_active_page("home")
+        if self.sidebar.jobs_button.hasFocus():
+            self.empty_state_widget.setFocus(Qt.FocusReason.OtherFocusReason)
+        self.setWindowTitle(DISPLAY_APP_NAME)
+
+    def show_jobs_page(self) -> None:
+        self._close_embedded_viewer(switch_to_jobs=False)
+        self._user_selected_page = "jobs"
+        self.jobs_page.refresh_filters()
+        self.stacked_widget.setCurrentWidget(self.jobs_page)
+        self.sidebar.set_active_page("jobs")
+        if self.sidebar.home_button.hasFocus():
+            self.table_widget.setFocus(Qt.FocusReason.OtherFocusReason)
+        self.setWindowTitle(DISPLAY_APP_NAME)
+
+    def _close_embedded_viewer(self, switch_to_jobs: bool = True) -> None:
+        viewer = self.transcription_viewer_widget
+        if viewer is not None and not sip.isdeleted(viewer):
+            self.viewer_host_layout.removeWidget(viewer)
+            viewer.close()
+        self.transcription_viewer_widget = None
+        if switch_to_jobs:
+            self.jobs_page.refresh_filters()
+            row_count = (
+                self.table_widget.model().rowCount()
+                if self.table_widget.model() is not None
+                else 0
+            )
+            if row_count > 0:
+                self.stacked_widget.setCurrentWidget(self.jobs_page)
+                self.sidebar.set_active_page("jobs")
+            else:
+                self.stacked_widget.setCurrentWidget(self.empty_state_widget)
+                self.sidebar.set_active_page("home")
+            self.setWindowTitle(DISPLAY_APP_NAME)
+
+    def close_current_page(self) -> bool:
+        if self.stacked_widget.currentWidget() is not self.viewer_host:
+            return False
+        self._close_embedded_viewer()
+        return True
+
+    def on_export_row_requested(
+        self, transcription: Transcription, global_pos: QPoint
+    ) -> None:
+        segments = self.transcription_service.get_transcription_segments(
+            transcription_id=transcription.id_as_uuid
+        )
+        has_translations = any((s.translation or "").strip() for s in segments)
+        dummy_signal = _DummyTranslationSignal(self)
+        menu = ExportTranscriptionMenu(
+            transcription=transcription,
+            transcription_service=self.transcription_service,
+            has_translation=has_translations,
+            translation=dummy_signal.translation,
+            parent=self,
+        )
+        menu.exec(global_pos)
+
+    def on_delete_row_requested(self, transcription: Transcription) -> None:
+        model = self.table_widget.model()
+        if model is None:
+            return
+        for row in range(model.rowCount()):
+            if model.record(row).value("id") == transcription.id:
+                self.table_widget.clearSelection()
+                self.table_widget.selectRow(row)
+                self.on_clear_history_action_triggered()
+                return
 
     def on_preferences_changed(self, preferences: Preferences):
         self.preferences = preferences
         self.save_preferences(preferences)
+        self._refresh_sidebar_processing_notice()
         self.system_tray.update_preferences()
         self.sleep_inhibitor.set_enabled(
             self.settings.value(
@@ -262,7 +494,6 @@ class MainWindow(QMainWindow):
         return preferences
 
     def dragEnterEvent(self, event):
-        # Accept file drag events
         if event.mimeData().hasUrls():
             event.setDropAction(Qt.DropAction.CopyAction)
             event.accept()
@@ -342,9 +573,6 @@ class MainWindow(QMainWindow):
         if len(selected_rows) == 0:
             return
 
-        # Queued and running transcriptions can be deleted too. Cancel them
-        # along with deleting their rows, or the queue worker still transcribes
-        # them and can't save the result.
         selected_transcriptions = [
             self.table_widget.transcription(row) for row in selected_rows
         ]
@@ -390,19 +618,24 @@ class MainWindow(QMainWindow):
         if reply == QMessageBox.StandardButton.Yes:
             for transcription_id in active_transcription_ids:
                 self.transcriber_worker.cancel_task(transcription_id)
-            # By id, as the table can refresh while the dialog is open and
-            # then the selected row numbers point at other transcriptions
             self.table_widget.delete_transcriptions(selected_transcription_ids)
+            self.jobs_page.refresh_filters()
+            self.update_empty_state()
 
     def on_stop_transcription_action_triggered(self):
         selected_transcriptions = self.table_widget.selected_transcriptions()
         for transcription in selected_transcriptions:
+            if transcription.status_as_status not in (
+                FileTranscriptionTask.Status.QUEUED,
+                FileTranscriptionTask.Status.IN_PROGRESS,
+            ):
+                continue
             transcription_id = transcription.id_as_uuid
             self.transcriber_worker.cancel_task(transcription_id)
             self.transcription_service.update_transcription_as_canceled(
                 transcription_id
             )
-            self.table_widget.refresh_row(transcription_id)
+            self._refresh_task_status(transcription_id)
             self.on_table_selection_changed()
 
     def on_new_transcription_action_triggered(self):
@@ -410,7 +643,9 @@ class MainWindow(QMainWindow):
         names = (_("Media files"), _("Audio files"), _("Video files"), _("All files"))
         filters = ";;".join(
             f"{name} ({file_filter.partition(' (')[2]}"
-            for name, file_filter in zip(names, SUPPORTED_AUDIO_FORMATS.split(";;"), strict=True)
+            for name, file_filter in zip(
+                names, SUPPORTED_AUDIO_FORMATS.split(";;"), strict=True
+            )
         )
 
         (file_paths, __) = QFileDialog.getOpenFileNames(
@@ -427,6 +662,8 @@ class MainWindow(QMainWindow):
         self.open_file_transcriber_widget(file_paths)
 
     def on_new_url_transcription_action_triggered(self):
+        from buzz.widgets.import_url_dialog import ImportURLDialog
+
         url = ImportURLDialog.prompt(parent=self)
         if url is not None:
             self.open_file_transcriber_widget(url=url)
@@ -446,21 +683,54 @@ class MainWindow(QMainWindow):
         self.open_file_transcriber_widget(file_paths)
 
     def open_file_transcriber_widget(
-        self, file_paths: Optional[List[str]] = None, url: Optional[str] = None
+        self,
+        file_paths: Optional[List[str]] = None,
+        url: Optional[str] = None,
+        duration_ms: Optional[int] = None,
     ):
+        self.dialog_overlay.clear()
         file_transcriber_window = FileTranscriberWidget(
             file_paths=file_paths,
             url=url,
-            parent=self,
-            flags=Qt.WindowType.Window,
+            parent=self.dialog_overlay,
+            flags=Qt.WindowType.Widget,
+            embedded_dialog=True,
+            duration_ms=duration_ms,
         )
         file_transcriber_window.triggered.connect(self.on_file_transcriber_triggered)
         file_transcriber_window.openai_access_token_changed.connect(
             self.on_openai_access_token_changed
         )
-        file_transcriber_window.show()
-        file_transcriber_window.raise_()
-        file_transcriber_window.activateWindow()
+        if isinstance(file_transcriber_window, QWidget):
+            file_transcriber_window.closed.connect(self.dialog_overlay.dismiss)
+            self.dialog_overlay.present(file_transcriber_window)
+            file_transcriber_window.reset_transcriber_controls()
+        else:
+            file_transcriber_window.show()
+        return file_transcriber_window
+
+    def _refresh_sidebar_processing_notice(self) -> None:
+        api_model = ModelType.OPEN_AI_WHISPER_API
+        query = QSqlQuery(self.table_widget.model().database())
+        query.prepare(
+            "SELECT 1 FROM transcription WHERE model_type = ? AND status IN (?, ?) LIMIT 1"
+        )
+        query.addBindValue(api_model.value)
+        query.addBindValue(FileTranscriptionTask.Status.QUEUED.value)
+        query.addBindValue(FileTranscriptionTask.Status.IN_PROGRESS.value)
+        if query.exec():
+            # A running task keeps the client it started with, so the configured URL
+            # may no longer name its server: say only that audio goes to an API.
+            notice = (
+                _("Audio will be sent to the configured API server.")
+                if query.next()
+                else ""
+            )
+            self.sidebar.set_api_processing_notice(notice)
+        else:
+            logging.warning(
+                "Could not check API transcription tasks: %s", query.lastError().text()
+            )
 
     @staticmethod
     def on_openai_access_token_changed(access_token: str):
@@ -473,10 +743,9 @@ class MainWindow(QMainWindow):
             )
 
     def open_transcript_viewer(self):
-        selected_rows = self.table_widget.selectionModel().selectedRows()
-        for selected_row in selected_rows:
-            transcription = self.table_widget.transcription(selected_row)
-            self.open_transcription_viewer(transcription)
+        transcriptions = self.table_widget.selected_transcriptions()
+        for index, transcription in enumerate(transcriptions):
+            self.open_transcription_viewer(transcription, embedded=index == 0)
 
     def on_table_selection_changed(self):
         self.toolbar.set_open_transcript_action_enabled(
@@ -514,19 +783,15 @@ class MainWindow(QMainWindow):
         )
 
     def should_enable_clear_history_action(self):
-        # Queued and running transcriptions are canceled when deleted
         return len(self.table_widget.selected_transcriptions()) > 0
 
     def selected_tasks_have_status(self, statuses: List[FileTranscriptionTask.Status]):
         transcriptions = self.table_widget.selected_transcriptions()
         if len(transcriptions) == 0:
             return False
-
         return all(
-            [
-                transcription.status_as_status in statuses
-                for transcription in transcriptions
-            ]
+            transcription.status_as_status in statuses
+            for transcription in transcriptions
         )
 
     def on_table_double_clicked(self, index: QModelIndex):
@@ -535,43 +800,74 @@ class MainWindow(QMainWindow):
             return
         self.open_transcription_viewer(transcription)
 
-    def open_transcription_viewer(self, transcription: Transcription):
-        self.transcription_viewer_widget = TranscriptionViewerWidget(
+    def open_transcription_viewer(
+        self, transcription: Transcription, duration_ms: Optional[int] = None,
+        *, embedded: bool = True,
+    ):
+        if embedded:
+            self._close_embedded_viewer(switch_to_jobs=False)
+
+        viewer = TranscriptionViewerWidget(
             transcription=transcription,
             transcription_service=self.transcription_service,
             shortcuts=self.shortcuts,
-            parent=self,
-            flags=Qt.WindowType.Window,
+            parent=self.viewer_host if embedded else self,
+            flags=Qt.WindowType.Widget if embedded else Qt.WindowType.Window,
             transcriptions_updated_signal=self.transcriptions_updated,
+            embedded=embedded,
+            duration_ms=duration_ms,
         )
-        # Free the viewer and its media player once closed. Otherwise every
-        # closed viewer lingers until exit, holding its decoded audio, and
-        # PyQt's cleanup at interpreter exit segfaults on its media player.
-        self.transcription_viewer_widget.setAttribute(
-            Qt.WidgetAttribute.WA_DeleteOnClose
+        viewer.setAttribute(Qt.WidgetAttribute.WA_DeleteOnClose)
+        viewer.viewer_closed.connect(
+            lambda tid, mod, v=viewer: self._handle_viewer_closed(v, tid, mod)
         )
-        self.transcription_viewer_widget.viewer_closed.connect(
-            self.on_transcription_viewer_closed
-        )
-        self.transcription_viewer_widget.show()
+        self._open_viewers.append(viewer)
+        if not embedded:
+            viewer.show()
+            return viewer
+
+        viewer.back_requested.connect(self._close_embedded_viewer)
+        self.transcription_viewer_widget = viewer
+
+        self.viewer_host_layout.addWidget(viewer)
+        viewer.show()
+        self.stacked_widget.setCurrentWidget(self.viewer_host)
+        self.sidebar.set_active_page("viewer")
+        viewer.back_button.setFocus(Qt.FocusReason.OtherFocusReason)
+        self.setWindowTitle(f"{DISPLAY_APP_NAME} · {_('View Transcript')}")
+        return viewer
+
+    def _handle_viewer_closed(
+        self,
+        viewer: TranscriptionViewerWidget,
+        transcription_id: UUID,
+        modified: bool,
+    ) -> None:
+        if viewer in self._open_viewers:
+            self._open_viewers.remove(viewer)
+        if self.transcription_viewer_widget is viewer:
+            self.transcription_viewer_widget = None
+            if not self._quitting and self.stacked_widget.currentWidget() is self.viewer_host:
+                self.jobs_page.refresh_filters()
+                self.stacked_widget.setCurrentWidget(self.jobs_page)
+                self.sidebar.set_active_page("jobs")
+                self.setWindowTitle(DISPLAY_APP_NAME)
+        self.on_transcription_viewer_closed(transcription_id, modified)
 
     def on_transcription_viewer_closed(self, transcription_id: UUID, modified: bool):
         """Run the plugins' on_viewer_closed hook for the closed transcript."""
         if not self.plugin_manager.has_enabled_post_hooks():
             return
-        # Read after the viewer saved its last edit, with the current name and notes
         transcription = self.transcription_service.get_transcription(transcription_id)
-        if transcription is None:  # Deleted while the viewer was open
+        if transcription is None:
             return
 
-        # While quitting, run synchronously so the work isn't cut short
         if self._quitting:
             self.plugin_manager.run_on_viewer_closed(transcription, modified)
             return
         runnable = FnRunnable(
             lambda: self.plugin_manager.run_on_viewer_closed(transcription, modified)
         )
-        # Plugin notes or segments may have changed
         runnable.signals.finished.connect(
             lambda: self.table_widget.refresh_row(transcription_id)
         )
@@ -579,52 +875,68 @@ class MainWindow(QMainWindow):
 
     def add_task(self, task: FileTranscriptionTask):
         self.transcription_service.create_transcription(task)
+        self._user_selected_page = None
         self.table_widget.refresh_all()
+        self.jobs_page.refresh_filters()
+        self.update_empty_state()
         self.transcriber_worker.add_task(task)
 
     def on_folder_watch_task_found(self, task: FileTranscriptionTask):
-        # Listed as queued right away; the watcher hands the task to the
-        # transcriber only once the file has finished copying.
         self.transcription_service.create_transcription(task)
         self.table_widget.refresh_all()
+        self.jobs_page.refresh_filters()
 
     def on_folder_watch_task_settled(self, task: FileTranscriptionTask):
-        # Skip it if it was stopped or deleted while its file was copying
         if self.transcription_service.is_transcription_queued(task.uid):
             self.transcriber_worker.add_task(task)
 
     def on_folder_watch_task_discarded(self, task: FileTranscriptionTask):
         self.transcription_service.update_transcription_as_canceled(task.uid)
-        self.table_widget.refresh_row(task.uid)
+        self._refresh_task_status(task.uid)
 
     def update_empty_state(self):
-        if self.table_widget.model() is None or self.table_widget.model().rowCount() == 0:
+        self._refresh_sidebar_processing_notice()
+        row_count = (
+            self.table_widget.model().rowCount()
+            if self.table_widget.model() is not None
+            else 0
+        )
+        self.sidebar.set_jobs_count(row_count)
+
+        if self.stacked_widget.currentWidget() is self.viewer_host:
+            return
+
+        if row_count == 0:
+            self._user_selected_page = None
             self.stacked_widget.setCurrentWidget(self.empty_state_widget)
+            self.sidebar.set_active_page("home")
+        elif self._user_selected_page == "home":
+            self.stacked_widget.setCurrentWidget(self.empty_state_widget)
+            self.sidebar.set_active_page("home")
         else:
-            self.stacked_widget.setCurrentWidget(self.table_widget)
+            self.stacked_widget.setCurrentWidget(self.jobs_page)
+            self.sidebar.set_active_page("jobs")
 
     def on_transcriptions_updated(self):
         self.table_widget.refresh_all()
+        self.jobs_page.refresh_filters()
         self.update_empty_state()
 
     def on_task_started(self, task: FileTranscriptionTask):
         self.transcription_service.update_transcription_as_started(task.uid)
         self.table_widget.refresh_row(task.uid)
+        self.jobs_page.refresh_filters()
 
     def on_task_progress(self, task: FileTranscriptionTask, progress: float):
         self.transcription_service.update_transcription_progress(task.uid, progress)
-        self.table_widget.refresh_row(task.uid)
+        self.table_widget.refresh_row(task.uid, invalidate_duration=False)
 
     def on_task_download_progress(
         self, task: FileTranscriptionTask, fraction_downloaded: float
     ):
-        # TODO: Save download progress in the database
         pass
 
     def on_task_completed(self, task: FileTranscriptionTask, segments: List[Segment]):
-        # A result already on its way when the transcription was deleted or
-        # canceled. Saving it would fail the segments' foreign key of a deleted
-        # row, or turn a canceled one into completed.
         if self.transcription_service.is_transcription_deleted_or_canceled(task.uid):
             logging.debug(f"Ignoring result of deleted or canceled task {task.uid}")
             self.delete_metadata_if_transcription_deleted(task)
@@ -639,34 +951,26 @@ class MainWindow(QMainWindow):
         self.quit_if_all_tasks_done(task)
 
     def save_completed_task(self, task: FileTranscriptionTask, segments: List[Segment]):
-        # Handle skipped tasks (e.g. plugin detected file already transcribed)
         if task.status == FileTranscriptionTask.Status.SKIPPED:
             self.transcription_service.update_transcription_as_skipped(task.uid, segments)
-            self.table_widget.refresh_row(task.uid)
+            self._refresh_task_status(task.uid)
             return
 
-        # Update file path in database only for URL imports where file is downloaded
         if task.source == FileTranscriptionTask.Source.URL_IMPORT and task.file_path:
-            # With speech extraction, file_path is the temporary speech file,
-            # which is deleted once the task completes. Keep the downloaded audio.
             audio_path = task.original_file_path or task.file_path
             logging.debug(f"Updating transcription file path: {audio_path}")
-            # URL titles are UI metadata and must not be used as working paths.
             basename = os.path.basename(audio_path)
             name = task.display_name or os.path.splitext(basename)[0]
-            self.transcription_service.update_transcription_file_and_name(task.uid, audio_path, name)
+            self.transcription_service.update_transcription_file_and_name(
+                task.uid, audio_path, name
+            )
 
-        # Folder watch moves the source file into the output directory, so the
-        # stored path has to follow it for the audio to stay playable.
         if task.source == FileTranscriptionTask.Source.FOLDER_WATCH and task.file_path:
             logging.debug(f"Updating transcription file path: {task.file_path}")
-            self.transcription_service.update_transcription_file_and_name(task.uid, task.file_path)
+            self.transcription_service.update_transcription_file_and_name(
+                task.uid, task.file_path
+            )
 
-        # When plugins are enabled, run the after_transcription / save / on_complete
-        # pipeline on a background thread so slow plugin work (e.g. network calls)
-        # doesn't freeze the UI. DB writes are marshaled back to the main thread by
-        # the plugin manager. When quitting on complete we run synchronously so the
-        # work isn't cut short.
         run_async = (
             self.plugin_manager.has_enabled_post_hooks() and not self.quit_on_complete
         )
@@ -675,50 +979,49 @@ class MainWindow(QMainWindow):
                 lambda: self.plugin_manager.process_completed(task, segments)
             )
             runnable.signals.finished.connect(
-                lambda: self.table_widget.refresh_row(task.uid)
+                lambda: self._refresh_task_status(task.uid)
             )
-            # Plugin hook errors are caught inside the plugin manager, so an
-            # error here means the result could not be saved
             runnable.signals.error.connect(
                 lambda e: self.on_task_save_failed(task, e)
             )
             QThreadPool.globalInstance().start(runnable)
         elif self.plugin_manager.has_enabled_post_hooks():
             self.plugin_manager.process_completed(task, segments)
-            self.table_widget.refresh_row(task.uid)
+            self._refresh_task_status(task.uid)
         else:
-            self.transcription_service.update_transcription_as_completed(task.uid, segments)
-            self.table_widget.refresh_row(task.uid)
+            self.transcription_service.update_transcription_as_completed(
+                task.uid, segments
+            )
+            self._refresh_task_status(task.uid)
+
+    def _refresh_task_status(self, task_id: UUID) -> None:
+        self.table_widget.refresh_row(task_id)
+        self.jobs_page.refresh_filters()
+        self._refresh_sidebar_processing_notice()
 
     def on_task_save_failed(self, task: FileTranscriptionTask, error: str):
-        # The save rolled back, so mark the task failed instead of leaving it
-        # in progress forever
         logging.error(f"Failed to save result of task {task.uid}: {error}")
-        # Plugins run in the background, the task may have been canceled meanwhile
         if self.transcription_service.is_transcription_deleted_or_canceled(task.uid):
             return
         self.transcription_service.update_transcription_as_failed(task.uid, error)
-        self.table_widget.refresh_row(task.uid)
+        self._refresh_task_status(task.uid)
 
     def quit_if_all_tasks_done(self, task: FileTranscriptionTask):
         if not self.quit_on_complete:
             return
-
         self.pending_quit_task_uids.discard(task.uid)
         if len(self.pending_quit_task_uids) > 0:
             return
-
         self.system_tray.quit()
 
     def delete_metadata_if_transcription_deleted(self, task: FileTranscriptionTask):
-        # The transcriber may save metadata after the transcription was deleted
         if self.transcription_service.is_transcription_deleted(task.uid):
             self.transcription_service.delete_transcription_metadata(task.uid)
 
     def on_task_error(self, task: FileTranscriptionTask, error: str):
         if not self.transcription_service.is_transcription_deleted_or_canceled(task.uid):
             self.transcription_service.update_transcription_as_failed(task.uid, error)
-            self.table_widget.refresh_row(task.uid)
+            self._refresh_task_status(task.uid)
         else:
             self.delete_metadata_if_transcription_deleted(task)
 
@@ -729,10 +1032,19 @@ class MainWindow(QMainWindow):
         self.toolbar.reset_shortcuts()
 
     def resizeEvent(self, event):
+        super().resizeEvent(event)
+        if hasattr(self, "dialog_overlay") and self.dialog_overlay.isVisible():
+            self.dialog_overlay.follow_parent_geometry()
         self.save_geometry()
+
+    def moveEvent(self, event):
+        super().moveEvent(event)
+        if hasattr(self, "dialog_overlay") and self.dialog_overlay.isVisible():
+            self.dialog_overlay.follow_parent_geometry()
 
     def closeEvent(self, event: QtGui.QCloseEvent) -> None:
         self._quitting = True
+        self.dialog_overlay.clear()
         self.system_tray.shutdown()
         self.save_geometry()
         self.settings.settings.sync()
@@ -762,29 +1074,32 @@ class MainWindow(QMainWindow):
 
         if self.transcriber_thread.isRunning():
             if not self.transcriber_thread.wait(10000):
-                logging.warning("Transcriber thread did not finish within 10s timeout, terminating")
+                logging.warning(
+                    "Transcriber thread did not finish within 10s timeout, terminating"
+                )
                 self.transcriber_thread.terminate()
                 if not self.transcriber_thread.wait(2000):
                     logging.error("Transcriber thread could not be terminated")
 
-        # Several viewers can be open at once, close them all. Delete them right
-        # away as the app may exit before their deferred deletion runs, and
-        # PyQt's cleanup at interpreter exit segfaults on their media players.
-        for viewer in self.findChildren(TranscriptionViewerWidget):
-            viewer.close()
-            sip.delete(viewer)
+        for viewer in list(self._open_viewers) + self.findChildren(
+            TranscriptionViewerWidget
+        ):
+            if not sip.isdeleted(viewer):
+                viewer.close()
+                sip.delete(viewer)
+        self._open_viewers.clear()
         self.transcription_viewer_widget = None
 
         try:
             from buzz.widgets.application import Application
+
             app = Application.instance()
-            if app and hasattr(app, 'close_database'):
+            if app and hasattr(app, "close_database"):
                 app.close_database()
         except Exception as e:
             logging.warning(f"Error closing database: {e}")
 
         logging.debug("MainWindow closeEvent completed")
-
         super().closeEvent(event)
 
     def save_geometry(self):
@@ -798,49 +1113,37 @@ class MainWindow(QMainWindow):
         if geometry is not None:
             self.restoreGeometry(geometry)
         else:
-            self.setBaseSize(1240, 600)
-            self.resize(1240, 600)
+            self.setBaseSize(1280, 800)
+            self.resize(1280, 800)
         self.settings.end_group()
 
     def _init_update_checker(self):
-        """Initializes and runs the update checker."""
         self.update_checker = UpdateChecker(settings=self.settings, parent=self)
         self.update_checker.update_available.connect(self._on_update_available)
-
-        # Allow disabling the automatic startup update check (e.g. in tests).
-        # An in-flight QNetworkAccessManager request interferes with
-        # ``multiprocessing`` spawn on Windows and crashes child transcription
-        # processes; tests should also never depend on network availability.
         if os.getenv("BUZZ_DISABLE_UPDATE_CHECK"):
-            logging.debug("Startup update check disabled via BUZZ_DISABLE_UPDATE_CHECK")
+            logging.debug(
+                "Startup update check disabled via BUZZ_DISABLE_UPDATE_CHECK"
+            )
             return
-
-        # Check for updates on startup
         self.update_checker.check_for_updates()
 
     def _on_update_available(self, update_info: UpdateInfo):
-        """Called when an update is available."""
         self._update_info = update_info
         self.toolbar.set_update_available(True)
+        self.sidebar.update_action.setVisible(True)
 
     def _maybe_show_cuda_prompt(self):
-        """On first launch (Windows/Linux), offer CUDA installation if an NVIDIA GPU is present."""
         from buzz import cuda_manager
-        is_nvidia_gpu_present = cuda_manager.is_nvidia_gpu_present()
 
+        is_nvidia_gpu_present = cuda_manager.is_nvidia_gpu_present()
         logging.debug(f"Nvidia GPU detected: {is_nvidia_gpu_present}")
 
         if not is_nvidia_gpu_present:
             return
         if not cuda_manager.should_offer_cuda_prompt():
             return
-        # Checked before is_cuda_torch_installed(), which imports torch and would
-        # otherwise add about a second to every launch after the first.
         if self.settings.value(Settings.Key.CUDA_PROMPT_SHOWN, False):
             return
-        # The packaged builds all ship CPU-only torch, so this only ever fires
-        # for a pip or source install where the user set up CUDA themselves.
-        # Offering them a second, shadowing torch would be worse than useless.
         if cuda_manager.is_cuda_torch_installed():
             logging.debug("CUDA torch already available; not offering the install")
             return
@@ -855,21 +1158,13 @@ class MainWindow(QMainWindow):
             dialog.raise_()
             dialog.activateWindow()
 
-        # Owned by the window, so the timer is destroyed with it. A bare
-        # QTimer.singleShot would still fire after the window was deleted,
-        # e.g. when it closes within 500 ms.
         timer = QTimer(self)
         timer.setSingleShot(True)
         timer.timeout.connect(_show)
         timer.start(500)
 
     def on_update_action_triggered(self):
-        """Called when user clicks the update action in toolbar."""
         if self._update_info is None:
             return
-
-        dialog = UpdateDialog(
-            update_info=self._update_info,
-            parent=self
-        )
+        dialog = UpdateDialog(update_info=self._update_info, parent=self)
         dialog.exec()

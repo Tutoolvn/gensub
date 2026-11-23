@@ -1,4 +1,5 @@
 from datetime import timedelta
+from threading import Event, get_ident
 from typing import List
 from unittest.mock import Mock, patch, MagicMock
 from uuid import UUID, uuid4
@@ -12,9 +13,11 @@ from PyQt6.QtWidgets import QApplication, QMenu
 from buzz import metadata_cache
 from buzz.db.db import _setup_db
 from buzz.locale import _
+from buzz.widgets.jobs_page_widget import JobsPageWidget
 from buzz.widgets.transcription_tasks_table_widget import (
     TranscriptionTasksTableWidget,
     TranscriptionTasksTableHeaderView,
+    MediaDurationProbe,
     format_record_status_text,
     Column,
     column_definitions,
@@ -133,6 +136,96 @@ def widget(qtbot, db):
     w.model().select()
     assert w.model().rowCount() == 2
     return w
+
+
+def test_jobs_filter_fetches_renamed_files_from_later_sqlite_pages(widget, db, qtbot):
+    query = QSqlQuery(db)
+    assert query.exec(
+        "WITH RECURSIVE history(n) AS (VALUES(1) UNION ALL SELECT n + 1 FROM history WHERE n < 600) "
+        "INSERT INTO transcription (id, file, status, time_queued, task, model_type, name) "
+        "SELECT printf('old-%d', n), '/archive/original-' || n || '.wav', 'completed', "
+        "datetime('2000-01-02', printf('-%d seconds', n)), "
+        "'transcribe', 'Whisper', printf('Renamed %d', n) FROM history"
+    ), query.lastError().text()
+    model = widget.model()
+    model.select()
+    assert model.canFetchMore()
+    assert model.rowCount() < 602
+    assert all(model.record(row).value("id") != "old-600" for row in range(model.rowCount()))
+
+    page = JobsPageWidget(widget)
+    qtbot.addWidget(page)
+    assert model.rowCount() == 602
+    assert page.filter_buttons["done"]._count == 600
+    target_row = next(
+        row for row in range(model.rowCount()) if model.record(row).value("id") == "old-600"
+    )
+    page.set_filter("done")
+    for title in ("original-600.wav", "renamed 600"):
+        page.search_box.setText(title)
+        assert not widget.isRowHidden(target_row)
+        assert sum(not widget.isRowHidden(row) for row in range(model.rowCount())) == 1
+
+
+def test_duration_cell_waits_for_probe_off_the_gui_thread(widget, qtbot, monkeypatch):
+    started, release = Event(), Event()
+    worker_threads = []
+
+    def probe(file_path):
+        assert file_path == "/a/b/c.mp3"
+        worker_threads.append(get_ident())
+        started.set()
+        release.wait(2)
+        return 90_000
+
+    monkeypatch.setattr("buzz.widgets.transcription_tasks_table_widget.probe_media_duration_ms", probe)
+    model = widget.model()
+    row = next(row for row in range(model.rowCount()) if model.record(row).value("id") == "1")
+    cell = model.index(row, Column.TIME_STARTED.value)
+    try:
+        assert widget.duration_text_for_cell(cell) == "—"
+        qtbot.waitUntil(started.is_set)
+        assert worker_threads[0] != get_ident()
+        assert widget.duration_text_for_cell(cell) == "—"
+    finally:
+        release.set()
+    with patch.object(widget, "update", wraps=widget.update) as update:
+        qtbot.waitUntil(lambda: widget.duration_text_for_cell(cell) == "01:30")
+        update.assert_called_once_with(cell)
+    assert len(worker_threads) == 1
+
+
+def test_duration_cell_reads_segment_end_time_off_the_gui_thread(widget, db, qtbot, monkeypatch):
+    query = QSqlQuery(db)
+    assert query.exec(
+        "INSERT INTO transcription_segment (transcription_id, start_time, end_time, text) "
+        "VALUES ('1', 0, 126000, 'First'), ('1', 0, 35000, 'Second'), ('2', 0, 490000, 'Other')"
+    ), query.lastError().text()
+    started, release = Event(), Event()
+    worker_threads = []
+    read_duration = MediaDurationProbe._duration_from_segments
+
+    def read(probe):
+        worker_threads.append(get_ident())
+        started.set()
+        release.wait(2)
+        return read_duration(probe)
+
+    monkeypatch.setattr(MediaDurationProbe, "_duration_from_segments", read)
+    model = widget.model()
+    row = next(row for row in range(model.rowCount()) if model.record(row).value("id") == "1")
+    cell = model.index(row, Column.TIME_STARTED.value)
+    try:
+        assert widget.duration_text_for_cell(cell) == "—"
+        qtbot.waitUntil(started.is_set)
+        assert len(worker_threads) == 1
+        assert worker_threads[0] != get_ident()
+        assert widget.duration_text_for_cell(cell) == "—"
+    finally:
+        release.set()
+    with patch.object(widget, "update", wraps=widget.update) as update:
+        qtbot.waitUntil(lambda: widget.duration_text_for_cell(cell) == "02:06")
+        update.assert_called_once_with(cell)
 
 
 class TestTranscriptionTasksTableWidget:
@@ -311,22 +404,32 @@ class TestTranscriptionTasksTableWidget:
         assert text == ""
 
     def test_column_visibility_management(self, widget):
+        model_col = Column.MODEL_TYPE.value
         notes = Column.NOTES.value
-        assert not widget.isColumnHidden(notes)
+        assert not widget.isColumnHidden(model_col)
+        assert widget.isColumnHidden(notes)
         index = widget.model().index(0, notes)
         assert widget.model().data(index) == "URL-based transcription"
         widget.reload_column_order_from_settings()
-        assert not widget.isColumnHidden(notes)
-
-        widget.horizontalHeader().on_column_checked(notes, False)
+        assert not widget.isColumnHidden(model_col)
         assert widget.isColumnHidden(notes)
+
+        widget.horizontalHeader().on_column_checked(model_col, False)
+        widget.horizontalHeader().on_column_checked(notes, True)
+        assert widget.isColumnHidden(model_col)
+        assert not widget.isColumnHidden(notes)
         new_widget = TranscriptionTasksTableWidget()
-        assert new_widget.isColumnHidden(notes)
-        new_widget.reload_column_order_from_settings()
-        assert new_widget.isColumnHidden(notes)
-        new_widget.reset_column_order()
+        assert new_widget.isColumnHidden(model_col)
         assert not new_widget.isColumnHidden(notes)
-        assert not TranscriptionTasksTableWidget().isColumnHidden(notes)
+        new_widget.reload_column_order_from_settings()
+        assert new_widget.isColumnHidden(model_col)
+        assert not new_widget.isColumnHidden(notes)
+        new_widget.reset_column_order()
+        assert not new_widget.isColumnHidden(model_col)
+        assert new_widget.isColumnHidden(notes)
+        reopened = TranscriptionTasksTableWidget()
+        assert not reopened.isColumnHidden(model_col)
+        assert reopened.isColumnHidden(notes)
 
     def test_default_columns_fit_viewport(self, widget, qtbot):
         widget.resize(1280, 800)
@@ -334,6 +437,8 @@ class TestTranscriptionTasksTableWidget:
         header = widget.horizontalHeader()
         assert header.length() <= widget.viewport().width()
         for definition in column_definitions:
+            if not definition.default_visible:
+                continue
             index = definition.column.value
             assert widget.columnWidth(index) >= header.fontMetrics().horizontalAdvance(definition.header) + 20
 
@@ -343,9 +448,22 @@ class TestTranscriptionTasksTableWidget:
 
         widget.resize(360, 800)
         qtbot.waitUntil(lambda: widget.horizontalScrollBar().maximum() > 0)
-        notes = widget.model().index(0, Column.NOTES.value)
-        widget.scrollTo(notes)
-        assert widget.viewport().rect().contains(widget.visualRect(notes))
+        actions = widget.model().index(0, Column.OUTPUT_FOLDER.value)
+        widget.scrollTo(actions)
+        assert widget.viewport().rect().contains(widget.visualRect(actions))
+
+    def test_filter_clears_selection_only_on_hidden_rows(self, widget):
+        widget.selectAll()
+        assert len(widget.selected_transcriptions()) == 2
+
+        shown, counts = widget.apply_view_filter(query="test audio")
+
+        assert shown == 1
+        assert counts["all"] == 2
+        assert [item.name for item in widget.selected_transcriptions()] == ["Test Audio File"]
+
+        widget.apply_view_filter(query="")
+        assert len(widget.selected_transcriptions()) == 1
 
     def test_column_width_management(self, widget):
         """Test column width save/load functionality"""
@@ -370,6 +488,8 @@ class TestTranscriptionTasksTableWidget:
         qtbot.waitUntil(lambda: widget.columnWidth(status) > old_width)
         assert (widget.width(), widget.height()) == (1280, 800)
         for definition in column_definitions:
+            if widget.isColumnHidden(definition.column.value):
+                continue
             minimum = header.fontMetrics().horizontalAdvance(definition.header) + 24
             assert widget.columnWidth(definition.column.value) >= minimum
 

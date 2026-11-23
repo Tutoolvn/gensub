@@ -10,13 +10,13 @@ from unittest.mock import call, patch, Mock
 import pytest
 from PyQt6 import sip
 from PyQt6.QtCore import QSize, Qt, QMimeData, QUrl, QPointF
-from PyQt6.QtGui import QFont, QKeyEvent, QAction, QDropEvent, QDragEnterEvent
+from PyQt6.QtGui import QFont, QKeyEvent, QKeySequence, QAction, QDropEvent, QDragEnterEvent, QShortcut
 from PyQt6.QtWidgets import (
     QApplication,
     QMessageBox,
-    QPushButton,
     QToolBar,
     QMenuBar,
+    QMenu,
     QTableView,
 )
 from pytestqt.qtbot import QtBot
@@ -35,12 +35,14 @@ from buzz.transcriber.transcriber import (
     Task,
     TranscriptionOptions,
 )
+from buzz.update_checker import UpdateInfo
 from buzz.widgets.main_window import MainWindow
 from buzz.widgets.preferences_dialog.models.file_transcription_preferences import FileTranscriptionPreferences
 from buzz.widgets.transcriber.file_transcriber_widget import FileTranscriberWidget
 from buzz.widgets.transcriber.speaker_identification_options_widget import (
     SpeakerIdentificationOptions,
 )
+from buzz.widgets.transcriber.transcription_options_group_box import TranscriptionOptionsGroupBox
 from buzz.widgets.transcription_tasks_table_widget import Column
 
 mock_transcriptions: List[Transcription] = [
@@ -75,10 +77,150 @@ def restore_file_transcriber_preferences():
 
 
 class TestMainWindow:
+    @pytest.mark.parametrize("transcription_dao", [mock_transcriptions], indirect=True)
+    def test_close_shortcut_closes_modal_then_embedded_viewer(
+        self, qtbot, qapp, transcription_service
+    ):
+        window = MainWindow(transcription_service)
+        qtbot.addWidget(window)
+        window.show()
+        window.activateWindow()
+        viewer = self._open_completed_transcription_viewer(window)
+        window_action = QShortcut("Ctrl+J", window)
+        activated = Mock()
+        window_action.activated.connect(activated)
+
+        form = window.open_file_transcriber_widget(url="https://example.test/audio", duration_ms=800)
+        overlay = window.dialog_overlay
+        qtbot.waitUntil(lambda: qapp.activeWindow() is overlay)
+        assert qapp.activeModalWidget() is overlay
+        assert overlay.parentWidget() is window
+        qtbot.keyClick(form, Qt.Key.Key_J, Qt.KeyboardModifier.ControlModifier)
+        activated.assert_not_called()
+        qtbot.keySequence(form, QKeySequence(QKeySequence.StandardKey.Close))
+        qtbot.waitUntil(lambda: not overlay.isVisible())
+        assert window.isVisible() and viewer.isVisible()
+
+        window.activateWindow()
+        qtbot.waitUntil(lambda: qapp.activeWindow() is window)
+        qtbot.keyClick(viewer, Qt.Key.Key_J, Qt.KeyboardModifier.ControlModifier)
+        activated.assert_called_once()
+        qtbot.keySequence(viewer, QKeySequence(QKeySequence.StandardKey.Close))
+        qtbot.waitUntil(lambda: window.transcription_viewer_widget is None)
+        assert window.isVisible()
+        assert window.stacked_widget.currentWidget() is window.jobs_page
+        window.close()
+
+    def test_sidebar_menu_exposes_help_and_available_update(
+        self, qtbot, transcription_service, monkeypatch
+    ):
+        window = MainWindow(transcription_service)
+        qtbot.addWidget(window)
+        visible_actions = {}
+
+        def inspect_menu(menu, _position):
+            visible_actions.clear()
+            visible_actions.update(
+                (action.text(), action) for action in menu.actions() if action.isVisible()
+            )
+
+        monkeypatch.setattr(QMenu, "exec", inspect_menu)
+        menu_event = Mock(globalPos=Mock(return_value=window.pos()))
+        window.sidebar.contextMenuEvent(menu_event)
+        assert _("Help") in visible_actions
+        assert _("View update") not in visible_actions
+        with patch("buzz.widgets.menu_bar.webbrowser.open") as open_url:
+            visible_actions[_("Help")].trigger()
+            open_url.assert_called_once_with("https://chidiwilliams.github.io/buzz/docs")
+
+        update = UpdateInfo("99.0", "", [])
+        window.update_checker.update_available.emit(update)
+        window.sidebar.contextMenuEvent(menu_event)
+        with patch("buzz.widgets.main_window.UpdateDialog") as update_dialog:
+            visible_actions[_("View update")].trigger()
+            update_dialog.assert_called_once_with(update_info=update, parent=window)
+            update_dialog.return_value.exec.assert_called_once()
+        window.close()
+
+    @pytest.mark.parametrize("finish_last", ["error", "stop"])
+    def test_transcription_api_notice_tracks_queued_and_running_jobs(
+        self, qtbot, transcription_service, monkeypatch, finish_last
+    ):
+        monkeypatch.delenv("OPENAI_BASE_URL", raising=False)
+        window = MainWindow(transcription_service)
+        qtbot.addWidget(window)
+        local_notice = _("Your files stay on this computer.")
+        assert window.sidebar.privacy_body.text() == local_notice
+        window.show()
+        form = window.open_file_transcriber_widget(url="https://example.test/audio", duration_ms=800)
+        group = form.findChild(TranscriptionOptionsGroupBox)
+        options = group.model_type_combo_box
+        options.setCurrentIndex(options.findText(ModelType.OPEN_AI_WHISPER_API.value))
+        assert "api.openai.com" in form.privacy_label.text()
+        with patch.dict(os.environ, {"OPENAI_BASE_URL": "https://api.example.test/v1"}):
+            form.reset_transcriber_controls()
+            assert "api.example.test" in form.privacy_label.text()
+            assert window.sidebar.privacy_body.text() == local_notice
+            window.settings.set_value(
+                Settings.Key.CUSTOM_OPENAI_BASE_URL, "https://asr.example.test:8443/v1"
+            )
+            try:
+                form.reset_transcriber_controls()
+                api_notice = form.privacy_label.text()
+                assert "asr.example.test:8443" in api_notice
+                # The sidebar cannot know which server a running task started with.
+                api_notice = _("Audio will be sent to the configured API server.")
+                task = FileTranscriptionTask(
+                    transcription_options=form.transcription_options,
+                    file_transcription_options=FileTranscriptionOptions(),
+                    model_path="",
+                    file_path="one.wav",
+                )
+                queued_task = FileTranscriptionTask(
+                    transcription_options=form.transcription_options,
+                    file_transcription_options=FileTranscriptionOptions(),
+                    model_path="",
+                    file_path="two.wav",
+                )
+                with patch.object(window.transcriber_worker, "add_task"):
+                    window.add_task(task)
+                    window.add_task(queued_task)
+                assert window.sidebar.privacy_body.text() == api_notice
+                window.on_task_started(task)
+                form.close()
+
+                next_form = window.open_file_transcriber_widget(file_paths=["next.wav"], duration_ms=800)
+                next_options = next_form.findChild(TranscriptionOptionsGroupBox).model_type_combo_box
+                next_options.setCurrentIndex(next_options.findText(ModelType.FASTER_WHISPER.value))
+                assert next_form.privacy_label.text() == _("Files will be processed on this device.")
+                assert window.sidebar.privacy_body.text() == api_notice
+                next_form.close()
+
+                window.on_task_completed(task, [])
+                assert window.sidebar.privacy_body.text() == api_notice
+                if finish_last == "stop":
+                    table = window.table_widget
+                    model = table.model()
+                    row = next(
+                        row for row in range(model.rowCount())
+                        if model.record(row).value("id") == str(queued_task.uid)
+                    )
+                    table.selectRow(row)
+                    with patch.object(window.transcriber_worker, "cancel_task") as cancel:
+                        window.on_stop_transcription_action_triggered()
+                    cancel.assert_called_once_with(queued_task.uid)
+                    assert transcription_service.get_transcription(queued_task.uid).status == "canceled"
+                else:
+                    window.on_task_error(queued_task, "Test failure")
+                assert window.sidebar.privacy_body.text() == local_notice
+            finally:
+                window.settings.settings.remove(Settings.Key.CUSTOM_OPENAI_BASE_URL.value)
+        window.close()
+
     def test_should_set_window_title_and_icon(self, qtbot, transcription_service):
         window = MainWindow(transcription_service)
         qtbot.add_widget(window)
-        assert window.windowTitle() == "Buzz"
+        assert window.windowTitle() == "Gen✓Sub"
         assert window.windowIcon().pixmap(QSize(64, 64)).isNull() is False
         window.close()
 
@@ -94,7 +236,7 @@ class TestMainWindow:
         transcription_service.transcription_dao.insert(transcription)
         window.table_widget.refresh_all()
 
-        assert window.stacked_widget.currentWidget() == window.table_widget
+        assert window.stacked_widget.currentWidget() == window.jobs_page
 
         window.table_widget.model().removeRow(0)
         window.table_widget.model().submitAll()
@@ -421,8 +563,7 @@ class TestMainWindow:
         file_transcriber_widget: FileTranscriberWidget = window.findChild(
             FileTranscriberWidget
         )
-        run_button: QPushButton = file_transcriber_widget.findChild(QPushButton)
-        run_button.click()
+        file_transcriber_widget.run_button.click()
 
         table_widget = self._get_tasks_table(window)
         qtbot.wait_until(
@@ -678,6 +819,29 @@ class TestMainWindow:
             canceled.args[0] for canceled in cancel_task.call_args_list
         } == active_ids
         assert table_widget.model().rowCount() == 0
+        window.close()
+
+    @pytest.mark.parametrize(
+        "transcription_dao",
+        [[Transcription(status="queued"), Transcription(status="completed")]],
+        indirect=True,
+    )
+    def test_context_menu_cancels_only_active_rows_in_mixed_selection(
+        self, qtbot, transcription_dao, transcription_segment_dao
+    ):
+        service = TranscriptionService(transcription_dao, transcription_segment_dao)
+        window = MainWindow(service)
+        qtbot.add_widget(window)
+        table = self._get_tasks_table(window)
+        table.selectAll()
+        ids = {row.status: row.id_as_uuid for row in table.selected_transcriptions()}
+
+        with patch.object(window.transcriber_worker, "cancel_task") as cancel_task:
+            table.stop_requested.emit()
+
+        cancel_task.assert_called_once_with(ids["queued"])
+        assert service.get_transcription(ids["queued"]).status == "canceled"
+        assert service.get_transcription(ids["completed"]).status == "completed"
         window.close()
 
     @pytest.mark.parametrize(
@@ -1432,8 +1596,7 @@ class TestMainWindow:
         file_transcriber_widget: FileTranscriberWidget = window.findChild(
             FileTranscriberWidget
         )
-        run_button: QPushButton = file_transcriber_widget.findChild(QPushButton)
-        run_button.click()
+        file_transcriber_widget.run_button.click()
 
     @staticmethod
     def _get_assert_task_status_callback(
