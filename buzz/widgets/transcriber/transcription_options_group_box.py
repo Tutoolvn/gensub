@@ -36,8 +36,10 @@ class TranscriptionOptionsGroupBox(QGroupBox):
         model_types: Optional[List[ModelType]] = None,
         parent: Optional[QWidget] = None,
         show_recording_settings: bool = False,
+        compact_file_mode: bool = False,
     ):
         super().__init__(title="", parent=parent)
+        self.compact_file_mode = compact_file_mode
         self.settings = Settings()
         self.ui_locale = self.settings.value(Settings.Key.UI_LOCALE, QLocale().name())
         self.transcription_options = default_transcription_options
@@ -103,8 +105,6 @@ class TranscriptionOptionsGroupBox(QGroupBox):
         self.advanced_settings_button = AdvancedSettingsButton(self)
         self.advanced_settings_button.clicked.connect(self.open_advanced_settings)
 
-        self.form_layout.addRow(_("Model:"), self.model_type_combo_box)
-
         if platform.system() == "Darwin" and platform.machine() == "arm64":
             self.whisper_model_size_layout = QHBoxLayout()
             self.whisper_model_size_layout.setContentsMargins(0, 0, 0, 0)
@@ -117,23 +117,47 @@ class TranscriptionOptionsGroupBox(QGroupBox):
             self.load_note_tooltip_icon.setToolTip(
                 _("First time use of a model may take up to several minutest to load."))
             self.whisper_model_size_layout.addWidget(self.load_note_tooltip_icon)
-
-            self.form_layout.addRow("", self.whisper_model_size_layout)
         else:
             self.load_note_tooltip_icon = None
             self.whisper_model_size_layout = None
-            self.form_layout.addRow("", self.whisper_model_size_combo_box)
 
-        self.form_layout.addRow("", self.hugging_face_search_line_edit)
-        self.form_layout.addRow(_("Api Key:"), self.openai_access_token_edit)
-        self.form_layout.addRow(_("Task:"), self.tasks_combo_box)
-        self.form_layout.addRow(_("Language:"), self.languages_combo_box)
-        self.form_layout.addRow(_("Language:"), self.mms_language_line_edit)
+        if self.compact_file_mode:
+            # Primary rows for beginner-friendly file transcription
+            self.form_layout.addRow(_("Task:"), self.tasks_combo_box)
+            self.form_layout.addRow(_("Language:"), self.languages_combo_box)
+            self.form_layout.addRow(_("Language:"), self.mms_language_line_edit)
+
+            # Advanced rows placed in container widget
+            self.advanced_container = QWidget(self)
+            self.advanced_layout = QFormLayout(self.advanced_container)
+            self.advanced_layout.setContentsMargins(0, 4, 0, 0)
+
+            self.advanced_layout.addRow(_("Model:"), self.model_type_combo_box)
+            if self.whisper_model_size_layout is not None:
+                self.advanced_layout.addRow("", self.whisper_model_size_layout)
+            else:
+                self.advanced_layout.addRow("", self.whisper_model_size_combo_box)
+            self.advanced_layout.addRow("", self.hugging_face_search_line_edit)
+            self.advanced_layout.addRow(_("Api Key:"), self.openai_access_token_edit)
+            self.advanced_layout.addRow("", self.advanced_settings_button)
+        else:
+            self.advanced_container = None
+            self.advanced_layout = None
+
+            self.form_layout.addRow(_("Model:"), self.model_type_combo_box)
+            if self.whisper_model_size_layout is not None:
+                self.form_layout.addRow("", self.whisper_model_size_layout)
+            else:
+                self.form_layout.addRow("", self.whisper_model_size_combo_box)
+
+            self.form_layout.addRow("", self.hugging_face_search_line_edit)
+            self.form_layout.addRow(_("Api Key:"), self.openai_access_token_edit)
+            self.form_layout.addRow(_("Task:"), self.tasks_combo_box)
+            self.form_layout.addRow(_("Language:"), self.languages_combo_box)
+            self.form_layout.addRow(_("Language:"), self.mms_language_line_edit)
+            self.form_layout.addRow("", self.advanced_settings_button)
 
         self.reset_visible_rows(initial=True)
-
-        self.form_layout.addRow("", self.advanced_settings_button)
-
         self.setLayout(self.form_layout)
 
     def on_openai_access_token_edit_changed(self, access_token: str):
@@ -189,7 +213,9 @@ class TranscriptionOptionsGroupBox(QGroupBox):
                 model.hugging_face_model_id = self.settings.load_custom_model_id(model)
             self.hugging_face_search_line_edit.setText(model.hugging_face_model_id)
 
-        self.form_layout.setRowVisible(
+        target_layout = self.advanced_layout if self.compact_file_mode else self.form_layout
+
+        target_layout.setRowVisible(
             self.hugging_face_search_line_edit,
             (model_type == ModelType.HUGGING_FACE)
             or (model_type == ModelType.FASTER_WHISPER
@@ -198,21 +224,21 @@ class TranscriptionOptionsGroupBox(QGroupBox):
 
         self._populate_whisper_model_size_combo_box()
 
-        self.form_layout.setRowVisible(
+        target_layout.setRowVisible(
             self.whisper_model_size_combo_box,
             (model_type == ModelType.WHISPER)
             or (model_type == ModelType.WHISPER_CPP)
             or (model_type == ModelType.FASTER_WHISPER),
         )
         if self.whisper_model_size_layout is not None:
-            self.form_layout.setRowVisible(
+            target_layout.setRowVisible(
                 self.whisper_model_size_layout,
                 (model_type == ModelType.WHISPER)
                 or (model_type == ModelType.WHISPER_CPP)
                 or (model_type == ModelType.FASTER_WHISPER),
             )
 
-        self.form_layout.setRowVisible(
+        target_layout.setRowVisible(
             self.openai_access_token_edit, model_type == ModelType.OPEN_AI_WHISPER_API
         )
 
@@ -264,7 +290,7 @@ class TranscriptionOptionsGroupBox(QGroupBox):
 
         if model_type == ModelType.FASTER_WHISPER:
             combo.addItem(
-                WhisperModelSize.CUSTOM.value.title(), (WhisperModelSize.CUSTOM, None)
+                _("Custom"), (WhisperModelSize.CUSTOM, None)
             )
         elif model_type == ModelType.WHISPER_CPP:
             for model in get_custom_models(model_root_dir):

@@ -50,7 +50,7 @@ class TestShortcutsEditorWidget:
             (_("Increase Segment Start Time"), "Ctrl+Right"),
             (_("Decrease Segment End Time"), "Ctrl+Shift+Left"),
             (_("Increase Segment End Time"), "Ctrl+Shift+Right"),
-            (_("Clear History"), "Ctrl+S"),
+            (_("Delete selected items"), "Ctrl+S"),
             (_("Cancel Transcription"), "Ctrl+X"),
         )
 

@@ -27,7 +27,11 @@ class ShortcutsEditorPreferencesWidget(QWidget):
             sequence_edit.keySequenceChanged.connect(
                 self.get_key_sequence_changed(shortcut)
             )
-            self.layout.addRow(shortcut.description, sequence_edit)
+            description = (
+                _("Delete selected items") if shortcut == Shortcut.CLEAR_HISTORY
+                else shortcut.description
+            )
+            self.layout.addRow(description, sequence_edit)
 
         reset_to_defaults_button = QPushButton(_("Reset to Defaults"), self)
         reset_to_defaults_button.setDefault(False)

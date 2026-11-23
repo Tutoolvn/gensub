@@ -34,6 +34,7 @@ class MainWindowToolbar(ToolBar):
         self.shortcuts = shortcuts
 
         self.record_action = Action(Icon(RECORD_ICON_PATH, self), _("Record"), self)
+        self.record_action.setToolTip(_("Record audio from microphone"))
         self.record_action.triggered.connect(self.on_record_action_triggered)
 
         # Note: Changes to "New File Transcription" need to be reflected
@@ -41,6 +42,7 @@ class MainWindowToolbar(ToolBar):
         self.new_transcription_action = Action(
             Icon(ADD_ICON_PATH, self), _("New File Transcription"), self
         )
+        self.new_transcription_action.setToolTip(_("Transcribe audio or video file"))
         self.new_transcription_action_triggered = (
             self.new_transcription_action.triggered
         )
@@ -48,6 +50,7 @@ class MainWindowToolbar(ToolBar):
         self.new_url_transcription_action = Action(
             Icon(URL_ICON_PATH, self), _("New URL Transcription"), self
         )
+        self.new_url_transcription_action.setToolTip(_("Transcribe from audio URL"))
         self.new_url_transcription_action_triggered = (
             self.new_url_transcription_action.triggered
         )
@@ -55,24 +58,28 @@ class MainWindowToolbar(ToolBar):
         self.open_transcript_action = Action(
             Icon(EXPAND_ICON_PATH, self), _("Open Transcript"), self
         )
+        self.open_transcript_action.setToolTip(_("Open and view transcript"))
         self.open_transcript_action_triggered = self.open_transcript_action.triggered
         self.open_transcript_action.setDisabled(True)
 
         self.stop_transcription_action = Action(
             Icon(CANCEL_ICON_PATH, self), _("Cancel Transcription"), self
         )
+        self.stop_transcription_action.setToolTip(_("Cancel tasks in progress or queued"))
         self.stop_transcription_action_triggered = (
             self.stop_transcription_action.triggered
         )
         self.stop_transcription_action.setDisabled(True)
 
         self.clear_history_action = Action(
-            Icon(TRASH_ICON_PATH, self), _("Clear History"), self
+            Icon(TRASH_ICON_PATH, self), _("Delete selected items"), self
         )
+        self.clear_history_action.setToolTip(_("Delete selected items"))
 
         self.update_action = Action(
             Icon(UPDATE_ICON_PATH, self), _("Update Available"), self
         )
+        self.update_action.setToolTip(_("View update"))
         self.update_action_triggered = self.update_action.triggered
         self.update_action.setVisible(False)
 
@@ -97,7 +104,7 @@ class MainWindowToolbar(ToolBar):
         self.addAction(self.update_action)
 
         self.setMovable(False)
-        self.setToolButtonStyle(Qt.ToolButtonStyle.ToolButtonIconOnly)
+        self.setToolButtonStyle(Qt.ToolButtonStyle.ToolButtonTextBesideIcon)
 
     def reset_shortcuts(self):
         self.record_action.setShortcut(

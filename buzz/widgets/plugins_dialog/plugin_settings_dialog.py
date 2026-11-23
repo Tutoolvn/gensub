@@ -13,6 +13,7 @@ from PyQt6.QtWidgets import (
 
 from buzz.locale import _
 from buzz.plugins.base import ConfigFieldType
+from buzz.plugins.loader import BUNDLED_PLUGIN_IDS
 from buzz.widgets.line_edit import LineEdit
 from buzz.widgets.password_line_edit import PasswordLineEdit
 
@@ -41,10 +42,11 @@ class PluginSettingsDialog(QDialog):
             layout.addWidget(QLabel(_("Plugin not available.")))
             return
 
-        self.setWindowTitle(self.plugin.metadata.name)
+        translate = _ if plugin_id in BUNDLED_PLUGIN_IDS else str
+        self.setWindowTitle(translate(self.plugin.metadata.name))
 
         if self.plugin.metadata.description:
-            description = QLabel(self.plugin.metadata.description)
+            description = QLabel(translate(self.plugin.metadata.description))
             description.setWordWrap(True)
             layout.addWidget(description)
 
@@ -53,14 +55,16 @@ class PluginSettingsDialog(QDialog):
 
         for field in self.plugin.metadata.config_fields:
             value = values.get(field.key, field.default)
-            editor = self._create_editor(field, value)
+            placeholder = translate(field.placeholder) if field.placeholder else ""
+            editor = self._create_editor(field, value, placeholder)
             self._editors[field.key] = (field, editor)
-            label = QLabel(field.label or field.key)
+            label = QLabel(translate(field.label) if field.label else field.key)
             # Show the field's description as a tooltip on both the label and
             # the input, since it is the only place the description surfaces.
             if field.description:
-                label.setToolTip(field.description)
-                editor.setToolTip(field.description)
+                tooltip = translate(field.description)
+                label.setToolTip(tooltip)
+                editor.setToolTip(tooltip)
             form.addRow(label, editor)
 
         layout.addLayout(form)
@@ -76,7 +80,7 @@ class PluginSettingsDialog(QDialog):
         button_box.rejected.connect(self.reject)
         layout.addWidget(button_box)
 
-    def _create_editor(self, field, value):
+    def _create_editor(self, field, value, placeholder):
         if field.type == ConfigFieldType.BOOL:
             checkbox = QCheckBox(self)
             checkbox.setChecked(_coerce_bool(value))
@@ -84,17 +88,17 @@ class PluginSettingsDialog(QDialog):
         if field.type == ConfigFieldType.TEXTAREA:
             editor = QPlainTextEdit(self)
             editor.setPlainText(str(value) if value is not None else "")
+            editor.setPlaceholderText(placeholder)
             editor.setMinimumHeight(100)
             return editor
         if field.type == ConfigFieldType.PASSWORD:
             return PasswordLineEdit(
                 str(value) if value is not None else "",
-                field.placeholder,
+                placeholder,
                 self,
             )
         editor = LineEdit(str(value) if value is not None else "", self)
-        if field.placeholder:
-            editor.setPlaceholderText(field.placeholder)
+        editor.setPlaceholderText(placeholder)
         return editor
 
     def _editor_value(self, field, editor):

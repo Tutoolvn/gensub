@@ -1289,7 +1289,7 @@ class TestTranscriptionViewerWidgetAdditional:
         widget.search_results = [("table", i, None) for i in range(100)]
         widget.update_search_ui()
 
-        assert "100+" in widget.search_results_label.text()
+        assert widget.search_results_label.text() == _("1 of 100+ matches")
 
         widget.close()
 

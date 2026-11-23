@@ -22,14 +22,14 @@ class LanguagesComboBox(QComboBox):
 
         favorite_languages = os.getenv("BUZZ_FAVORITE_LANGUAGES", '')
         favorite_languages = favorite_languages.split(",")
-        favorite_languages = [(lang, LANGUAGES[lang].title()) for lang in favorite_languages
+        favorite_languages = [(lang, _(LANGUAGES[lang].title())) for lang in favorite_languages
                               if lang in LANGUAGES]
         if favorite_languages:
             favorite_languages.insert(0, ("-------", "-------"))
             favorite_languages.append(("-------", "-------"))
 
         whisper_languages = sorted(
-            [(lang, LANGUAGES[lang].title()) for lang in LANGUAGES],
+            [(lang, _(LANGUAGES[lang].title())) for lang in LANGUAGES],
             key=lambda lang: lang[1],
         )
         self.languages = [("", _("Detect Language"))] + favorite_languages + whisper_languages

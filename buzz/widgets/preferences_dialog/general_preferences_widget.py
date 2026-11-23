@@ -69,6 +69,7 @@ class GeneralPreferencesWidget(QWidget):
         self.openai_api_key = get_password(Key.OPENAI_API_KEY)
 
         layout = QFormLayout(self)
+        layout.setVerticalSpacing(3)
 
         self.ui_language_combo_box = QComboBox(self)
         self.ui_language_combo_box.addItems(ui_locales.values())
@@ -228,8 +229,7 @@ class GeneralPreferencesWidget(QWidget):
             self,
         )
         export_note_label.setWordWrap(True)
-        export_note_label.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Preferred)
-        layout.addRow("", export_note_label)
+        layout.addRow(export_note_label)
 
         self.reduce_gpu_memory_enabled = self.settings.value(
             key=Settings.Key.REDUCE_GPU_MEMORY, default_value=False

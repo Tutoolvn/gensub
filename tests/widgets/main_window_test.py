@@ -9,9 +9,10 @@ from unittest.mock import call, patch, Mock
 
 import pytest
 from PyQt6 import sip
-from PyQt6.QtCore import QSize, Qt
-from PyQt6.QtGui import QKeyEvent, QAction
+from PyQt6.QtCore import QSize, Qt, QMimeData, QUrl, QPointF
+from PyQt6.QtGui import QFont, QKeyEvent, QAction, QDropEvent, QDragEnterEvent
 from PyQt6.QtWidgets import (
+    QApplication,
     QMessageBox,
     QPushButton,
     QToolBar,
@@ -79,6 +80,111 @@ class TestMainWindow:
         qtbot.add_widget(window)
         assert window.windowTitle() == "Buzz"
         assert window.windowIcon().pixmap(QSize(64, 64)).isNull() is False
+        window.close()
+
+    def test_empty_state_transition_between_empty_and_table(
+        self, qtbot, transcription_service
+    ):
+        window = MainWindow(transcription_service)
+        qtbot.add_widget(window)
+
+        assert window.stacked_widget.currentWidget() == window.empty_state_widget
+
+        transcription = Transcription(status="completed")
+        transcription_service.transcription_dao.insert(transcription)
+        window.table_widget.refresh_all()
+
+        assert window.stacked_widget.currentWidget() == window.table_widget
+
+        window.table_widget.model().removeRow(0)
+        window.table_widget.model().submitAll()
+        window.table_widget.refresh_all()
+        assert window.stacked_widget.currentWidget() == window.empty_state_widget
+        window.close()
+
+    def test_empty_state_updates_fonts_and_button_sizes(self, qtbot, qapp, transcription_service):
+        window = MainWindow(transcription_service)
+        qtbot.add_widget(window)
+        window.resize(1280, 800)
+        window.show()
+        empty = window.empty_state_widget
+        original_font = qapp.font()
+
+        try:
+            font = QFont(original_font)
+            font.setPointSize(32)
+            qapp.setFont(font)
+            qtbot.waitUntil(lambda: empty.title_label.font().pointSize() == 37)
+            assert empty.hint_label.font().pointSize() == 33
+            for label in (empty.title_label, empty.hint_label):
+                qtbot.waitUntil(lambda: label.height() >= label.heightForWidth(label.width()))
+            for button in (empty.new_transcription_button, empty.record_button):
+                assert button.font().pointSize() == 33
+                qtbot.waitUntil(lambda: button.height() >= button.sizeHint().height())
+        finally:
+            qapp.setFont(original_font)
+            window.close()
+
+    def test_empty_state_buttons_trigger_transcription_and_record(
+        self, qtbot, transcription_service
+    ):
+        window = MainWindow(transcription_service)
+        qtbot.add_widget(window)
+
+        with patch("PyQt6.QtWidgets.QFileDialog.getOpenFileNames", return_value=([], "")) as mock_file_dialog:
+            with qtbot.waitSignal(window.empty_state_widget.new_transcription_clicked, timeout=1000):
+                window.empty_state_widget.new_transcription_button.click()
+            mock_file_dialog.assert_called_once()
+
+        with patch("buzz.widgets.recording_transcriber_widget.RecordingTranscriberWidget") as mock_recording_widget:
+            mock_instance = Mock()
+            mock_recording_widget.return_value = mock_instance
+            with qtbot.waitSignal(window.empty_state_widget.record_clicked, timeout=1000):
+                window.empty_state_widget.record_button.click()
+            mock_recording_widget.assert_called_once()
+
+        window.close()
+
+    def test_empty_state_drag_and_drop_opens_file_transcriber(
+        self, qtbot, transcription_service
+    ):
+        window = MainWindow(transcription_service)
+        qtbot.add_widget(window)
+        window.show()
+
+        mime_data = QMimeData()
+        test_file = get_test_asset("audio-long.mp3")
+        mime_data.setUrls([QUrl.fromLocalFile(test_file)])
+
+        drag_enter_event = QDragEnterEvent(
+            QPointF(50.0, 50.0).toPoint(),
+            Qt.DropAction.CopyAction,
+            mime_data,
+            Qt.MouseButton.LeftButton,
+            Qt.KeyboardModifier.NoModifier,
+        )
+
+        drop_event = QDropEvent(
+            QPointF(50.0, 50.0),
+            Qt.DropAction.CopyAction,
+            mime_data,
+            Qt.MouseButton.LeftButton,
+            Qt.KeyboardModifier.NoModifier,
+        )
+
+        with patch("buzz.widgets.main_window.FileTranscriberWidget") as mock_file_transcriber:
+            mock_instance = Mock()
+            mock_file_transcriber.return_value = mock_instance
+            # Send drag-and-drop event sequence through Qt event system
+            enter_accepted = QApplication.sendEvent(window.empty_state_widget, drag_enter_event)
+            assert enter_accepted is True
+            drop_accepted = QApplication.sendEvent(window.empty_state_widget, drop_event)
+            assert drop_accepted is True
+            mock_file_transcriber.assert_called_once()
+            called_paths = mock_file_transcriber.call_args[1]["file_paths"]
+            assert len(called_paths) == 1
+            assert os.path.normpath(called_paths[0]) == os.path.normpath(test_file)
+
         window.close()
 
     def test_file_quit_action_quits_through_system_tray(

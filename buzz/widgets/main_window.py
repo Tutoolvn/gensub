@@ -18,6 +18,7 @@ from PyQt6.QtWidgets import (
     QMainWindow,
     QMessageBox,
     QFileDialog,
+    QStackedWidget,
 )
 
 from buzz.db.entity.transcription import Transcription
@@ -41,6 +42,7 @@ from buzz.transcriber.transcriber import (
     SUPPORTED_EXTENSIONS,
     Segment,
 )
+from buzz.widgets.empty_state_widget import EmptyStateWidget
 from buzz.widgets.icon import BUZZ_ICON_PATH
 from buzz.widgets.import_url_dialog import ImportURLDialog
 from buzz.widgets.main_window_toolbar import MainWindowToolbar
@@ -163,7 +165,23 @@ class MainWindow(QMainWindow):
             self.on_transcriptions_updated
         )
 
-        self.setCentralWidget(self.table_widget)
+        self.empty_state_widget = EmptyStateWidget(self)
+        self.empty_state_widget.new_transcription_clicked.connect(
+            self.on_new_transcription_action_triggered
+        )
+        self.empty_state_widget.record_clicked.connect(
+            self.toolbar.on_record_action_triggered
+        )
+
+        self.stacked_widget = QStackedWidget(self)
+        self.stacked_widget.addWidget(self.empty_state_widget)
+        self.stacked_widget.addWidget(self.table_widget)
+        self.setCentralWidget(self.stacked_widget)
+
+        self.table_widget.model().rowsInserted.connect(lambda *_: self.update_empty_state())
+        self.table_widget.model().rowsRemoved.connect(lambda *_: self.update_empty_state())
+        self.table_widget.model().modelReset.connect(self.update_empty_state)
+        self.update_empty_state()
 
         # Start transcriber thread
         self.transcriber_thread = QThread()
@@ -344,14 +362,23 @@ class MainWindow(QMainWindow):
         ]
 
         question_box = QMessageBox()
-        question_box.setWindowTitle(_("Clear History"))
+        question_box.setWindowTitle(_("Delete selected items"))
         question_box.setIcon(QMessageBox.Icon.Question)
-        question_box.setText(
-            _(
-                "Are you sure you want to delete the selected transcription(s)? "
-                "This action cannot be undone."
-            ),
-        )
+        if len(active_transcription_ids) > 0:
+            question_box.setText(
+                _(
+                    "Are you sure you want to delete the selected transcription(s)? "
+                    "Running or queued tasks will be canceled. "
+                    "This action cannot be undone."
+                ),
+            )
+        else:
+            question_box.setText(
+                _(
+                    "Are you sure you want to delete the selected transcription(s)? "
+                    "This action cannot be undone."
+                ),
+            )
         question_box.setStandardButtons(
             QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No
         )
@@ -380,9 +407,14 @@ class MainWindow(QMainWindow):
 
     def on_new_transcription_action_triggered(self):
         last_folder = self.settings.value(Settings.Key.LAST_IMPORT_FOLDER, "")
+        names = (_("Media files"), _("Audio files"), _("Video files"), _("All files"))
+        filters = ";;".join(
+            f"{name} ({file_filter.partition(' (')[2]}"
+            for name, file_filter in zip(names, SUPPORTED_AUDIO_FORMATS.split(";;"), strict=True)
+        )
 
         (file_paths, __) = QFileDialog.getOpenFileNames(
-            self, _("Select audio file"), last_folder, SUPPORTED_AUDIO_FORMATS
+            self, _("Select audio file"), last_folder, filters
         )
         if len(file_paths) == 0:
             return
@@ -565,8 +597,15 @@ class MainWindow(QMainWindow):
         self.transcription_service.update_transcription_as_canceled(task.uid)
         self.table_widget.refresh_row(task.uid)
 
+    def update_empty_state(self):
+        if self.table_widget.model() is None or self.table_widget.model().rowCount() == 0:
+            self.stacked_widget.setCurrentWidget(self.empty_state_widget)
+        else:
+            self.stacked_widget.setCurrentWidget(self.table_widget)
+
     def on_transcriptions_updated(self):
         self.table_widget.refresh_all()
+        self.update_empty_state()
 
     def on_task_started(self, task: FileTranscriptionTask):
         self.transcription_service.update_transcription_as_started(task.uid)

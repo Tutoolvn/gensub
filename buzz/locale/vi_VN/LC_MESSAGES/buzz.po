@@ -19,11 +19,11 @@ msgstr ""
 
 #: buzz/widgets/import_url_dialog.py buzz/settings/shortcut.py
 msgid "Import URL"
-msgstr ""
+msgstr "Nhập từ liên kết"
 
 #: buzz/widgets/import_url_dialog.py
 msgid "https://example.com/audio.mp3"
-msgstr ""
+msgstr "https://example.com/audio.mp3"
 
 #: buzz/widgets/import_url_dialog.py
 #: buzz/widgets/preferences_dialog/preferences_dialog.py
@@ -33,7 +33,7 @@ msgstr ""
 #: buzz/widgets/plugins_dialog/plugin_settings_dialog.py
 #: buzz/widgets/main_window.py
 msgid "Ok"
-msgstr ""
+msgstr "Đồng ý"
 
 #: buzz/widgets/import_url_dialog.py
 #: buzz/widgets/preferences_dialog/preferences_dialog.py
@@ -43,243 +43,254 @@ msgstr ""
 #: buzz/widgets/transcription_viewer/speaker_identification_widget.py
 #: buzz/widgets/model_download_progress_dialog.py buzz/widgets/main_window.py
 msgid "Cancel"
-msgstr ""
+msgstr "Hủy"
 
 #: buzz/widgets/import_url_dialog.py
 msgid "URL:"
-msgstr ""
+msgstr "Liên kết:"
 
 #: buzz/widgets/import_url_dialog.py
 msgid "Invalid URL"
-msgstr ""
+msgstr "Liên kết không hợp lệ"
 
 #: buzz/widgets/import_url_dialog.py
 msgid "The URL you entered is invalid."
-msgstr ""
+msgstr "Liên kết bạn nhập không hợp lệ."
 
 #: buzz/widgets/presentation_window.py
 msgid "Live Transcript Presentation"
-msgstr ""
+msgstr "Trình chiếu bản chép lời trực tiếp"
 
 #: buzz/widgets/system_tray.py
 msgid "Show Buzz"
-msgstr ""
+msgstr "Hiện Buzz"
 
 #: buzz/widgets/system_tray.py buzz/widgets/menu_bar.py
 msgid "Quit"
-msgstr ""
+msgstr "Thoát"
 
 #: buzz/widgets/preferences_dialog/shortcuts_editor_preferences_widget.py
 msgid "Reset to Defaults"
-msgstr ""
+msgstr "Đặt lại mặc định"
 
 #: buzz/widgets/preferences_dialog/general_preferences_widget.py
 #: buzz/transcriber/transcriber.py
 msgid "English"
-msgstr ""
+msgstr "Tiếng Anh"
 
 #: buzz/widgets/preferences_dialog/general_preferences_widget.py
 #: buzz/transcriber/transcriber.py
 msgid "Catalan"
-msgstr ""
+msgstr "Tiếng Catalan"
 
 #: buzz/widgets/preferences_dialog/general_preferences_widget.py
 #: buzz/transcriber/transcriber.py
 msgid "Danish"
-msgstr ""
+msgstr "Tiếng Đan Mạch"
 
 #: buzz/widgets/preferences_dialog/general_preferences_widget.py
 #: buzz/transcriber/transcriber.py
 msgid "Dutch"
-msgstr ""
+msgstr "Tiếng Hà Lan"
 
 #: buzz/widgets/preferences_dialog/general_preferences_widget.py
 #: buzz/transcriber/transcriber.py
 msgid "French"
-msgstr ""
+msgstr "Tiếng Pháp"
 
 #: buzz/widgets/preferences_dialog/general_preferences_widget.py
 #: buzz/transcriber/transcriber.py
 msgid "German"
-msgstr ""
+msgstr "Tiếng Đức"
 
 #: buzz/widgets/preferences_dialog/general_preferences_widget.py
 #: buzz/transcriber/transcriber.py
 msgid "Spanish"
-msgstr ""
+msgstr "Tiếng Tây Ban Nha"
 
 #: buzz/widgets/preferences_dialog/general_preferences_widget.py
 #: buzz/transcriber/transcriber.py
 msgid "Italian"
-msgstr ""
+msgstr "Tiếng Ý"
 
 #: buzz/widgets/preferences_dialog/general_preferences_widget.py
 #: buzz/transcriber/transcriber.py
 msgid "Japanese"
-msgstr ""
+msgstr "Tiếng Nhật"
 
 #: buzz/widgets/preferences_dialog/general_preferences_widget.py
 #: buzz/transcriber/transcriber.py
 msgid "Latvian"
-msgstr ""
+msgstr "Tiếng Latvia"
 
 #: buzz/widgets/preferences_dialog/general_preferences_widget.py
 #: buzz/transcriber/transcriber.py
 msgid "Polish"
-msgstr ""
+msgstr "Tiếng Ba Lan"
 
 #: buzz/widgets/preferences_dialog/general_preferences_widget.py
 msgid "Portuguese (Brazil)"
-msgstr ""
+msgstr "Tiếng Bồ Đào Nha (Brazil)"
 
 #: buzz/widgets/preferences_dialog/general_preferences_widget.py
 #: buzz/transcriber/transcriber.py
 msgid "Russian"
-msgstr ""
+msgstr "Tiếng Nga"
 
 #: buzz/widgets/preferences_dialog/general_preferences_widget.py
 #: buzz/transcriber/transcriber.py
 msgid "Turkish"
-msgstr ""
+msgstr "Tiếng Thổ Nhĩ Kỳ"
 
 #: buzz/widgets/preferences_dialog/general_preferences_widget.py
 #: buzz/transcriber/transcriber.py
 msgid "Ukrainian"
-msgstr ""
+msgstr "Tiếng Ukraina"
 
 #: buzz/widgets/preferences_dialog/general_preferences_widget.py
 msgid "Chinese (Simplified)"
-msgstr ""
+msgstr "Tiếng Trung (Giản thể)"
 
 #: buzz/widgets/preferences_dialog/general_preferences_widget.py
 msgid "Chinese (Traditional)"
-msgstr ""
+msgstr "Tiếng Trung (Phồn thể)"
 
 #: buzz/widgets/preferences_dialog/general_preferences_widget.py
 msgid "Restart required!"
-msgstr ""
+msgstr "Cần khởi động lại!"
 
 #: buzz/widgets/preferences_dialog/general_preferences_widget.py
 msgid "Ui Language"
-msgstr ""
+msgstr "Ngôn ngữ giao diện"
 
 #: buzz/widgets/preferences_dialog/general_preferences_widget.py
 msgid "Font Size"
-msgstr ""
+msgstr "Cỡ chữ"
 
 #: buzz/widgets/preferences_dialog/general_preferences_widget.py
 msgid "Minimize to system tray"
-msgstr ""
+msgstr "Thu nhỏ xuống khay hệ thống"
 
 #: buzz/widgets/preferences_dialog/general_preferences_widget.py
 msgid "Close to system tray"
-msgstr ""
+msgstr "Đóng vào khay hệ thống"
 
 #: buzz/widgets/preferences_dialog/general_preferences_widget.py
 msgid ""
 "Keep Buzz running when the main window is closed. Use Quit in the tray menu "
 "to exit."
 msgstr ""
+"Giữ Buzz chạy nền khi đóng cửa sổ chính. Chọn Thoát ở menu khay để đóng hoàn"
+" toàn."
 
 #: buzz/widgets/preferences_dialog/general_preferences_widget.py
 msgid "Test"
-msgstr ""
+msgstr "Kiểm tra"
 
 #: buzz/widgets/preferences_dialog/general_preferences_widget.py
 msgid "OpenAI API key"
-msgstr ""
+msgstr "Khóa OpenAI API"
 
 #: buzz/widgets/preferences_dialog/general_preferences_widget.py
 msgid "OpenAI base url"
-msgstr ""
+msgstr "URL cơ sở OpenAI"
 
 #: buzz/widgets/preferences_dialog/general_preferences_widget.py
 msgid "OpenAI API model"
-msgstr ""
+msgstr "Mô hình OpenAI API"
 
 #: buzz/widgets/preferences_dialog/general_preferences_widget.py
 msgid "Default export file name"
-msgstr ""
+msgstr "Tên tệp xuất mặc định"
 
 #: buzz/widgets/preferences_dialog/general_preferences_widget.py
 msgid "Enable live recording transcription export"
-msgstr ""
+msgstr "Xuất bản chép lời khi ghi âm trực tiếp"
 
 #: buzz/widgets/preferences_dialog/general_preferences_widget.py
 #: buzz/widgets/preferences_dialog/folder_watch_preferences_widget.py
 #: buzz/widgets/transcriber/advanced_settings_dialog.py
 msgid "Browse"
-msgstr ""
+msgstr "Duyệt..."
 
 #: buzz/widgets/preferences_dialog/general_preferences_widget.py
 msgid "Export folder"
-msgstr ""
+msgstr "Thư mục xuất"
 
 #: buzz/widgets/preferences_dialog/general_preferences_widget.py
 #: buzz/widgets/transcriber/advanced_settings_dialog.py
 msgid "Live recording mode"
-msgstr ""
+msgstr "Chế độ ghi âm trực tiếp"
 
 #: buzz/widgets/preferences_dialog/general_preferences_widget.py
 msgid ""
 "Note: Live recording export settings will be moved to the Advanced Settings "
 "in the Live Recording screen in a future version."
 msgstr ""
+"Lưu ý: Cài đặt xuất bản chép lời khi ghi âm trực tiếp sẽ được chuyển vào mục"
+" Cài đặt nâng cao trong màn hình Ghi âm ở phiên bản sau."
 
 #: buzz/widgets/preferences_dialog/general_preferences_widget.py
 msgid "Use 8-bit quantization to reduce memory usage"
-msgstr ""
+msgstr "Dùng lượng tử hóa 8-bit để giảm bộ nhớ"
 
 #: buzz/widgets/preferences_dialog/general_preferences_widget.py
 msgid ""
 "Applies to Huggingface and Faster Whisper models. Reduces GPU memory usage "
 "but may slightly decrease transcription quality."
 msgstr ""
+"Áp dụng cho mô hình Hugging Face và Faster Whisper. Giúp giảm bộ nhớ GPU "
+"nhưng có thể làm giảm nhẹ chất lượng chép lời."
 
 #: buzz/widgets/preferences_dialog/general_preferences_widget.py
 msgid "Reduce GPU RAM"
-msgstr ""
+msgstr "Giảm RAM GPU"
 
 #: buzz/widgets/preferences_dialog/general_preferences_widget.py
 msgid "Use only CPU and disable GPU acceleration"
-msgstr ""
+msgstr "Chỉ dùng CPU và tắt tăng tốc GPU"
 
 #: buzz/widgets/preferences_dialog/general_preferences_widget.py
 msgid "Set this if larger models do not fit your GPU memory and Buzz crashes"
 msgstr ""
+"Bật tùy chọn này nếu mô hình lớn không vừa bộ nhớ GPU và làm Buzz bị văng"
 
 #: buzz/widgets/preferences_dialog/general_preferences_widget.py
 msgid "Disable GPU"
-msgstr ""
+msgstr "Tắt GPU"
 
 #: buzz/widgets/preferences_dialog/general_preferences_widget.py
 msgid "Prevent system sleep while transcriptions are queued"
-msgstr ""
+msgstr "Ngăn hệ thống ngủ khi đang có việc chép lời"
 
 #: buzz/widgets/preferences_dialog/general_preferences_widget.py
 msgid "OpenAI API Key Test"
-msgstr ""
+msgstr "Kiểm tra khóa OpenAI API"
 
 #: buzz/widgets/preferences_dialog/general_preferences_widget.py
 msgid ""
 "Your API key is valid. Buzz will use this key to perform Whisper API "
 "transcriptions and AI translations."
 msgstr ""
+"Khóa API hợp lệ. Buzz sẽ dùng khóa này để chép lời qua Whisper API và dịch "
+"bằng AI."
 
 #: buzz/widgets/preferences_dialog/general_preferences_widget.py
 msgid "Invalid API key"
-msgstr ""
+msgstr "Khóa API không hợp lệ"
 
 #: buzz/widgets/preferences_dialog/general_preferences_widget.py
 msgid ""
 "API supports only base64 characters (A-Za-z0-9+/=_-). Other characters in "
 "API key may cause errors."
 msgstr ""
+"Khóa API chỉ chứa các ký tự base64 (A-Za-z0-9+/=_-). Ký tự khác có thể gây "
+"lỗi."
 
 #: buzz/widgets/preferences_dialog/general_preferences_widget.py
 #: buzz/widgets/transcriber/advanced_settings_dialog.py
 msgid "Select Export Folder"
-msgstr ""
+msgstr "Chọn thư mục xuất"
 
 #: buzz/widgets/preferences_dialog/general_preferences_widget.py
 msgid ""
@@ -287,40 +298,43 @@ msgid ""
 "Transcription and translation may still work if the API does not support key"
 " validation."
 msgstr ""
+"OpenAI API trả về phản hồi không hợp lệ. Vui lòng kiểm tra lại URL API hoặc "
+"khóa. Chép lời và dịch vẫn có thể hoạt động nếu API không hỗ trợ kiểm tra "
+"khóa."
 
 #: buzz/widgets/preferences_dialog/folder_watch_preferences_widget.py
 msgid "Enable folder watch"
-msgstr ""
+msgstr "Bật theo dõi thư mục"
 
 #: buzz/widgets/preferences_dialog/folder_watch_preferences_widget.py
 msgid "Delete processed files"
-msgstr ""
+msgstr "Xóa tệp sau khi xử lý xong"
 
 #: buzz/widgets/preferences_dialog/folder_watch_preferences_widget.py
 msgid "Note: Audio playback will not be available"
-msgstr ""
+msgstr "Lưu ý: Sẽ không thể phát lại âm thanh"
 
 #: buzz/widgets/preferences_dialog/folder_watch_preferences_widget.py
 msgid "Input folder"
-msgstr ""
+msgstr "Thư mục đầu vào"
 
 #: buzz/widgets/preferences_dialog/folder_watch_preferences_widget.py
 #: buzz/plugins/export_docx/plugin.py
 msgid "Output folder"
-msgstr ""
+msgstr "Thư mục đầu ra"
 
 #: buzz/widgets/preferences_dialog/folder_watch_preferences_widget.py
 #: buzz/widgets/transcriber/file_transcriber_widget.py
 msgid "Speaker identification"
-msgstr ""
+msgstr "Nhận diện người nói"
 
 #: buzz/widgets/preferences_dialog/folder_watch_preferences_widget.py
 msgid "Select Input Folder"
-msgstr ""
+msgstr "Chọn thư mục đầu vào"
 
 #: buzz/widgets/preferences_dialog/folder_watch_preferences_widget.py
 msgid "Select Output Folder"
-msgstr ""
+msgstr "Chọn thư mục đầu ra"
 
 #: buzz/widgets/preferences_dialog/folder_watch_preferences_widget.py
 #: buzz/widgets/preferences_dialog/models_preferences_widget.py
@@ -328,7 +342,7 @@ msgstr ""
 #: buzz/widgets/update_dialog.py buzz/widgets/main_window.py
 #: buzz/model_loader.py
 msgid "Error"
-msgstr ""
+msgstr "Lỗi"
 
 #: buzz/widgets/preferences_dialog/folder_watch_preferences_widget.py
 msgid ""
@@ -336,133 +350,135 @@ msgid ""
 "would cause transcriptions to be processed repeatedly. Please choose a "
 "different output folder."
 msgstr ""
+"Thư mục đầu ra không được trùng hoặc nằm trong thư mục đầu vào, vì sẽ gây "
+"lặp vô tận. Vui lòng chọn thư mục khác."
 
 #: buzz/widgets/preferences_dialog/preferences_dialog.py
 msgid "Preferences"
-msgstr ""
+msgstr "Cài đặt"
 
 #: buzz/widgets/preferences_dialog/preferences_dialog.py
 msgid "General"
-msgstr ""
+msgstr "Chung"
 
 #: buzz/widgets/preferences_dialog/preferences_dialog.py
 msgid "Models"
-msgstr ""
+msgstr "Mô hình"
 
 #: buzz/widgets/preferences_dialog/preferences_dialog.py
 msgid "Shortcuts"
-msgstr ""
+msgstr "Phím tắt"
 
 #: buzz/widgets/preferences_dialog/preferences_dialog.py
 msgid "Folder Watch"
-msgstr ""
+msgstr "Theo dõi thư mục"
 
 #: buzz/widgets/preferences_dialog/models_preferences_widget.py
 msgid "What model should I use?"
-msgstr ""
+msgstr "Tôi nên chọn mô hình nào?"
 
 #: buzz/widgets/preferences_dialog/models_preferences_widget.py
 msgid "Group"
-msgstr ""
+msgstr "Nhóm"
 
 #: buzz/widgets/preferences_dialog/models_preferences_widget.py
 msgid "Huggingface ID of a Faster whisper model"
-msgstr ""
+msgstr "ID Hugging Face của mô hình Faster Whisper"
 
 #: buzz/widgets/preferences_dialog/models_preferences_widget.py
 msgid "Name for the custom model"
-msgstr ""
+msgstr "Tên cho mô hình tùy chỉnh"
 
 #: buzz/widgets/preferences_dialog/models_preferences_widget.py
 msgid "Add local model file"
-msgstr ""
+msgstr "Thêm tệp mô hình trên máy"
 
 #: buzz/widgets/preferences_dialog/models_preferences_widget.py
 msgid "Add model from URL"
-msgstr ""
+msgstr "Thêm mô hình từ liên kết"
 
 #: buzz/widgets/preferences_dialog/models_preferences_widget.py
 msgid "Download"
-msgstr ""
+msgstr "Tải về"
 
 #: buzz/widgets/preferences_dialog/models_preferences_widget.py
 msgid "Show file location"
-msgstr ""
+msgstr "Mở vị trí tệp"
 
 #: buzz/widgets/preferences_dialog/models_preferences_widget.py
 msgid "Delete"
-msgstr ""
+msgstr "Xóa"
 
 #: buzz/widgets/preferences_dialog/models_preferences_widget.py
 msgid "Downloaded"
-msgstr ""
+msgstr "Đã tải về"
 
 #: buzz/widgets/preferences_dialog/models_preferences_widget.py
 msgid "Available for Download"
-msgstr ""
+msgstr "Có thể tải về"
 
 #: buzz/widgets/preferences_dialog/models_preferences_widget.py
 msgid "Download link to Whisper.cpp ggml model file"
-msgstr ""
+msgstr "Liên kết tải tệp mô hình ggml của Whisper.cpp"
 
 #: buzz/widgets/preferences_dialog/models_preferences_widget.py
 #: buzz/widgets/transcriber/transcription_options_group_box.py
 #: buzz/widgets/recording_transcriber_widget.py
 msgid "Custom"
-msgstr ""
+msgstr "Tùy chỉnh"
 
 #: buzz/widgets/preferences_dialog/models_preferences_widget.py
 msgid "Select Whisper.cpp model file"
-msgstr ""
+msgstr "Chọn tệp mô hình Whisper.cpp"
 
 #: buzz/widgets/preferences_dialog/models_preferences_widget.py
 msgid "Whisper.cpp model"
-msgstr ""
+msgstr "Mô hình Whisper.cpp"
 
 #: buzz/widgets/preferences_dialog/models_preferences_widget.py
 msgid "All files"
-msgstr ""
+msgstr "Tất cả các tệp"
 
 #: buzz/widgets/preferences_dialog/models_preferences_widget.py
 msgid "Delete Model"
-msgstr ""
+msgstr "Xóa mô hình"
 
 #: buzz/widgets/preferences_dialog/models_preferences_widget.py
 msgid "Are you sure you want to delete the selected model?"
-msgstr ""
+msgstr "Bạn có chắc chắn muốn xóa mô hình đã chọn?"
 
 #: buzz/widgets/preferences_dialog/models_preferences_widget.py
 msgid "Download failed"
-msgstr ""
+msgstr "Tải về thất bại"
 
 #: buzz/widgets/audio_file_player_loader.py
 msgid "Loading audio"
-msgstr ""
+msgstr "Đang tải âm thanh"
 
 #: buzz/widgets/audio_file_player_loader.py
 #: buzz/widgets/transcription_viewer/speaker_identification_widget.py
 msgid "Could not load audio"
-msgstr ""
+msgstr "Không thể tải âm thanh"
 
 #: buzz/widgets/audio_file_player_loader.py
 msgid "Audio file not found: {}"
-msgstr ""
+msgstr "Không tìm thấy tệp âm thanh: {}"
 
 #: buzz/widgets/record_button.py buzz/widgets/main_window_toolbar.py
 msgid "Record"
-msgstr ""
+msgstr "Ghi âm"
 
 #: buzz/widgets/record_button.py
 msgid "Stop"
-msgstr ""
+msgstr "Dừng"
 
 #: buzz/widgets/transcriber/languages_combo_box.py
 msgid "Detect Language"
-msgstr ""
+msgstr "Tự động nhận diện"
 
 #: buzz/widgets/transcriber/mms_language_line_edit.py
 msgid "e.g., eng, fra, deu"
-msgstr ""
+msgstr "ví dụ: eng, fra, vie"
 
 #: buzz/widgets/transcriber/mms_language_line_edit.py
 msgid ""
@@ -470,64 +486,74 @@ msgid ""
 "Examples: eng (English), fra (French), deu (German),\n"
 "spa (Spanish), lav (Latvian)"
 msgstr ""
+"Nhập mã ngôn ngữ ISO 639-3 (3 chữ cái).\n"
+"Ví dụ: vie (tiếng Việt), eng (tiếng Anh), fra (tiếng Pháp)"
 
 #: buzz/widgets/transcriber/file_transcriber_widget.py
 msgid "Run"
-msgstr ""
+msgstr "Chạy"
+
+#: buzz/widgets/transcriber/file_transcriber_widget.py
+msgid "Choose a model or enter its Hugging Face ID."
+msgstr "Chọn mô hình khác hoặc nhập ID Hugging Face."
+
+#: buzz/widgets/transcriber/file_transcriber_widget.py
+msgid "Edit model"
+msgstr "Sửa mô hình"
 
 #: buzz/widgets/transcriber/transcription_options_group_box.py
 #: buzz/widgets/transcription_viewer/speaker_identification_widget.py
 msgid "Model:"
-msgstr ""
+msgstr "Mô hình:"
 
 #: buzz/widgets/transcriber/transcription_options_group_box.py
 #: buzz/transcriber/recording_transcriber.py
 msgid "First time use of a model may take up to several minutest to load."
-msgstr ""
+msgstr "Lần đầu dùng mô hình có thể mất vài phút để tải."
 
 #: buzz/widgets/transcriber/transcription_options_group_box.py
 msgid "Api Key:"
-msgstr ""
+msgstr "Khóa API:"
 
 #: buzz/widgets/transcriber/transcription_options_group_box.py
 msgid "Task:"
-msgstr ""
+msgstr "Việc cần làm:"
 
 #: buzz/widgets/transcriber/transcription_options_group_box.py
 msgid "Language:"
-msgstr ""
+msgstr "Ngôn ngữ:"
 
 #: buzz/widgets/transcriber/initial_prompt_text_edit.py
 msgid "Enter prompt..."
-msgstr ""
+msgstr "Nhập câu lệnh gợi ý (prompt)..."
 
 #: buzz/widgets/transcriber/advanced_settings_dialog.py
 msgid "Advanced Settings"
-msgstr ""
+msgstr "Cài đặt nâng cao"
 
 #: buzz/widgets/transcriber/advanced_settings_dialog.py
 msgid "Speech recognition settings"
-msgstr ""
+msgstr "Cài đặt nhận dạng tiếng nói"
 
 #: buzz/widgets/transcriber/advanced_settings_dialog.py
 msgid "Initial Prompt:"
-msgstr ""
+msgstr "Gợi ý ban đầu:"
 
 #: buzz/widgets/transcriber/advanced_settings_dialog.py
 msgid "Translation settings"
-msgstr ""
+msgstr "Cài đặt dịch"
 
 #: buzz/widgets/transcriber/advanced_settings_dialog.py
 msgid "Enable AI translation"
-msgstr ""
+msgstr "Bật dịch bằng AI"
 
 #: buzz/widgets/transcriber/advanced_settings_dialog.py
 msgid "AI model:"
-msgstr ""
+msgstr "Mô hình AI:"
 
 #: buzz/widgets/transcriber/advanced_settings_dialog.py
 msgid "Open documentation for AI translation models"
-msgstr ""
+msgstr "Mở tài liệu mô hình dịch AI"
 
 #: buzz/widgets/transcriber/advanced_settings_dialog.py
 msgid ""
@@ -535,257 +561,265 @@ msgid ""
 "will be used in an automated system, please do not add any comments or "
 "notes, just the translation."
 msgstr ""
+"Vui lòng dịch từng đoạn văn bản được gửi từ tiếng Anh sang tiếng Tây Ban "
+"Nha. Bản dịch sẽ được sử dụng trong hệ thống tự động, xin đừng thêm bất kỳ "
+"bình luận hay ghi chú nào, chỉ trả về nội dung dịch."
 
 #: buzz/widgets/transcriber/advanced_settings_dialog.py
 msgid "Instructions for AI:"
-msgstr ""
+msgstr "Chỉ dẫn cho AI:"
 
 #: buzz/widgets/transcriber/advanced_settings_dialog.py
 msgid "Recording settings"
-msgstr ""
+msgstr "Cài đặt ghi âm"
 
 #: buzz/widgets/transcriber/advanced_settings_dialog.py
 msgid "Silence threshold:"
-msgstr ""
+msgstr "Ngưỡng im lặng:"
 
 #: buzz/widgets/transcriber/advanced_settings_dialog.py
 msgid "Line separator:"
-msgstr ""
+msgstr "Ký tự xuống dòng:"
 
 #: buzz/widgets/transcriber/advanced_settings_dialog.py
 msgid "Transcription step:"
-msgstr ""
+msgstr "Bước chép lời:"
 
 #: buzz/widgets/transcriber/advanced_settings_dialog.py
 msgid "Hide unconfirmed"
-msgstr ""
+msgstr "Ẩn nội dung chưa chắc chắn"
 
 #: buzz/widgets/transcriber/advanced_settings_dialog.py
 msgid "Enable live recording export"
-msgstr ""
+msgstr "Xuất bản chép lời khi ghi âm trực tiếp"
 
 #: buzz/widgets/transcriber/advanced_settings_dialog.py
 msgid "Export folder:"
-msgstr ""
+msgstr "Thư mục xuất:"
 
 #: buzz/widgets/transcriber/advanced_settings_dialog.py
 msgid "Export file name:"
-msgstr ""
+msgstr "Tên tệp xuất:"
 
 #: buzz/widgets/transcriber/advanced_settings_dialog.py
 msgid "Text file (.txt)"
-msgstr ""
+msgstr "Tệp văn bản (.txt)"
 
 #: buzz/widgets/transcriber/advanced_settings_dialog.py
 msgid "CSV (.csv)"
-msgstr ""
+msgstr "Bảng tính CSV (.csv)"
 
 #: buzz/widgets/transcriber/advanced_settings_dialog.py
 msgid "Export file type:"
-msgstr ""
+msgstr "Định dạng tệp xuất:"
 
 #: buzz/widgets/transcriber/advanced_settings_dialog.py
 msgid ""
 "Limit export entries\n"
 "(0 = export all):"
 msgstr ""
+"Giới hạn số dòng xuất\n"
+"(0 = xuất tất cả):"
 
 #: buzz/widgets/transcriber/file_transcription_form_widget.py
 msgid "Word-level timings"
-msgstr ""
+msgstr "Thời gian từng từ"
 
 #: buzz/widgets/transcriber/file_transcription_form_widget.py
 msgid "Extract speech"
-msgstr ""
+msgstr "Trích xuất lời nói"
 
 #: buzz/widgets/transcriber/file_transcription_form_widget.py
 msgid "Export:"
-msgstr ""
+msgstr "Xuất:"
 
 #: buzz/widgets/transcriber/speaker_identification_options_widget.py
 msgid "Identify speakers"
-msgstr ""
+msgstr "Nhận diện người nói"
 
 #: buzz/widgets/transcriber/speaker_identification_options_widget.py
 msgid ""
 "Identify speakers after transcription and add speaker labels to the exported"
 " transcripts. Transcription will take longer."
 msgstr ""
+"Nhận diện người nói sau khi chép lời và gắn nhãn người nói vào bản xuất. Quá"
+" trình chép lời sẽ mất nhiều thời gian hơn."
 
 #: buzz/widgets/transcriber/speaker_identification_options_widget.py
 #: buzz/widgets/transcription_viewer/speaker_identification_widget.py
 msgid "MSDD"
-msgstr ""
+msgstr "MSDD"
 
 #: buzz/widgets/transcriber/speaker_identification_options_widget.py
 #: buzz/widgets/transcription_viewer/speaker_identification_widget.py
 msgid "Sortformer"
-msgstr ""
+msgstr "Sortformer"
 
 #: buzz/widgets/transcriber/speaker_identification_options_widget.py
 #: buzz/widgets/transcription_viewer/speaker_identification_widget.py
 msgid "Auto"
-msgstr ""
+msgstr "Tự động"
 
 #: buzz/widgets/transcriber/speaker_identification_options_widget.py
 #: buzz/widgets/transcription_viewer/speaker_identification_widget.py
 msgid "Set the known number of speakers, or use Auto to detect it."
 msgstr ""
+"Đặt số lượng người nói nếu đã biết, hoặc chọn Tự động để tự phát hiện."
 
 #: buzz/widgets/transcriber/speaker_identification_options_widget.py
 #: buzz/widgets/transcription_viewer/speaker_identification_widget.py
 msgid "Merge speaker sentences"
-msgstr ""
+msgstr "Gộp câu của cùng người nói"
 
 #: buzz/widgets/transcriber/speaker_identification_options_widget.py
 #: buzz/widgets/transcription_viewer/speaker_identification_widget.py
 msgid "Speakers:"
-msgstr ""
+msgstr "Số người nói:"
 
 #: buzz/widgets/transcriber/speaker_identification_options_widget.py
 #: buzz/widgets/transcription_tasks_table_widget.py
 #: buzz/plugins/ai_summary/plugin.py
 msgid "Model"
-msgstr ""
+msgstr "Mô hình"
 
 #: buzz/widgets/transcriber/hugging_face_search_line_edit.py
 msgid "Huggingface ID of a model"
-msgstr ""
+msgstr "ID Hugging Face của mô hình"
 
 #: buzz/widgets/transcriber/advanced_settings_button.py
 msgid "Advanced..."
-msgstr ""
+msgstr "Nâng cao..."
 
 #: buzz/widgets/main_window_toolbar.py
 msgid "New File Transcription"
-msgstr ""
+msgstr "Chép lời tệp"
 
 #: buzz/widgets/main_window_toolbar.py
 msgid "New URL Transcription"
-msgstr ""
+msgstr "Chép lời từ liên kết"
 
 #: buzz/widgets/main_window_toolbar.py
 msgid "Open Transcript"
-msgstr ""
+msgstr "Xem bản chép lời"
 
 #: buzz/widgets/main_window_toolbar.py buzz/settings/shortcut.py
 msgid "Cancel Transcription"
-msgstr ""
+msgstr "Hủy chép lời"
 
 #: buzz/widgets/main_window_toolbar.py buzz/widgets/main_window.py
 #: buzz/settings/shortcut.py
 msgid "Clear History"
-msgstr ""
+msgstr "Xóa lịch sử"
 
 #: buzz/widgets/main_window_toolbar.py buzz/widgets/update_dialog.py
 msgid "Update Available"
-msgstr ""
+msgstr "Có bản cập nhật"
 
 #: buzz/widgets/transcription_tasks_table_widget.py
 msgid "In Progress"
-msgstr ""
+msgstr "Đang xử lý"
 
 #: buzz/widgets/transcription_tasks_table_widget.py
 msgid "Completed"
-msgstr ""
+msgstr "Hoàn thành"
 
 #: buzz/widgets/transcription_tasks_table_widget.py
 msgid "Failed"
-msgstr ""
+msgstr "Thất bại"
 
 #: buzz/widgets/transcription_tasks_table_widget.py
 msgid "Canceled"
-msgstr ""
+msgstr "Đã hủy"
 
 #: buzz/widgets/transcription_tasks_table_widget.py
 msgid "Queued"
-msgstr ""
+msgstr "Đang chờ"
 
 #: buzz/widgets/transcription_tasks_table_widget.py
 msgid "Skipped"
-msgstr ""
+msgstr "Đã bỏ qua"
 
 #: buzz/widgets/transcription_tasks_table_widget.py
 msgid "File Name / URL"
-msgstr ""
+msgstr "Tên tệp / Liên kết"
 
 #: buzz/widgets/transcription_tasks_table_widget.py
 msgid "Task"
-msgstr ""
+msgstr "Việc cần làm"
 
 #: buzz/widgets/transcription_tasks_table_widget.py
 msgid "Status"
-msgstr ""
+msgstr "Trạng thái"
 
 #: buzz/widgets/transcription_tasks_table_widget.py
 msgid "Date Completed"
-msgstr ""
+msgstr "Hoàn thành lúc"
 
 #: buzz/widgets/transcription_tasks_table_widget.py
 msgid "Date Added"
-msgstr ""
+msgstr "Thêm lúc"
 
 #: buzz/widgets/transcription_tasks_table_widget.py
 msgid "Notes"
-msgstr ""
+msgstr "Ghi chú"
 
 #: buzz/widgets/transcription_tasks_table_widget.py
 msgid "Reset Column Order"
-msgstr ""
+msgstr "Đặt lại thứ tự cột"
 
 #: buzz/widgets/transcription_tasks_table_widget.py
 msgid "Restart Transcription"
-msgstr ""
+msgstr "Chép lời lại"
 
 #: buzz/widgets/transcription_tasks_table_widget.py
 msgid "Rename"
-msgstr ""
+msgstr "Đổi tên"
 
 #: buzz/widgets/transcription_tasks_table_widget.py
 msgid "Add/Edit Notes"
-msgstr ""
+msgstr "Thêm/Sửa ghi chú"
 
 #: buzz/widgets/transcription_tasks_table_widget.py
 msgid "Rename Transcription"
-msgstr ""
+msgstr "Đổi tên bản chép lời"
 
 #: buzz/widgets/transcription_tasks_table_widget.py
 msgid "Enter new name:"
-msgstr ""
+msgstr "Nhập tên mới:"
 
 #: buzz/widgets/transcription_tasks_table_widget.py
 msgid "Enter some relevant notes for this transcription:"
-msgstr ""
+msgstr "Nhập ghi chú liên quan cho bản chép lời này:"
 
 #: buzz/widgets/transcription_tasks_table_widget.py
 msgid "Cannot Restart"
-msgstr ""
+msgstr "Không thể chép lời lại"
 
 #: buzz/widgets/transcription_tasks_table_widget.py
 msgid "Only failed, canceled, or skipped transcriptions can be restarted."
-msgstr ""
+msgstr "Chỉ có thể chép lời lại các việc bị thất bại, đã hủy hoặc đã bỏ qua."
 
 #: buzz/widgets/transcription_tasks_table_widget.py
 msgid "Failed to restart transcription: {}"
-msgstr ""
+msgstr "Không thể chép lời lại: {}"
 
 #: buzz/widgets/transcription_tasks_table_widget.py
 msgid ""
 "Could not restart transcription: model not available and could not be "
 "downloaded."
-msgstr ""
+msgstr "Không thể chép lời lại: mô hình không có sẵn và không thể tải về."
 
 #: buzz/widgets/transcription_tasks_table_widget.py
 msgid "Could not restart transcription: transcriber worker not found."
-msgstr ""
+msgstr "Không thể chép lời lại: không tìm thấy tiến trình xử lý."
 
 #: buzz/widgets/cuda_installer_widget.py
 msgid "Nvidia GPU Acceleration"
-msgstr ""
+msgstr "Tăng tốc bằng GPU Nvidia"
 
 #: buzz/widgets/cuda_installer_widget.py
 msgid "Install Nvidia GPU Acceleration?"
-msgstr ""
+msgstr "Cài đặt tăng tốc GPU Nvidia?"
 
 #: buzz/widgets/cuda_installer_widget.py
 msgid ""
@@ -793,689 +827,703 @@ msgid ""
 "\n"
 "This will download and install PyTorch with CUDA support (~8 GB). Buzz must be restarted after installation."
 msgstr ""
+"Cài đặt tăng tốc GPU cho Nvidia giúp Buzz chép lời nhanh hơn đáng kể nhờ CUDA. Tính năng này không có tác dụng với GPU hãng khác. Không cần CUDA để chạy whisper.cpp.\n"
+"\n"
+"Quá trình sẽ tải và cài đặt PyTorch hỗ trợ CUDA (~8 GB). Cần khởi động lại Buzz sau khi cài."
 
 #: buzz/widgets/cuda_installer_widget.py
 msgid "Install GPU Support"
-msgstr ""
+msgstr "Cài đặt hỗ trợ GPU"
 
 #: buzz/widgets/cuda_installer_widget.py
 msgid "Not Now"
-msgstr ""
+msgstr "Để sau"
 
 #: buzz/widgets/cuda_installer_widget.py
 msgid "Installation complete! Restart Buzz to enable GPU acceleration."
-msgstr ""
+msgstr "Cài đặt hoàn tất! Khởi động lại Buzz để bật tăng tốc GPU."
 
 #: buzz/widgets/cuda_installer_widget.py buzz/widgets/about_dialog.py
 msgid "Close"
-msgstr ""
+msgstr "Đóng"
 
 #: buzz/widgets/cuda_installer_widget.py
 msgid "Installation failed: {}"
-msgstr ""
+msgstr "Cài đặt thất bại: {}"
 
 #: buzz/widgets/recording_transcriber_widget.py
 msgid "Live Recording"
-msgstr ""
+msgstr "Ghi âm trực tiếp"
 
 #: buzz/widgets/recording_transcriber_widget.py
 msgid "Click Record to begin..."
-msgstr ""
+msgstr "Bấm Ghi âm để bắt đầu..."
 
 #: buzz/widgets/recording_transcriber_widget.py
 msgid "Waiting for AI translation..."
-msgstr ""
+msgstr "Đang chờ AI dịch..."
 
 #: buzz/widgets/recording_transcriber_widget.py
 msgid "Microphone:"
-msgstr ""
+msgstr "Micro:"
 
 #: buzz/widgets/recording_transcriber_widget.py
 msgid "Show in new window"
-msgstr ""
+msgstr "Mở trong cửa sổ mới"
 
 #: buzz/widgets/recording_transcriber_widget.py
 msgid "Text Size:"
-msgstr ""
+msgstr "Cỡ chữ:"
 
 #: buzz/widgets/recording_transcriber_widget.py
 msgid "Theme"
-msgstr ""
+msgstr "Giao diện"
 
 #: buzz/widgets/recording_transcriber_widget.py
 msgid "Light"
-msgstr ""
+msgstr "Sáng"
 
 #: buzz/widgets/recording_transcriber_widget.py
 msgid "Dark"
-msgstr ""
+msgstr "Tối"
 
 #: buzz/widgets/recording_transcriber_widget.py
 msgid "Text Color"
-msgstr ""
+msgstr "Màu chữ"
 
 #: buzz/widgets/recording_transcriber_widget.py
 msgid "Background Color"
-msgstr ""
+msgstr "Màu nền"
 
 #: buzz/widgets/recording_transcriber_widget.py
 msgid "Fullscreen"
-msgstr ""
+msgstr "Toàn màn hình"
 
 #: buzz/widgets/recording_transcriber_widget.py
 msgid "Copy"
-msgstr ""
+msgstr "Sao chép"
 
 #: buzz/widgets/recording_transcriber_widget.py
 msgid "Copy transcription to clipboard"
-msgstr ""
+msgstr "Sao chép bản chép lời vào khay nhớ tạm"
 
 #: buzz/widgets/recording_transcriber_widget.py
 msgid "Nothing to copy!"
-msgstr ""
+msgstr "Không có nội dung để sao chép!"
 
 #: buzz/widgets/recording_transcriber_widget.py
 msgid "Copy failed"
-msgstr ""
+msgstr "Sao chép thất bại"
 
 #: buzz/widgets/recording_transcriber_widget.py
 msgid "Copied!"
-msgstr ""
+msgstr "Đã sao chép!"
 
 #: buzz/widgets/recording_transcriber_widget.py
 msgid "Select Text Color"
-msgstr ""
+msgstr "Chọn màu chữ"
 
 #: buzz/widgets/recording_transcriber_widget.py
 msgid "Select Background Color"
-msgstr ""
+msgstr "Chọn màu nền"
 
 #: buzz/widgets/recording_transcriber_widget.py
 msgid "An error occurred while starting a new recording:"
-msgstr ""
+msgstr "Đã xảy ra lỗi khi bắt đầu ghi âm mới:"
 
 #: buzz/widgets/recording_transcriber_widget.py
 msgid ""
 "Please check your audio devices or check the application logs for more "
 "information."
 msgstr ""
+"Vui lòng kiểm tra lại thiết bị âm thanh hoặc xem nhật ký ứng dụng để biết "
+"thêm chi tiết."
 
 #: buzz/widgets/plugins_dialog/plugins_dialog.py
 msgid "Plugins"
-msgstr ""
+msgstr "Tiện ích mở rộng"
 
 #: buzz/widgets/plugins_dialog/plugins_dialog.py
 msgid ""
 "Plugins run with full access to your system. Only install plugins from "
 "sources you trust."
 msgstr ""
+"Tiện ích mở rộng có toàn quyền truy cập hệ thống. Chỉ cài đặt tiện ích từ "
+"nguồn đáng tin cậy."
 
 #: buzz/widgets/plugins_dialog/plugins_dialog.py
 msgid "Add by URL..."
-msgstr ""
+msgstr "Thêm từ liên kết..."
 
 #: buzz/widgets/plugins_dialog/plugins_dialog.py
 msgid "Settings..."
-msgstr ""
+msgstr "Cài đặt..."
 
 #: buzz/widgets/plugins_dialog/plugins_dialog.py
 msgid "Move Up"
-msgstr ""
+msgstr "Di chuyển lên"
 
 #: buzz/widgets/plugins_dialog/plugins_dialog.py
 msgid "Move Down"
-msgstr ""
+msgstr "Di chuyển xuống"
 
 #: buzz/widgets/plugins_dialog/plugins_dialog.py
 msgid "Remove"
-msgstr ""
+msgstr "Gỡ bỏ"
 
 #: buzz/widgets/plugins_dialog/plugins_dialog.py
 msgid "Remove plugin"
-msgstr ""
+msgstr "Gỡ bỏ tiện ích"
 
 #: buzz/widgets/plugins_dialog/plugins_dialog.py
 msgid "Remove plugin '{}'?"
-msgstr ""
+msgstr "Gỡ bỏ tiện ích '{}'?"
 
 #: buzz/widgets/plugins_dialog/plugins_dialog.py
 msgid "Add plugin"
-msgstr ""
+msgstr "Thêm tiện ích"
 
 #: buzz/widgets/plugins_dialog/plugins_dialog.py
 msgid "Plugin URL (.zip):"
-msgstr ""
+msgstr "Liên kết tiện ích (.zip):"
 
 #: buzz/widgets/plugins_dialog/plugins_dialog.py
 msgid "Installing plugin..."
-msgstr ""
+msgstr "Đang cài đặt tiện ích..."
 
 #: buzz/widgets/plugins_dialog/plugins_dialog.py
 msgid "Add plugin failed"
-msgstr ""
+msgstr "Thêm tiện ích thất bại"
 
 #: buzz/widgets/plugins_dialog/plugins_dialog.py
 msgid ""
 "Could not install the plugin:\n"
 "{}"
 msgstr ""
+"Không thể cài đặt tiện ích:\n"
+"{}"
 
 #: buzz/widgets/plugins_dialog/plugin_settings_dialog.py
 msgid "Plugin not available."
-msgstr ""
+msgstr "Tiện ích không khả dụng."
 
 #: buzz/widgets/update_dialog.py
 msgid "A new version of Buzz is available!"
-msgstr ""
+msgstr "Đã có phiên bản Buzz mới!"
 
 #: buzz/widgets/update_dialog.py
 msgid "Current version:"
-msgstr ""
+msgstr "Phiên bản hiện tại:"
 
 #: buzz/widgets/update_dialog.py
 msgid "New version:"
-msgstr ""
+msgstr "Phiên bản mới:"
 
 #: buzz/widgets/update_dialog.py
 msgid "Release Notes:"
-msgstr ""
+msgstr "Thông tin phát hành:"
 
 #: buzz/widgets/update_dialog.py
 msgid "Download and Install"
-msgstr ""
+msgstr "Tải về và cài đặt"
 
 #: buzz/widgets/update_dialog.py
 msgid "No download URL available for your platform."
-msgstr ""
+msgstr "Không có liên kết tải về cho hệ điều hành này."
 
 #: buzz/widgets/update_dialog.py
 msgid "Downloading file {} of {}..."
-msgstr ""
+msgstr "Đang tải tệp {} trên {}..."
 
 #: buzz/widgets/update_dialog.py
 msgid "Downloading file {} of {} ({:.1f} MB / {:.1f} MB)..."
-msgstr ""
+msgstr "Đang tải tệp {} trên {} ({:.1f} MB / {:.1f} MB)..."
 
 #: buzz/widgets/update_dialog.py
 msgid "Download Failed"
-msgstr ""
+msgstr "Tải về thất bại"
 
 #: buzz/widgets/update_dialog.py
 msgid "Failed to download the update: {}"
-msgstr ""
+msgstr "Không thể tải về bản cập nhật: {}"
 
 #: buzz/widgets/update_dialog.py
 msgid "Failed to save the installer: {}"
-msgstr ""
+msgstr "Không thể lưu bộ cài: {}"
 
 #: buzz/widgets/update_dialog.py
 msgid "Download complete!"
-msgstr ""
+msgstr "Tải về hoàn tất!"
 
 #: buzz/widgets/update_dialog.py
 msgid "Failed to run the installer: {}"
-msgstr ""
+msgstr "Không thể chạy bộ cài: {}"
 
 #: buzz/widgets/about_dialog.py buzz/widgets/menu_bar.py
 msgid "About"
-msgstr ""
+msgstr "Giới thiệu"
 
 #: buzz/widgets/about_dialog.py
 msgid "Version"
-msgstr ""
+msgstr "Phiên bản"
 
 #: buzz/widgets/about_dialog.py
 msgid "Check for updates"
-msgstr ""
+msgstr "Kiểm tra cập nhật"
 
 #: buzz/widgets/about_dialog.py
 msgid "Show logs"
-msgstr ""
+msgstr "Xem nhật ký"
 
 #: buzz/widgets/about_dialog.py
 msgid "Install CUDA Acceleration"
-msgstr ""
+msgstr "Cài đặt tăng tốc CUDA"
 
 #: buzz/widgets/about_dialog.py
 msgid "You're up to date!"
-msgstr ""
+msgstr "Bạn đang dùng bản mới nhất!"
 
 #: buzz/widgets/audio_meter_widget.py
 msgid "Average volume"
-msgstr ""
+msgstr "Âm lượng trung bình"
 
 #: buzz/widgets/audio_meter_widget.py
 msgid "Queue"
-msgstr ""
+msgstr "Hàng đợi"
 
 #: buzz/widgets/transcription_viewer/transcription_segments_editor_widget.py
 #: buzz/widgets/transcription_viewer/transcription_viewer_widget.py
 #: buzz/widgets/transcription_viewer/export_transcription_menu.py
 msgid "Unassigned"
-msgstr ""
+msgstr "Chưa gán"
 
 #: buzz/widgets/transcription_viewer/transcription_segments_editor_widget.py
 msgid "Choose an identified speaker or type a new speaker name."
-msgstr ""
+msgstr "Chọn người nói đã nhận diện hoặc nhập tên người nói mới."
 
 #: buzz/widgets/transcription_viewer/transcription_segments_editor_widget.py
 msgid "Start"
-msgstr ""
+msgstr "Bắt đầu"
 
 #: buzz/widgets/transcription_viewer/transcription_segments_editor_widget.py
 msgid "End"
-msgstr ""
+msgstr "Kết thúc"
 
 #: buzz/widgets/transcription_viewer/transcription_segments_editor_widget.py
 msgid "Speaker"
-msgstr ""
+msgstr "Người nói"
 
 #: buzz/widgets/transcription_viewer/transcription_segments_editor_widget.py
 #: buzz/widgets/transcription_viewer/transcription_view_mode_tool_button.py
 #: buzz/widgets/transcription_viewer/export_transcription_menu.py
 msgid "Text"
-msgstr ""
+msgstr "Văn bản"
 
 #: buzz/widgets/transcription_viewer/transcription_segments_editor_widget.py
 #: buzz/widgets/transcription_viewer/transcription_view_mode_tool_button.py
 #: buzz/widgets/transcription_viewer/export_transcription_menu.py
 msgid "Translation"
-msgstr ""
+msgstr "Bản dịch"
 
 #: buzz/widgets/transcription_viewer/transcription_segments_editor_widget.py
 msgid ""
 "Double-click to edit. Select multiple rows and right-click to assign "
 "speakers."
-msgstr ""
+msgstr "Nhấp đúp để sửa. Chọn nhiều dòng và nhấp chuột phải để gán người nói."
 
 #: buzz/widgets/transcription_viewer/transcription_segments_editor_widget.py
 msgid "Assign Speaker"
-msgstr ""
+msgstr "Gán người nói"
 
 #: buzz/widgets/transcription_viewer/transcription_segments_editor_widget.py
 msgid "New Speaker…"
-msgstr ""
+msgstr "Người nói mới…"
 
 #: buzz/widgets/transcription_viewer/transcription_segments_editor_widget.py
 msgid "New Speaker"
-msgstr ""
+msgstr "Người nói mới"
 
 #: buzz/widgets/transcription_viewer/transcription_segments_editor_widget.py
 msgid "Speaker name:"
-msgstr ""
+msgstr "Tên người nói:"
 
 #: buzz/widgets/transcription_viewer/transcription_view_mode_tool_button.py
 msgid "View"
-msgstr ""
+msgstr "Xem"
 
 #: buzz/widgets/transcription_viewer/transcription_view_mode_tool_button.py
 msgid "Timestamps"
-msgstr ""
+msgstr "Mốc thời gian"
 
 #: buzz/widgets/transcription_viewer/transcription_view_mode_tool_button.py
 msgid "Speakers"
-msgstr ""
+msgstr "Người nói"
 
 #: buzz/widgets/transcription_viewer/transcription_viewer_widget.py
 msgid "Speaker:"
-msgstr ""
+msgstr "Người nói:"
 
 #: buzz/widgets/transcription_viewer/transcription_viewer_widget.py
 msgid "Export"
-msgstr ""
+msgstr "Xuất"
 
 #: buzz/widgets/transcription_viewer/transcription_viewer_widget.py
 msgid "Translate"
-msgstr ""
+msgstr "Dịch sang tiếng Anh"
 
 #: buzz/widgets/transcription_viewer/transcription_viewer_widget.py
 #: buzz/widgets/transcription_viewer/transcription_resizer_widget.py
 msgid "Resize"
-msgstr ""
+msgstr "Chỉnh kích thước"
 
 #: buzz/widgets/transcription_viewer/transcription_viewer_widget.py
 msgid "Identify Speakers"
-msgstr ""
+msgstr "Nhận diện người nói"
 
 #: buzz/widgets/transcription_viewer/transcription_viewer_widget.py
 msgid "Find"
-msgstr ""
+msgstr "Tìm kiếm"
 
 #: buzz/widgets/transcription_viewer/transcription_viewer_widget.py
 msgid "Show/Hide Search Bar (Ctrl+F)"
-msgstr ""
+msgstr "Hiện/Ẩn thanh tìm kiếm (Ctrl+F)"
 
 #: buzz/widgets/transcription_viewer/transcription_viewer_widget.py
 msgid "Find:"
-msgstr ""
+msgstr "Tìm:"
 
 #: buzz/widgets/transcription_viewer/transcription_viewer_widget.py
 msgid "Enter text to find..."
-msgstr ""
+msgstr "Nhập từ khóa cần tìm..."
 
 #: buzz/widgets/transcription_viewer/transcription_viewer_widget.py
 msgid "Previous match (Shift+Enter)"
-msgstr ""
+msgstr "Kết quả trước (Shift+Enter)"
 
 #: buzz/widgets/transcription_viewer/transcription_viewer_widget.py
 msgid "Next match (Ctrl+Enter)"
-msgstr ""
+msgstr "Kết quả tiếp (Ctrl+Enter)"
 
 #: buzz/widgets/transcription_viewer/transcription_viewer_widget.py
 msgid "Clear"
-msgstr ""
+msgstr "Xóa"
 
 #: buzz/widgets/transcription_viewer/transcription_viewer_widget.py
 msgid "Playback Controls:"
-msgstr ""
+msgstr "Điều khiển phát lại:"
 
 #: buzz/widgets/transcription_viewer/transcription_viewer_widget.py
 msgid "Loop Segment"
-msgstr ""
+msgstr "Lặp đoạn này"
 
 #: buzz/widgets/transcription_viewer/transcription_viewer_widget.py
 msgid "Enable/disable looping when clicking on transcript segments"
-msgstr ""
+msgstr "Bật/tắt lặp đoạn khi bấm vào từng đoạn trong bản chép lời"
 
 #: buzz/widgets/transcription_viewer/transcription_viewer_widget.py
 msgid "Follow Audio"
-msgstr ""
+msgstr "Cuộn theo âm thanh"
 
 #: buzz/widgets/transcription_viewer/transcription_viewer_widget.py
 msgid ""
 "Enable/disable following the current audio position in the transcript. When "
 "enabled, automatically scrolls to current text."
 msgstr ""
+"Bật/tắt cuộn theo vị trí phát âm thanh. Khi bật, sẽ tự động cuộn đến đoạn "
+"đang đọc."
 
 #: buzz/widgets/transcription_viewer/transcription_viewer_widget.py
 msgid "Scroll to Current"
-msgstr ""
+msgstr "Cuộn đến đoạn hiện tại"
 
 #: buzz/widgets/transcription_viewer/transcription_viewer_widget.py
 msgid "Scroll to the currently spoken text"
-msgstr ""
+msgstr "Cuộn đến đoạn âm thanh đang phát"
 
 #: buzz/widgets/transcription_viewer/transcription_viewer_widget.py
 msgid "1 of 100+ matches"
-msgstr ""
+msgstr "1 trong ít nhất 100 kết quả"
 
 #: buzz/widgets/transcription_viewer/transcription_viewer_widget.py
 msgid "1 of "
-msgstr ""
+msgstr "1 trong "
 
 #: buzz/widgets/transcription_viewer/transcription_viewer_widget.py
 msgid " matches"
-msgstr ""
+msgstr " kết quả"
 
 #: buzz/widgets/transcription_viewer/transcription_viewer_widget.py
 msgid "No matches found"
-msgstr ""
+msgstr "Không tìm thấy kết quả"
 
 #: buzz/widgets/transcription_viewer/transcription_viewer_widget.py
 msgid " of 100+ matches"
-msgstr ""
+msgstr " trong ít nhất 100 kết quả"
 
 #: buzz/widgets/transcription_viewer/transcription_viewer_widget.py
 msgid " of "
-msgstr ""
+msgstr " trong "
 
 #: buzz/widgets/transcription_viewer/transcription_viewer_widget.py
 msgid "All speakers"
-msgstr ""
+msgstr "Tất cả người nói"
 
 #: buzz/widgets/transcription_viewer/transcription_viewer_widget.py
 msgid "No segments for this speaker."
-msgstr ""
+msgstr "Không có đoạn nào của người nói này."
 
 #: buzz/widgets/transcription_viewer/transcription_viewer_widget.py
 msgid "API Key Required"
-msgstr ""
+msgstr "Yêu cầu khóa API"
 
 #: buzz/widgets/transcription_viewer/transcription_viewer_widget.py
 msgid "Please enter OpenAI API Key in preferences"
-msgstr ""
+msgstr "Vui lòng nhập khóa OpenAI API trong phần Cài đặt"
 
 #: buzz/widgets/transcription_viewer/transcription_viewer_widget.py
 msgid "Speaker identification is already in progress in another window"
-msgstr ""
+msgstr "Quá trình nhận diện người nói đang chạy ở một cửa sổ khác"
 
 #: buzz/widgets/transcription_viewer/transcription_resizer_widget.py
 msgid "Settings"
-msgstr ""
+msgstr "Cài đặt"
 
 #: buzz/widgets/transcription_viewer/transcription_resizer_widget.py
 msgid "Create new transcript"
-msgstr ""
+msgstr "Tạo bản chép lời mới"
 
 #: buzz/widgets/transcription_viewer/transcription_resizer_widget.py
 msgid "Extend end time"
-msgstr ""
+msgstr "Kéo dài thời gian kết thúc"
 
 #: buzz/widgets/transcription_viewer/transcription_resizer_widget.py
 msgid "Extend endings by up to (seconds)"
-msgstr ""
+msgstr "Kéo dài đoạn kết thúc tối đa (giây)"
 
 #: buzz/widgets/transcription_viewer/transcription_resizer_widget.py
 msgid "Extend endings"
-msgstr ""
+msgstr "Kéo dài đoạn kết thúc"
 
 #: buzz/widgets/transcription_viewer/transcription_resizer_widget.py
 msgid "Resize Options"
-msgstr ""
+msgstr "Tùy chọn kích thước"
 
 #: buzz/widgets/transcription_viewer/transcription_resizer_widget.py
 msgid "Desired subtitle length"
-msgstr ""
+msgstr "Độ dài phụ đề mong muốn"
 
 #: buzz/widgets/transcription_viewer/transcription_resizer_widget.py
 msgid ""
 "Available only if word level timings were disabled during transcription"
-msgstr ""
+msgstr "Chỉ khả dụng nếu đã tắt thời gian từng từ khi chép lời"
 
 #: buzz/widgets/transcription_viewer/transcription_resizer_widget.py
 msgid "Merge Options"
-msgstr ""
+msgstr "Tùy chọn gộp đoạn"
 
 #: buzz/widgets/transcription_viewer/transcription_resizer_widget.py
 #: buzz/plugins/transcript_resizer/plugin.py
 msgid "Merge by gap"
-msgstr ""
+msgstr "Gộp theo khoảng lặng"
 
 #: buzz/widgets/transcription_viewer/transcription_resizer_widget.py
 #: buzz/plugins/transcript_resizer/plugin.py
 msgid "Split by punctuation"
-msgstr ""
+msgstr "Tách theo dấu câu"
 
 #: buzz/widgets/transcription_viewer/transcription_resizer_widget.py
 #: buzz/plugins/transcript_resizer/plugin.py
 msgid "Split by max length"
-msgstr ""
+msgstr "Tách theo độ dài tối đa"
 
 #: buzz/widgets/transcription_viewer/transcription_resizer_widget.py
 msgid "Merge"
-msgstr ""
+msgstr "Gộp"
 
 #: buzz/widgets/transcription_viewer/transcription_resizer_widget.py
 msgid "Available only if word level timings were enabled during transcription"
-msgstr ""
+msgstr "Chỉ khả dụng nếu đã bật thời gian từng từ khi chép lời"
 
 #: buzz/widgets/transcription_viewer/speaker_identification_widget.py
 msgid "3/8 Loading alignment model (retrying with cache...)"
-msgstr ""
+msgstr "3/8 Đang tải mô hình căn chỉnh (thử lại từ bộ nhớ đệm...)"
 
 #: buzz/widgets/transcription_viewer/speaker_identification_widget.py
 msgid ""
 "Failed to load alignment model. Please check your internet connection and "
 "try again."
 msgstr ""
+"Không thể tải mô hình căn chỉnh. Vui lòng kiểm tra kết nối mạng và thử lại."
 
 #: buzz/widgets/transcription_viewer/speaker_identification_widget.py
 msgid "5/8 Preparing transcripts"
-msgstr ""
+msgstr "5/8 Đang chuẩn bị bản chép lời"
 
 #: buzz/widgets/transcription_viewer/speaker_identification_widget.py
 msgid "0/0 Error identifying speakers"
-msgstr ""
+msgstr "0/0 Lỗi khi nhận diện người nói"
 
 #: buzz/widgets/transcription_viewer/speaker_identification_widget.py
 msgid ""
 "Speaker identification is not available: failed to load required libraries."
-msgstr ""
+msgstr "Nhận diện người nói không khả dụng: không thể tải thư viện cần thiết."
 
 #: buzz/widgets/transcription_viewer/speaker_identification_widget.py
 msgid "1/8 Collecting transcripts"
-msgstr ""
+msgstr "1/8 Đang thu thập bản chép lời"
 
 #: buzz/widgets/transcription_viewer/speaker_identification_widget.py
 msgid "2/8 Loading audio"
-msgstr ""
+msgstr "2/8 Đang tải âm thanh"
 
 #: buzz/widgets/transcription_viewer/speaker_identification_widget.py
 msgid "3/8 Loading alignment model"
-msgstr ""
+msgstr "3/8 Đang tải mô hình căn chỉnh"
 
 #: buzz/widgets/transcription_viewer/speaker_identification_widget.py
 msgid "4/8 Processing audio"
-msgstr ""
+msgstr "4/8 Đang xử lý âm thanh"
 
 #: buzz/widgets/transcription_viewer/speaker_identification_widget.py
 msgid "6/8 Identifying speakers"
-msgstr ""
+msgstr "6/8 Đang nhận diện người nói"
 
 #: buzz/widgets/transcription_viewer/speaker_identification_widget.py
 msgid "7/8 Mapping speakers to transcripts"
-msgstr ""
+msgstr "7/8 Đang gán người nói vào bản chép lời"
 
 #: buzz/widgets/transcription_viewer/speaker_identification_widget.py
 msgid "8/8 Identification done"
-msgstr ""
+msgstr "8/8 Nhận diện hoàn tất"
 
 #: buzz/widgets/transcription_viewer/speaker_identification_widget.py
 msgid "Step 1: Identify speakers"
-msgstr ""
+msgstr "Bước 1: Nhận diện người nói"
 
 #: buzz/widgets/transcription_viewer/speaker_identification_widget.py
 msgid "Identify"
-msgstr ""
+msgstr "Nhận diện"
 
 #: buzz/widgets/transcription_viewer/speaker_identification_widget.py
 msgid "Ready to identify speakers"
-msgstr ""
+msgstr "Sẵn sàng nhận diện người nói"
 
 #: buzz/widgets/transcription_viewer/speaker_identification_widget.py
 msgid "Audio file not found"
-msgstr ""
+msgstr "Không tìm thấy tệp âm thanh"
 
 #: buzz/widgets/transcription_viewer/speaker_identification_widget.py
 msgid "Step 2: Name speakers"
-msgstr ""
+msgstr "Bước 2: Đặt tên người nói"
 
 #: buzz/widgets/transcription_viewer/speaker_identification_widget.py
 msgid "Play sample"
-msgstr ""
+msgstr "Nghe thử"
 
 #: buzz/widgets/transcription_viewer/speaker_identification_widget.py
 msgid "Save as new recording"
-msgstr ""
+msgstr "Lưu thành bản chép lời mới"
 
 #: buzz/widgets/transcription_viewer/speaker_identification_widget.py
 msgid "Save"
-msgstr ""
+msgstr "Lưu"
 
 #: buzz/widgets/transcription_viewer/speaker_identification_widget.py
 msgid "Cancelling..."
-msgstr ""
+msgstr "Đang hủy..."
 
 #: buzz/widgets/transcription_viewer/speaker_identification_widget.py
 msgid "Cancelled"
-msgstr ""
+msgstr "Đã hủy"
 
 #: buzz/widgets/transcription_viewer/speaker_identification_widget.py
 msgid "Showing the result of the previous identification"
-msgstr ""
+msgstr "Đang hiển thị kết quả từ lần nhận diện trước"
 
 #: buzz/widgets/transcription_viewer/export_transcription_menu.py
 msgid "DOCX – Speakers"
-msgstr ""
+msgstr "DOCX – Danh sách người nói"
 
 #: buzz/widgets/transcription_viewer/export_transcription_menu.py
 msgid "Save File"
-msgstr ""
+msgstr "Lưu tệp"
 
 #: buzz/widgets/transcription_viewer/export_transcription_menu.py
 msgid "Text files"
-msgstr ""
+msgstr "Tệp văn bản"
 
 #: buzz/widgets/transcription_viewer/export_transcription_menu.py
 msgid "Include timestamps for each speaker turn?"
-msgstr ""
+msgstr "Bao gồm mốc thời gian cho từng lượt nói?"
 
 #: buzz/widgets/transcription_viewer/export_transcription_menu.py
 msgid "Word documents"
-msgstr ""
+msgstr "Tài liệu Word"
 
 #: buzz/widgets/transcription_viewer/export_transcription_menu.py
 msgid "Export Failed"
-msgstr ""
+msgstr "Xuất tệp thất bại"
 
 #: buzz/widgets/model_download_progress_dialog.py
 msgid "Downloading model"
-msgstr ""
+msgstr "Đang tải mô hình"
 
 #: buzz/widgets/model_download_progress_dialog.py
 msgid "remaining"
-msgstr ""
+msgstr "còn lại"
 
 #: buzz/widgets/menu_bar.py
 msgid "Import File..."
-msgstr ""
+msgstr "Mở tệp âm thanh hoặc video…"
 
 #: buzz/widgets/menu_bar.py
 msgid "Import URL..."
-msgstr ""
+msgstr "Mở từ liên kết..."
 
 #: buzz/widgets/menu_bar.py
 msgid "Import Folder..."
-msgstr ""
+msgstr "Mở thư mục..."
 
 #: buzz/widgets/menu_bar.py
 msgid "Preferences..."
-msgstr ""
+msgstr "Cài đặt..."
 
 #: buzz/widgets/menu_bar.py
 msgid "Help"
-msgstr ""
+msgstr "Trợ giúp"
 
 #: buzz/widgets/menu_bar.py
 msgid "Plugins..."
-msgstr ""
+msgstr "Tiện ích..."
 
 #: buzz/widgets/menu_bar.py
 msgid "File"
-msgstr ""
+msgstr "Tệp"
 
 #: buzz/widgets/main_window.py
 msgid ""
 "Are you sure you want to delete the selected transcription(s)? This action "
 "cannot be undone."
 msgstr ""
+"Bạn có chắc chắn muốn xóa bản chép lời đã chọn? Thao tác này không thể hoàn "
+"tác."
 
 #: buzz/widgets/main_window.py
 msgid "Select audio file"
-msgstr ""
+msgstr "Chọn tệp âm thanh hoặc video"
 
 #: buzz/widgets/main_window.py
 msgid "Select folder"
-msgstr ""
+msgstr "Chọn thư mục"
 
 #: buzz/widgets/main_window.py
 msgid "Unable to save OpenAI API key to keyring"
-msgstr ""
+msgstr "Không thể lưu khóa OpenAI API vào móc khóa bảo mật"
 
 #: buzz/transcriber/local_whisper_cpp_server_transcriber.py
 #: buzz/transcriber/recording_transcriber.py
 msgid "Whisper server failed to start. Check logs for details."
-msgstr ""
+msgstr "Không thể khởi động máy chủ Whisper. Xem nhật ký để biết chi tiết."
 
 #: buzz/transcriber/local_whisper_cpp_server_transcriber.py
 #: buzz/transcriber/recording_transcriber.py
@@ -1484,470 +1532,476 @@ msgid ""
 "with a smaller model. To force CPU mode use BUZZ_FORCE_CPU=TRUE environment "
 "variable."
 msgstr ""
+"Không thể khởi động máy chủ Whisper do không đủ bộ nhớ. Vui lòng thử lại với"
+" mô hình nhỏ hơn hoặc đặt biến BUZZ_FORCE_CPU=TRUE để ép chạy CPU."
 
 #: buzz/transcriber/transcriber.py
 msgid "Translate to English"
-msgstr ""
+msgstr "Dịch sang tiếng Anh"
 
 #: buzz/transcriber/transcriber.py
 msgid "Transcribe"
-msgstr ""
+msgstr "Chép lời"
 
 #: buzz/transcriber/transcriber.py
 msgid "Chinese"
-msgstr ""
+msgstr "Tiếng Trung"
 
 #: buzz/transcriber/transcriber.py
 msgid "Korean"
-msgstr ""
+msgstr "Tiếng Hàn"
 
 #: buzz/transcriber/transcriber.py
 msgid "Portuguese"
-msgstr ""
+msgstr "Tiếng Bồ Đào Nha"
 
 #: buzz/transcriber/transcriber.py
 msgid "Arabic"
-msgstr ""
+msgstr "Tiếng Ả Rập"
 
 #: buzz/transcriber/transcriber.py
 msgid "Swedish"
-msgstr ""
+msgstr "Tiếng Thụy Điển"
 
 #: buzz/transcriber/transcriber.py
 msgid "Indonesian"
-msgstr ""
+msgstr "Tiếng Indonesia"
 
 #: buzz/transcriber/transcriber.py
 msgid "Hindi"
-msgstr ""
+msgstr "Tiếng Hindi"
 
 #: buzz/transcriber/transcriber.py
 msgid "Finnish"
-msgstr ""
+msgstr "Tiếng Phần Lan"
 
 #: buzz/transcriber/transcriber.py
 msgid "Vietnamese"
-msgstr ""
+msgstr "Tiếng Việt"
 
 #: buzz/transcriber/transcriber.py
 msgid "Hebrew"
-msgstr ""
+msgstr "Tiếng Do Thái"
 
 #: buzz/transcriber/transcriber.py
 msgid "Greek"
-msgstr ""
+msgstr "Tiếng Hy Lạp"
 
 #: buzz/transcriber/transcriber.py
 msgid "Malay"
-msgstr ""
+msgstr "Tiếng Mã Lai"
 
 #: buzz/transcriber/transcriber.py
 msgid "Czech"
-msgstr ""
+msgstr "Tiếng Séc"
 
 #: buzz/transcriber/transcriber.py
 msgid "Romanian"
-msgstr ""
+msgstr "Tiếng Romania"
 
 #: buzz/transcriber/transcriber.py
 msgid "Hungarian"
-msgstr ""
+msgstr "Tiếng Hungary"
 
 #: buzz/transcriber/transcriber.py
 msgid "Tamil"
-msgstr ""
+msgstr "Tiếng Tamil"
 
 #: buzz/transcriber/transcriber.py
 msgid "Norwegian"
-msgstr ""
+msgstr "Tiếng Na Uy"
 
 #: buzz/transcriber/transcriber.py
 msgid "Thai"
-msgstr ""
+msgstr "Tiếng Thái"
 
 #: buzz/transcriber/transcriber.py
 msgid "Urdu"
-msgstr ""
+msgstr "Tiếng Urdu"
 
 #: buzz/transcriber/transcriber.py
 msgid "Croatian"
-msgstr ""
+msgstr "Tiếng Croatia"
 
 #: buzz/transcriber/transcriber.py
 msgid "Bulgarian"
-msgstr ""
+msgstr "Tiếng Bulgaria"
 
 #: buzz/transcriber/transcriber.py
 msgid "Lithuanian"
-msgstr ""
+msgstr "Tiếng Litva"
 
 #: buzz/transcriber/transcriber.py
 msgid "Latin"
-msgstr ""
+msgstr "Tiếng Latin"
 
 #: buzz/transcriber/transcriber.py
 msgid "Maori"
-msgstr ""
+msgstr "Tiếng Maori"
 
 #: buzz/transcriber/transcriber.py
 msgid "Malayalam"
-msgstr ""
+msgstr "Tiếng Malayalam"
 
 #: buzz/transcriber/transcriber.py
 msgid "Welsh"
-msgstr ""
+msgstr "Tiếng Wales"
 
 #: buzz/transcriber/transcriber.py
 msgid "Slovak"
-msgstr ""
+msgstr "Tiếng Slovak"
 
 #: buzz/transcriber/transcriber.py
 msgid "Telugu"
-msgstr ""
+msgstr "Tiếng Telugu"
 
 #: buzz/transcriber/transcriber.py
 msgid "Persian"
-msgstr ""
+msgstr "Tiếng Ba Tư"
 
 #: buzz/transcriber/transcriber.py
 msgid "Bengali"
-msgstr ""
+msgstr "Tiếng Bengali"
 
 #: buzz/transcriber/transcriber.py
 msgid "Serbian"
-msgstr ""
+msgstr "Tiếng Serbia"
 
 #: buzz/transcriber/transcriber.py
 msgid "Azerbaijani"
-msgstr ""
+msgstr "Tiếng Azerbaijan"
 
 #: buzz/transcriber/transcriber.py
 msgid "Slovenian"
-msgstr ""
+msgstr "Tiếng Slovenia"
 
 #: buzz/transcriber/transcriber.py
 msgid "Kannada"
-msgstr ""
+msgstr "Tiếng Kannada"
 
 #: buzz/transcriber/transcriber.py
 msgid "Estonian"
-msgstr ""
+msgstr "Tiếng Estonia"
 
 #: buzz/transcriber/transcriber.py
 msgid "Macedonian"
-msgstr ""
+msgstr "Tiếng Macedonia"
 
 #: buzz/transcriber/transcriber.py
 msgid "Breton"
-msgstr ""
+msgstr "Tiếng Breton"
 
 #: buzz/transcriber/transcriber.py
 msgid "Basque"
-msgstr ""
+msgstr "Tiếng Basque"
 
 #: buzz/transcriber/transcriber.py
 msgid "Icelandic"
-msgstr ""
+msgstr "Tiếng Iceland"
 
 #: buzz/transcriber/transcriber.py
 msgid "Armenian"
-msgstr ""
+msgstr "Tiếng Armenia"
 
 #: buzz/transcriber/transcriber.py
 msgid "Nepali"
-msgstr ""
+msgstr "Tiếng Nepal"
 
 #: buzz/transcriber/transcriber.py
 msgid "Mongolian"
-msgstr ""
+msgstr "Tiếng Mông Cổ"
 
 #: buzz/transcriber/transcriber.py
 msgid "Bosnian"
-msgstr ""
+msgstr "Tiếng Bosnia"
 
 #: buzz/transcriber/transcriber.py
 msgid "Kazakh"
-msgstr ""
+msgstr "Tiếng Kazakh"
 
 #: buzz/transcriber/transcriber.py
 msgid "Albanian"
-msgstr ""
+msgstr "Tiếng Albania"
 
 #: buzz/transcriber/transcriber.py
 msgid "Swahili"
-msgstr ""
+msgstr "Tiếng Swahili"
 
 #: buzz/transcriber/transcriber.py
 msgid "Galician"
-msgstr ""
+msgstr "Tiếng Galicia"
 
 #: buzz/transcriber/transcriber.py
 msgid "Marathi"
-msgstr ""
+msgstr "Tiếng Marathi"
 
 #: buzz/transcriber/transcriber.py
 msgid "Punjabi"
-msgstr ""
+msgstr "Tiếng Punjab"
 
 #: buzz/transcriber/transcriber.py
 msgid "Sinhala"
-msgstr ""
+msgstr "Tiếng Sinhala"
 
 #: buzz/transcriber/transcriber.py
 msgid "Khmer"
-msgstr ""
+msgstr "Tiếng Khmer"
 
 #: buzz/transcriber/transcriber.py
 msgid "Shona"
-msgstr ""
+msgstr "Tiếng Shona"
 
 #: buzz/transcriber/transcriber.py
 msgid "Yoruba"
-msgstr ""
+msgstr "Tiếng Yoruba"
 
 #: buzz/transcriber/transcriber.py
 msgid "Somali"
-msgstr ""
+msgstr "Tiếng Somali"
 
 #: buzz/transcriber/transcriber.py
 msgid "Afrikaans"
-msgstr ""
+msgstr "Tiếng Afrikaans"
 
 #: buzz/transcriber/transcriber.py
 msgid "Occitan"
-msgstr ""
+msgstr "Tiếng Occitan"
 
 #: buzz/transcriber/transcriber.py
 msgid "Georgian"
-msgstr ""
+msgstr "Tiếng Gruzia"
 
 #: buzz/transcriber/transcriber.py
 msgid "Belarusian"
-msgstr ""
+msgstr "Tiếng Belarus"
 
 #: buzz/transcriber/transcriber.py
 msgid "Tajik"
-msgstr ""
+msgstr "Tiếng Tajik"
 
 #: buzz/transcriber/transcriber.py
 msgid "Sindhi"
-msgstr ""
+msgstr "Tiếng Sindhi"
 
 #: buzz/transcriber/transcriber.py
 msgid "Gujarati"
-msgstr ""
+msgstr "Tiếng Gujarati"
 
 #: buzz/transcriber/transcriber.py
 msgid "Amharic"
-msgstr ""
+msgstr "Tiếng Amhara"
 
 #: buzz/transcriber/transcriber.py
 msgid "Yiddish"
-msgstr ""
+msgstr "Tiếng Yiddish"
 
 #: buzz/transcriber/transcriber.py
 msgid "Lao"
-msgstr ""
+msgstr "Tiếng Lào"
 
 #: buzz/transcriber/transcriber.py
 msgid "Uzbek"
-msgstr ""
+msgstr "Tiếng Uzbek"
 
 #: buzz/transcriber/transcriber.py
 msgid "Faroese"
-msgstr ""
+msgstr "Tiếng Faroe"
 
 #: buzz/transcriber/transcriber.py
 msgid "Haitian Creole"
-msgstr ""
+msgstr "Tiếng Creole Haiti"
 
 #: buzz/transcriber/transcriber.py
 msgid "Pashto"
-msgstr ""
+msgstr "Tiếng Pashto"
 
 #: buzz/transcriber/transcriber.py
 msgid "Turkmen"
-msgstr ""
+msgstr "Tiếng Turkmen"
 
 #: buzz/transcriber/transcriber.py
 msgid "Nynorsk"
-msgstr ""
+msgstr "Tiếng Tân Na Uy (Nynorsk)"
 
 #: buzz/transcriber/transcriber.py
 msgid "Maltese"
-msgstr ""
+msgstr "Tiếng Malta"
 
 #: buzz/transcriber/transcriber.py
 msgid "Sanskrit"
-msgstr ""
+msgstr "Tiếng Phạn"
 
 #: buzz/transcriber/transcriber.py
 msgid "Luxembourgish"
-msgstr ""
+msgstr "Tiếng Luxembourg"
 
 #: buzz/transcriber/transcriber.py
 msgid "Myanmar"
-msgstr ""
+msgstr "Tiếng Myanmar"
 
 #: buzz/transcriber/transcriber.py
 msgid "Tibetan"
-msgstr ""
+msgstr "Tiếng Tây Tạng"
 
 #: buzz/transcriber/transcriber.py
 msgid "Tagalog"
-msgstr ""
+msgstr "Tiếng Tagalog"
 
 #: buzz/transcriber/transcriber.py
 msgid "Malagasy"
-msgstr ""
+msgstr "Tiếng Malagasy"
 
 #: buzz/transcriber/transcriber.py
 msgid "Assamese"
-msgstr ""
+msgstr "Tiếng Assam"
 
 #: buzz/transcriber/transcriber.py
 msgid "Tatar"
-msgstr ""
+msgstr "Tiếng Tatar"
 
 #: buzz/transcriber/transcriber.py
 msgid "Hawaiian"
-msgstr ""
+msgstr "Tiếng Hawaii"
 
 #: buzz/transcriber/transcriber.py
 msgid "Lingala"
-msgstr ""
+msgstr "Tiếng Lingala"
 
 #: buzz/transcriber/transcriber.py
 msgid "Hausa"
-msgstr ""
+msgstr "Tiếng Hausa"
 
 #: buzz/transcriber/transcriber.py
 msgid "Bashkir"
-msgstr ""
+msgstr "Tiếng Bashkir"
 
 #: buzz/transcriber/transcriber.py
 msgid "Javanese"
-msgstr ""
+msgstr "Tiếng Java"
 
 #: buzz/transcriber/transcriber.py
 msgid "Sundanese"
-msgstr ""
+msgstr "Tiếng Sunda"
 
 #: buzz/transcriber/transcriber.py
 msgid "Cantonese"
-msgstr ""
+msgstr "Tiếng Quảng Đông"
 
 #: buzz/transcriber/speaker_identifier.py
 msgid ""
 "Most of the transcript does not match the audio. Check that the audio file, "
 "language and timestamps are correct."
 msgstr ""
+"Phần lớn bản chép lời không khớp với âm thanh. Hãy kiểm tra lại tệp âm "
+"thanh, ngôn ngữ và mốc thời gian."
 
 #: buzz/transcriber/speaker_identifier.py
 msgid ""
 "This transcript is too long to align at once. Its segments may have no "
 "usable timestamps."
 msgstr ""
+"Bản chép lời này quá dài để căn chỉnh cùng lúc. Các đoạn có thể không có mốc"
+" thời gian chuẩn."
 
 #: buzz/transcriber/recording_transcriber.py buzz/model_loader.py
 msgid "A connection error occurred"
-msgstr ""
+msgstr "Đã xảy ra lỗi kết nối"
 
 #: buzz/transcriber/recording_transcriber.py
 msgid "Starting Whisper.cpp..."
-msgstr ""
+msgstr "Đang khởi động Whisper.cpp..."
 
 #: buzz/transcriber/recording_transcriber.py
 msgid "Starting transcription..."
-msgstr ""
+msgstr "Đang bắt đầu chép lời..."
 
 #: buzz/model_loader.py
 msgid "Custom model URL is not provided"
-msgstr ""
+msgstr "Chưa cung cấp liên kết tải mô hình tùy chỉnh"
 
 #: buzz/settings/shortcut.py
 msgid "Open Record Window"
-msgstr ""
+msgstr "Mở cửa sổ ghi âm"
 
 #: buzz/settings/shortcut.py
 msgid "Import File"
-msgstr ""
+msgstr "Mở tệp"
 
 #: buzz/settings/shortcut.py
 msgid "Open Preferences Window"
-msgstr ""
+msgstr "Mở cửa sổ cài đặt"
 
 #: buzz/settings/shortcut.py
 msgid "View Transcript Text"
-msgstr ""
+msgstr "Xem văn bản chép lời"
 
 #: buzz/settings/shortcut.py
 msgid "View Transcript Translation"
-msgstr ""
+msgstr "Xem bản dịch chép lời"
 
 #: buzz/settings/shortcut.py
 msgid "View Transcript Timestamps"
-msgstr ""
+msgstr "Xem mốc thời gian chép lời"
 
 #: buzz/settings/shortcut.py
 msgid "Search Transcript"
-msgstr ""
+msgstr "Tìm trong bản chép lời"
 
 #: buzz/settings/shortcut.py
 msgid "Go to Next Transcript Search Result"
-msgstr ""
+msgstr "Đến kết quả tìm kiếm tiếp theo"
 
 #: buzz/settings/shortcut.py
 msgid "Go to Previous Transcript Search Result"
-msgstr ""
+msgstr "Đến kết quả tìm kiếm trước đó"
 
 #: buzz/settings/shortcut.py
 msgid "Scroll to Current Text"
-msgstr ""
+msgstr "Cuộn đến đoạn hiện tại"
 
 #: buzz/settings/shortcut.py
 msgid "Play/Pause Audio"
-msgstr ""
+msgstr "Phát/Tạm dừng âm thanh"
 
 #: buzz/settings/shortcut.py
 msgid "Replay Current Segment"
-msgstr ""
+msgstr "Phát lại đoạn hiện tại"
 
 #: buzz/settings/shortcut.py
 msgid "Toggle Playback Controls"
-msgstr ""
+msgstr "Bật/Tắt điều khiển phát"
 
 #: buzz/settings/shortcut.py
 msgid "Decrease Segment Start Time"
-msgstr ""
+msgstr "Giảm thời gian bắt đầu đoạn"
 
 #: buzz/settings/shortcut.py
 msgid "Increase Segment Start Time"
-msgstr ""
+msgstr "Tăng thời gian bắt đầu đoạn"
 
 #: buzz/settings/shortcut.py
 msgid "Decrease Segment End Time"
-msgstr ""
+msgstr "Giảm thời gian kết thúc đoạn"
 
 #: buzz/settings/shortcut.py
 msgid "Increase Segment End Time"
-msgstr ""
+msgstr "Tăng thời gian kết thúc đoạn"
 
 #: buzz/settings/recording_transcriber_mode.py
 msgid "Append below"
-msgstr ""
+msgstr "Thêm vào bên dưới"
 
 #: buzz/settings/recording_transcriber_mode.py
 msgid "Append above"
-msgstr ""
+msgstr "Thêm vào bên trên"
 
 #: buzz/settings/recording_transcriber_mode.py
 msgid "Append and correct"
-msgstr ""
+msgstr "Thêm và chỉnh sửa"
 
 #: buzz/plugins/enhanced_language_detection/plugin.py
 msgid "Enhanced language detection"
-msgstr ""
+msgstr "Tự động nhận diện ngôn ngữ nâng cao"
 
 #: buzz/plugins/enhanced_language_detection/plugin.py
 msgid ""
@@ -1956,38 +2010,46 @@ msgid ""
 "transcription and exported file names. Only runs when the language is set to"
 " auto-detect."
 msgstr ""
+"Nhận diện ngôn ngữ nói bằng whisper.cpp trước khi chép lời (sử dụng mô hình "
+"lớn nhất đã tải về, hoặc mô hình tiny nếu chưa có) và áp dụng cho bản chép "
+"lời cùng tên tệp xuất. Chỉ hoạt động khi ngôn ngữ được đặt là tự động nhận "
+"diện."
 
 #: buzz/plugins/enhanced_language_detection/plugin.py
 msgid "Download tiny model if none available"
-msgstr ""
+msgstr "Tải mô hình tiny nếu chưa có"
 
 #: buzz/plugins/enhanced_language_detection/plugin.py
 msgid ""
 "If no whisper.cpp model is downloaded, download the tiny model to use for "
 "language detection."
 msgstr ""
+"Nếu chưa tải mô hình whisper.cpp nào, tự động tải mô hình tiny để nhận diện "
+"ngôn ngữ."
 
 #: buzz/plugins/export_docx/plugin.py
 msgid "Export to DOCX"
-msgstr ""
+msgstr "Xuất sang DOCX"
 
 #: buzz/plugins/export_docx/plugin.py
 msgid ""
 "Export the transcript to a Microsoft Word (.docx) file after transcription, "
 "optionally including timestamps."
 msgstr ""
+"Tự động xuất bản chép lời sang tệp Microsoft Word (.docx) sau khi xong, có "
+"thể kèm mốc thời gian."
 
 #: buzz/plugins/export_docx/plugin.py buzz/plugins/ai_summary/plugin.py
 msgid "Leave empty to save next to the source file."
-msgstr ""
+msgstr "Để trống nếu muốn lưu cùng thư mục với tệp gốc."
 
 #: buzz/plugins/export_docx/plugin.py
 msgid "Include timestamps"
-msgstr ""
+msgstr "Bao gồm mốc thời gian"
 
 #: buzz/plugins/transcript_resizer/plugin.py
 msgid "Automatic Transcript Resizer"
-msgstr ""
+msgstr "Tự động chia lại độ dài phụ đề"
 
 #: buzz/plugins/transcript_resizer/plugin.py
 msgid ""
@@ -1995,50 +2057,57 @@ msgid ""
 " into properly sized subtitles and replace the result. Mirrors the Merge "
 "options of the transcript resizer."
 msgstr ""
+"Khi bản chép lời có mốc thời gian từng từ, tự động gộp các từ thành dòng phụ"
+" đề có độ dài hợp lý và thay thế kết quả cũ. Tương tự như tùy chọn Gộp đoạn "
+"trong bộ chỉnh kích thước bản chép lời."
 
 #: buzz/plugins/transcript_resizer/plugin.py
 msgid "Merge gap (seconds)"
-msgstr ""
+msgstr "Khoảng lặng gộp (giây)"
 
 #: buzz/plugins/transcript_resizer/plugin.py
 msgid "Punctuation"
-msgstr ""
+msgstr "Dấu câu"
 
 #: buzz/plugins/transcript_resizer/plugin.py
 msgid "Maximum subtitle length"
-msgstr ""
+msgstr "Độ dài phụ đề tối đa"
 
 #: buzz/plugins/skip_already_transcribed/plugin.py
 msgid "Skip Already Transcribed"
-msgstr ""
+msgstr "Bỏ qua tệp đã chép lời"
 
 #: buzz/plugins/skip_already_transcribed/plugin.py
 msgid "Skip transcription if results already exist on disk or in the database"
 msgstr ""
+"Bỏ qua chép lời nếu kết quả đã tồn tại trên đĩa hoặc trong cơ sở dữ liệu"
 
 #: buzz/plugins/skip_already_transcribed/plugin.py
 msgid "Check for existing result files"
-msgstr ""
+msgstr "Kiểm tra tệp kết quả đã có"
 
 #: buzz/plugins/skip_already_transcribed/plugin.py
 msgid ""
 "Skip if a .txt, .srt, or .vtt file matching the audio filename is found next"
 " to it"
 msgstr ""
+"Bỏ qua nếu tìm thấy tệp .txt, .srt hoặc .vtt cùng tên nằm cạnh tệp âm thanh"
 
 #: buzz/plugins/skip_already_transcribed/plugin.py
 msgid "Check in transcription database"
-msgstr ""
+msgstr "Kiểm tra trong cơ sở dữ liệu chép lời"
 
 #: buzz/plugins/skip_already_transcribed/plugin.py
 msgid ""
 "Skip if this file has already been transcribed and the record exists in the "
 "database"
 msgstr ""
+"Bỏ qua nếu tệp này đã từng được chép lời và có bản chép lời trong cơ sở dữ "
+"liệu"
 
 #: buzz/plugins/reexport_after_editing/plugin.py
 msgid "Re-export after editing"
-msgstr ""
+msgstr "Xuất lại sau khi chỉnh sửa"
 
 #: buzz/plugins/reexport_after_editing/plugin.py
 msgid ""
@@ -2046,10 +2115,13 @@ msgid ""
 "the formats chosen when it was transcribed, once the viewer is closed. "
 "Transcripts that were not exported are skipped."
 msgstr ""
+"Khi bản chép lời được chỉnh sửa trong cửa sổ xem, tự động xuất lại theo các "
+"định dạng đã chọn ban đầu ngay khi đóng cửa sổ. Các bản chép lời chưa từng "
+"xuất sẽ được bỏ qua."
 
 #: buzz/plugins/reexport_after_editing/plugin.py
 msgid "File name"
-msgstr ""
+msgstr "Tên tệp"
 
 #: buzz/plugins/reexport_after_editing/plugin.py
 msgid ""
@@ -2057,43 +2129,167 @@ msgid ""
 "input_file_name }}, {{ task }}, {{ language }}, {{ model_type }}, {{ "
 "model_size }}, {{ date_time }}. A file with the same name is overwritten."
 msgstr ""
+"Tên tệp xuất, không gồm phần mở rộng. Các biến khả dụng: {{ input_file_name "
+"}}, {{ task }}, {{ language }}, {{ model_type }}, {{ model_size }}, {{ "
+"date_time }}. Tệp trùng tên sẽ bị ghi đè."
 
 #: buzz/plugins/ai_summary/plugin.py
 msgid "AI Summary"
-msgstr ""
+msgstr "Tóm tắt bằng AI"
 
 #: buzz/plugins/ai_summary/plugin.py
 msgid ""
 "Generate an AI summary of the transcript via an OpenAI-compatible API and "
 "save it to the Notes field and/or a file."
 msgstr ""
+"Tóm tắt bản chép lời bằng AI qua API tương thích với OpenAI rồi lưu vào mục "
+"Ghi chú, ra tệp riêng hoặc cả hai."
 
 #: buzz/plugins/ai_summary/plugin.py
 msgid "API base URL"
-msgstr ""
+msgstr "URL cơ sở API"
 
 #: buzz/plugins/ai_summary/plugin.py
 msgid "API key"
-msgstr ""
+msgstr "Khóa API"
 
 #: buzz/plugins/ai_summary/plugin.py
 msgid "Summarization prompt"
-msgstr ""
+msgstr "Câu lệnh yêu cầu tóm tắt"
 
 #: buzz/plugins/ai_summary/plugin.py
 msgid "Save summary to Notes"
-msgstr ""
+msgstr "Lưu tóm tắt vào Ghi chú"
 
 #: buzz/plugins/ai_summary/plugin.py
 msgid "Save summary to a file"
-msgstr ""
+msgstr "Lưu tóm tắt ra tệp"
 
 #: buzz/plugins/ai_summary/plugin.py
 msgid "Output folder (for file)"
-msgstr ""
+msgstr "Thư mục xuất (cho tệp)"
 
 #: buzz/file_transcriber_queue_worker.py
 msgid ""
 "Speech extraction failed! Check your internet connection — a model may need "
 "to be downloaded."
 msgstr ""
+"Trích xuất lời nói thất bại! Vui lòng kiểm tra kết nối mạng — có thể cần tải"
+" thêm mô hình."
+
+#: buzz/widgets/empty_state_widget.py:1
+msgid "Advanced options"
+msgstr "Tùy chọn nâng cao"
+
+#: buzz/widgets/empty_state_widget.py:1
+msgid "Drag and drop audio or video files here to get started"
+msgstr "Kéo thả tệp âm thanh hoặc video vào đây để bắt đầu"
+
+#: buzz/widgets/empty_state_widget.py:1
+msgid "Transcribe audio and video easily"
+msgstr "Chép lời âm thanh và video dễ dàng"
+
+#: buzz/widgets/empty_state_widget.py:1
+msgid "File:"
+msgstr "Tệp:"
+
+#: buzz/widgets/empty_state_widget.py:1
+msgid "Files:"
+msgstr "Tệp:"
+
+#: buzz/widgets/empty_state_widget.py:1
+msgid "Record audio from microphone"
+msgstr "Ghi âm từ microphone"
+
+#: buzz/widgets/empty_state_widget.py:1
+msgid "Transcribe audio or video file"
+msgstr "Chép lời từ tệp âm thanh hoặc video"
+
+#: buzz/widgets/empty_state_widget.py:1
+msgid "Transcribe from audio URL"
+msgstr "Chép lời từ liên kết âm thanh"
+
+#: buzz/widgets/empty_state_widget.py:1
+msgid "Open and view transcript"
+msgstr "Mở xem bản chép lời"
+
+#: buzz/widgets/empty_state_widget.py:1
+msgid "Cancel transcription in progress"
+msgstr "Hủy chép lời đang chạy"
+
+#: buzz/widgets/empty_state_widget.py:1
+msgid "Clear completed transcriptions"
+msgstr "Xóa lịch sử chép lời"
+
+#: buzz/widgets/transcription_viewer/transcription_viewer_widget.py
+msgid "Translate with AI"
+msgstr "Dịch bằng AI"
+
+#: buzz/widgets/main_window_toolbar.py buzz/widgets/main_window.py
+msgid "Delete selected items"
+msgstr "Xóa các mục đã chọn"
+
+#: buzz/widgets/main_window.py
+msgid ""
+"Are you sure you want to delete the selected transcription(s)? Running or "
+"queued tasks will be canceled. This action cannot be undone."
+msgstr ""
+"Bạn có chắc chắn muốn xóa các bản chép lời đã chọn không? Các tác vụ đang "
+"chạy hoặc đang chờ sẽ bị hủy. Thao tác này không thể hoàn tác."
+
+#: buzz/widgets/transcriber/file_transcriber_widget.py
+msgid "{first_file} (+{count} other files)"
+msgstr "{first_file} (+{count} tệp khác)"
+
+#: buzz/widgets/transcriber/file_transcriber_widget.py
+msgid ""
+"Model path is empty. Check BUZZ_MODEL_ROOT and ensure the model is available"
+" offline"
+msgstr ""
+"Đường dẫn mô hình trống. Hãy kiểm tra BUZZ_MODEL_ROOT và đảm bảo mô hình có "
+"sẵn ngoại tuyến"
+
+#: buzz/transcriber/transcriber.py
+msgid ""
+"Large-v3-turbo does not support translation to English. Choose a "
+"multilingual model such as Small or Large-v3."
+msgstr ""
+"Large-v3-turbo không hỗ trợ dịch sang tiếng Anh. Vui lòng chọn mô hình đa "
+"ngôn ngữ như Small hoặc Large-v3."
+
+#: buzz/widgets/transcription_tasks_table_widget.py
+msgid "ETA"
+msgstr "Còn khoảng"
+
+msgid "Cancel tasks in progress or queued"
+msgstr "Hủy tác vụ đang chạy hoặc đang chờ"
+
+msgid "View update"
+msgstr "Xem bản cập nhật"
+
+msgid "{minutes} min {seconds} sec"
+msgstr "{minutes} phút {seconds} giây"
+
+msgid "{hours} hr {minutes} min {seconds} sec"
+msgstr "{hours} giờ {minutes} phút {seconds} giây"
+
+msgid "{seconds} sec"
+msgstr "{seconds} giây"
+
+msgid "Media files"
+msgstr "Tệp phương tiện"
+
+msgid "Audio files"
+msgstr "Tệp âm thanh"
+
+msgid "Video files"
+msgstr "Tệp video"
+
+msgid "Speed:"
+msgstr "Tốc độ:"
+
+msgid "add-model-id-here"
+msgstr "nhập-id-mô-hình-tại-đây"
+
+msgid "(+{count} other files)"
+msgstr "(+{count} tệp khác)"

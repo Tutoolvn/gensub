@@ -24,6 +24,7 @@ from PyQt6.QtWidgets import (
 )
 
 from buzz.locale import _
+from buzz.plugins.loader import BUNDLED_PLUGIN_IDS
 from buzz.plugins.post_processing import FnRunnable
 
 
@@ -170,9 +171,10 @@ class PluginsDialog(QDialog):
         self.list_widget.clear()
         for plugin in self.plugin_manager.all_plugins_in_order():
             meta = plugin.metadata
-            text = f"<b>{html.escape(meta.name)}</b>"
+            translate = _ if meta.id in BUNDLED_PLUGIN_IDS else str
+            text = f"<b>{html.escape(translate(meta.name))}</b>"
             if meta.description:
-                text += f"<br>{html.escape(meta.description)}"
+                text += f"<br>{html.escape(translate(meta.description))}"
             item = QListWidgetItem(text)
             item.setData(Qt.ItemDataRole.UserRole, meta.id)
             item.setFlags(item.flags() | Qt.ItemFlag.ItemIsUserCheckable)

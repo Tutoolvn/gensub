@@ -1,3 +1,4 @@
+import html
 from typing import Optional, List, Tuple
 
 from PyQt6 import QtGui
@@ -5,9 +6,13 @@ from PyQt6.QtCore import pyqtSignal, Qt, QThreadPool
 from PyQt6.QtWidgets import (
     QWidget,
     QVBoxLayout,
+    QHBoxLayout,
     QPushButton,
     QGroupBox,
     QMessageBox,
+    QLabel,
+    QFrame,
+    QSizePolicy,
 )
 
 from buzz.dialogs import show_model_download_error_dialog
@@ -20,6 +25,7 @@ from buzz.transcriber.transcriber import (
     FileTranscriptionOptions,
     TranscriptionOptions,
 )
+from buzz.widgets.icon import Icon, ADD_ICON_PATH, URL_ICON_PATH
 from buzz.widgets.model_download_progress_dialog import ModelDownloadProgressDialog
 from buzz.widgets.preferences_dialog.models.file_transcription_preferences import (
     FileTranscriptionPreferences,
@@ -32,6 +38,25 @@ from buzz.widgets.transcriber.speaker_identification_options_widget import (
     SpeakerIdentificationOptionsWidget,
     is_speaker_identification_available,
 )
+
+
+class FileNameLabel(QLabel):
+    def __init__(self, name: str, full_path: str, parent: QWidget):
+        super().__init__(parent)
+        self.name = name
+        self.setTextFormat(Qt.TextFormat.PlainText)
+        self.setStyleSheet("font-weight: 600;")
+        self.setSizePolicy(QSizePolicy.Policy.Ignored, QSizePolicy.Policy.Fixed)
+        self.setText(name)
+        tooltip = html.escape(full_path).replace("\n", "<br>")
+        self.setToolTip(f"<qt>{tooltip}</qt>")
+        self.setAccessibleName(name)
+
+    def resizeEvent(self, event):
+        super().resizeEvent(event)
+        self.setText(self.fontMetrics().elidedText(
+            self.name, Qt.TextElideMode.ElideMiddle, self.contentsRect().width()
+        ))
 
 
 class FileTranscriberWidget(QWidget):
@@ -72,6 +97,47 @@ class FileTranscriberWidget(QWidget):
         )
 
         layout = QVBoxLayout(self)
+        layout.setContentsMargins(16, 16, 16, 16)
+        layout.setSpacing(12)
+
+        # File info banner
+        file_frame = QFrame(self)
+        file_frame.setObjectName("file_info_frame")
+        file_frame.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Fixed)
+        file_frame.setStyleSheet("""
+            QFrame#file_info_frame {
+                background-color: palette(button);
+                border: 1px solid palette(mid);
+                border-radius: 6px;
+                padding: 4px 8px;
+            }
+        """)
+        file_layout = QHBoxLayout(file_frame)
+        file_layout.setContentsMargins(8, 6, 8, 6)
+        file_layout.setSpacing(8)
+
+        icon_path = URL_ICON_PATH if self.url is not None else ADD_ICON_PATH
+        icon_label = QLabel(file_frame)
+        icon_label.setPixmap(Icon(icon_path, self).pixmap(18, 18))
+        file_layout.addWidget(icon_label)
+
+        header_label = QLabel(_("URL:") if self.url is not None else _("File:"), file_frame)
+        header_label.setStyleSheet("font-weight: bold;")
+        file_layout.addWidget(header_label)
+
+        display_text, tooltip_text = self.get_title_info()
+        file_name_label = FileNameLabel(display_text, tooltip_text, file_frame)
+        file_layout.addWidget(file_name_label, 1)
+
+        if self.file_paths is not None and len(self.file_paths) > 1:
+            count = len(self.file_paths) - 1
+            count_label = QLabel(_("(+{count} other files)").format(count=count), file_frame)
+            count_label.setStyleSheet("color: palette(window-text);")
+            count_label.setToolTip(file_name_label.toolTip())
+            count_label.setSizePolicy(QSizePolicy.Policy.Fixed, QSizePolicy.Policy.Fixed)
+            file_layout.addWidget(count_label)
+
+        layout.addWidget(file_frame)
 
         self.form_widget = FileTranscriptionFormWidget(
             transcription_options=self.transcription_options,
@@ -85,12 +151,6 @@ class FileTranscriberWidget(QWidget):
         self.form_widget.transcription_options_changed.connect(
             self.reset_transcriber_controls
         )
-
-        self.run_button = QPushButton(_("Run"), self)
-        self.run_button.setDefault(True)
-        self.run_button.clicked.connect(self.on_click_run)
-
-        layout.addWidget(self.form_widget)
 
         self.speaker_identification_options = self.load_speaker_identification_options()
         self.speaker_identification_options_widget: Optional[
@@ -114,24 +174,83 @@ class FileTranscriberWidget(QWidget):
             )
             group_layout = QVBoxLayout(speaker_identification_group_box)
             group_layout.addWidget(self.speaker_identification_options_widget)
-            layout.addWidget(speaker_identification_group_box)
+            self.form_widget.advanced_container_layout.addWidget(
+                speaker_identification_group_box
+            )
         else:
             self.speaker_identification_options.identify_speakers = False
 
-        layout.addWidget(self.run_button, 0, Qt.AlignmentFlag.AlignRight)
+        layout.addWidget(self.form_widget)
+        layout.addStretch(1)
+
+        # Action bar at bottom
+        self.run_button = QPushButton(_("Run"), self)
+        self.run_button.setDefault(True)
+        self.run_button.setCursor(Qt.CursorShape.PointingHandCursor)
+        self.run_button.setMinimumHeight(38)
+        self.run_button.setMinimumWidth(110)
+        self.run_button.setStyleSheet("""
+            QPushButton {
+                background-color: #2563eb;
+                color: #ffffff;
+                font-weight: bold;
+                border: 1px solid #1d4ed8;
+                border-radius: 6px;
+                padding: 6px 20px;
+            }
+            QPushButton:hover {
+                background-color: #1d4ed8;
+            }
+            QPushButton:pressed {
+                background-color: #1e40af;
+            }
+            QPushButton:focus {
+                border: 2px solid palette(window-text);
+                padding: 5px 19px;
+            }
+            QPushButton:disabled {
+                background-color: palette(button);
+                color: palette(button-text);
+                border-color: palette(mid);
+            }
+        """)
+        self.run_button.clicked.connect(self.on_click_run)
+
+        self.model_requirement = QWidget(self)
+        requirement_layout = QVBoxLayout(self.model_requirement)
+        requirement_layout.setContentsMargins(0, 0, 0, 0)
+        requirement_label = QLabel(_("Choose a model or enter its Hugging Face ID."), self)
+        requirement_label.setWordWrap(True)
+        requirement_layout.addWidget(requirement_label)
+        self.edit_model_button = QPushButton(_("Edit model"), self)
+        self.edit_model_button.clicked.connect(self.form_widget.focus_model_id)
+        requirement_layout.addWidget(
+            self.edit_model_button, alignment=Qt.AlignmentFlag.AlignLeft
+        )
+
+        action_layout = QHBoxLayout()
+        action_layout.addWidget(self.model_requirement)
+        action_layout.addStretch(1)
+        action_layout.addWidget(self.run_button, alignment=Qt.AlignmentFlag.AlignBottom)
+        layout.addLayout(action_layout)
 
         self.setLayout(layout)
-        self.setFixedWidth(self.sizeHint().width() + 50)
-        self.setFixedHeight(self.sizeHint().height())
-
+        self.setMinimumWidth(500)
         self.reset_transcriber_controls()
+        self.adjustSize()
+
+    def get_title_info(self) -> Tuple[str, str]:
+        if self.file_paths is not None and len(self.file_paths) > 0:
+            first_title = file_path_as_title(self.file_paths[0])
+            tooltip = "\n".join(self.file_paths)
+            return first_title, tooltip
+        if self.url is not None:
+            return self.url, self.url
+        return "", ""
 
     def get_title(self) -> str:
-        if self.file_paths is not None:
-            return ", ".join([file_path_as_title(path) for path in self.file_paths])
-        if self.url is not None:
-            return self.url
-        return ""
+        display, _ = self.get_title_info()
+        return display
 
     def load_preferences(self):
         self.settings.settings.beginGroup("file_transcriber")
@@ -187,7 +306,9 @@ class FileTranscriberWidget(QWidget):
         if model_path == "" and self.transcription_options.model.model_type != ModelType.OPEN_AI_WHISPER_API:
             show_model_download_error_dialog(
                 self,
-                self.tr("Model path is empty. Check BUZZ_MODEL_ROOT and ensure the model is available offline"),
+                _(
+                    "Model path is empty. Check BUZZ_MODEL_ROOT and ensure the model is available offline"
+                ),
             )
             return
 
@@ -223,17 +344,15 @@ class FileTranscriberWidget(QWidget):
         self.reset_transcriber_controls()
 
     def reset_transcriber_controls(self):
-        button_enabled = True
-        if (self.transcription_options.model.model_type == ModelType.FASTER_WHISPER
-                and self.transcription_options.model.whisper_model_size == WhisperModelSize.CUSTOM
-                and self.transcription_options.model.hugging_face_model_id == ""):
-            button_enabled = False
-
-        if (self.transcription_options.model.model_type == ModelType.HUGGING_FACE
-                and self.transcription_options.model.hugging_face_model_id == ""):
-            button_enabled = False
-
-        self.run_button.setEnabled(button_enabled)
+        model = self.transcription_options.model
+        requires_model_id = model.model_type == ModelType.HUGGING_FACE or (
+            model.model_type == ModelType.FASTER_WHISPER
+            and model.whisper_model_size == WhisperModelSize.CUSTOM
+        )
+        model_id = model.hugging_face_model_id or ""
+        missing_model_id = requires_model_id and not model_id.strip()
+        self.model_requirement.setVisible(missing_model_id)
+        self.run_button.setEnabled(not missing_model_id)
 
     def on_cancel_model_progress_dialog(self):
         self.reset_transcriber_controls()

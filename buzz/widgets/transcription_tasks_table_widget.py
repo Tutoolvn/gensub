@@ -6,10 +6,10 @@ from typing import Optional, List
 from uuid import UUID
 
 from PyQt6 import QtGui
-from PyQt6.QtCore import Qt
+from PyQt6.QtCore import QEvent, QSignalBlocker, QTimer, Qt
 from PyQt6.QtCore import pyqtSignal, QModelIndex
 from PyQt6.QtSql import QSqlTableModel, QSqlRecord
-from PyQt6.QtGui import QKeySequence
+from PyQt6.QtGui import QFontMetrics, QKeySequence
 from PyQt6.QtWidgets import (
     QApplication,
     QWidget,
@@ -64,7 +64,10 @@ class ColDef:
 
 
 def format_record_status_text(record: QSqlRecord) -> str:
-    status = FileTranscriptionTask.Status(record.value("status"))
+    try:
+        status = FileTranscriptionTask.Status(record.value("status"))
+    except ValueError:
+        return ""
     match status:
         case FileTranscriptionTask.Status.IN_PROGRESS:
             in_progress_label = _("In Progress")
@@ -77,12 +80,11 @@ def format_record_status_text(record: QSqlRecord) -> str:
                     elapsed_s = elapsed.total_seconds()
                     if elapsed_s > 2:
                         remaining_s = (1 - progress) * elapsed_s / progress
-                        # format seconds into human-readable string
-                        if remaining_s >= 60:
-                            eta_str = f"{int(remaining_s // 60)}m {int(remaining_s % 60)}s"
-                        else:
-                            eta_str = f"{int(remaining_s)}s"
-                        return f"{in_progress_label} ({progress:.0%}) — ETA: {eta_str}"
+                        eta_str = TranscriptionTasksTableWidget.format_timedelta(
+                            timedelta(seconds=remaining_s)
+                        )
+                        eta_label = _("ETA")
+                        return f"{in_progress_label} ({progress:.0%}) — {eta_label}: {eta_str}"
                 except (ValueError, OSError):
                     pass
             return f"{in_progress_label} ({progress:.0%})"
@@ -90,7 +92,7 @@ def format_record_status_text(record: QSqlRecord) -> str:
             status = _("Completed")
             started_at = record.value("time_started")
             completed_at = record.value("time_ended")
-            if started_at != "" and completed_at != "":
+            if started_at and completed_at:
                 status += f" ({TranscriptionTasksTableWidget.format_timedelta(datetime.fromisoformat(completed_at) - datetime.fromisoformat(started_at))})"
             return status
         case FileTranscriptionTask.Status.FAILED:
@@ -102,15 +104,16 @@ def format_record_status_text(record: QSqlRecord) -> str:
             return _("Queued")
         case FileTranscriptionTask.Status.SKIPPED:
             return _("Skipped")
-        case _: # Case to handle UNKNOWN status
-            return ""
+
+
+task_labels_by_value = {task.value: label for task, label in TASK_LABEL_TRANSLATIONS.items()}
 
 column_definitions = [
     ColDef(
         id="file_name",
         header=_("File Name / URL"),
         column=Column.FILE,
-        width=400,
+        width=280,
         delegate=RecordDelegate(
             text_getter=lambda record: record.value("name") or (
                 os.path.basename(record.value("file")) if record.value("file")
@@ -123,25 +126,26 @@ column_definitions = [
         id="model",
         header=_("Model"),
         column=Column.MODEL_TYPE,
-        width=180,
+        width=280,
         delegate=RecordDelegate(
             text_getter=lambda record: str(TranscriptionRecord.model(record))
+            if record.value("model_type") else ""
         ),
     ),
     ColDef(
         id="task",
         header=_("Task"),
         column=Column.TASK,
-        width=120,
+        width=170,
         delegate=RecordDelegate(
-            text_getter=lambda record: TASK_LABEL_TRANSLATIONS[Task(record.value("task"))]
+            text_getter=lambda record: task_labels_by_value.get(record.value("task"), "")
         ),
     ),
     ColDef(
         id="status",
         header=_("Status"),
         column=Column.STATUS,
-        width=180,
+        width=280,
         delegate=RecordDelegate(text_getter=format_record_status_text),
         hidden_toggleable=True,
     ),
@@ -150,12 +154,12 @@ column_definitions = [
         id="date_completed",
         header=_("Date Completed"),
         column=Column.TIME_ENDED,
-        width=180,
+        width=200,
         delegate=RecordDelegate(
             text_getter=lambda record: datetime.fromisoformat(
                 record.value("time_ended")
             ).strftime("%Y-%m-%d %H:%M:%S")
-            if record.value("time_ended") != ""
+            if record.value("time_ended")
             else ""
         ),
     ),    ColDef(
@@ -166,14 +170,14 @@ column_definitions = [
         delegate=RecordDelegate(
             text_getter=lambda record: datetime.fromisoformat(
                 record.value("time_queued")
-            ).strftime("%Y-%m-%d %H:%M:%S")
+            ).strftime("%Y-%m-%d %H:%M:%S") if record.value("time_queued") else ""
         ),
     ),
     ColDef(
         id="notes",
         header=_("Notes"),
         column=Column.NOTES,
-        width=300,
+        width=250,
         delegate=RecordDelegate(
             text_getter=lambda record: record.value("notes") or ""
         ),
@@ -206,45 +210,11 @@ class TranscriptionTasksTableHeaderView(QHeaderView):
         menu.exec(event.globalPos())
 
     def on_column_checked(self, column_index: int, checked: bool):
-        # Find the column definition for this index
-        column_def = None
-        for definition in column_definitions:
-            if definition.column.value == column_index:
-                column_def = definition
-                break
-
-        # If we're hiding the column, save its current width first
-        if not checked and not self.parent().isColumnHidden(column_index):
-            current_width = self.parent().columnWidth(column_index)
-            if current_width > 0:  # Only save if there's a meaningful width
-                self.parent().settings.begin_group(self.parent().settings.Key.TRANSCRIPTION_TASKS_TABLE_COLUMN_WIDTHS)
-                self.parent().settings.settings.setValue(column_def.id, current_width)
-                self.parent().settings.end_group()
-
-        # Update the visibility state on the table view (not header view)
-        self.parent().setColumnHidden(column_index, not checked)
-        
-        # Save current column order before any reloading
-        self.parent().save_column_order()
-        
-        # Save both visibility and widths after the change
-        self.parent().save_column_visibility()
-        self.parent().save_column_widths()
-        
-        # Ensure settings are synchronized
-        self.parent().settings.settings.sync()
-        
-        # Force a complete refresh of the table
-        self.parent().viewport().update()
-        self.parent().repaint()
-        self.parent().horizontalHeader().update()
-        self.parent().updateGeometry()
-        self.parent().adjustSize()
-        
-        # Force a model refresh to ensure the view is updated
-        self.parent().model().layoutChanged.emit()
-
-        self.parent().reload_column_order_from_settings()
+        table = self.parent()
+        table.setColumnHidden(column_index, not checked)
+        table.save_column_order()
+        table.save_column_visibility()
+        table.reload_column_order_from_settings()
 
 class TranscriptionTasksTableWidget(QTableView):
     return_clicked = pyqtSignal()
@@ -253,6 +223,8 @@ class TranscriptionTasksTableWidget(QTableView):
     def __init__(self, parent: Optional[QWidget] = None):
         super().__init__(parent)
         self.transcription_service = None
+        self._saved_column_widths = {}
+        self._fitting_columns = False
 
         self.setHorizontalHeader(TranscriptionTasksTableHeaderView(Qt.Orientation.Horizontal, self))
 
@@ -286,8 +258,11 @@ class TranscriptionTasksTableWidget(QTableView):
         self.model().select()
         self.setEditTriggers(QAbstractItemView.EditTrigger.NoEditTriggers)
         self.setSelectionBehavior(QAbstractItemView.SelectionBehavior.SelectRows)
+        self.setHorizontalScrollMode(QAbstractItemView.ScrollMode.ScrollPerPixel)
         self.verticalHeader().hide()
         self.setAlternatingRowColors(True)
+        self.verticalHeader().setSectionResizeMode(QHeaderView.ResizeMode.ResizeToContents)
+        self.verticalHeader().setResizeContentsPrecision(100)
         
         # Enable column sorting and moving
         self.setSortingEnabled(True)
@@ -300,14 +275,79 @@ class TranscriptionTasksTableWidget(QTableView):
         self.horizontalHeader().sectionMoved.connect(self.on_column_moved)
         self.horizontalHeader().sortIndicatorChanged.connect(self.on_sort_indicator_changed)
 
-        # Load saved column order, widths, and sort state
-        self.load_column_order()
-        self.load_column_widths()
+        self.reload_column_order_from_settings()
         self.load_sort_state()
 
+    def resizeEvent(self, event):
+        super().resizeEvent(event)
+        self.fit_column_widths()
 
-        # Reload column visibility after all reordering is complete
-        self.load_column_visibility()
+    def changeEvent(self, event):
+        super().changeEvent(event)
+        if event.type() == QEvent.Type.FontChange:
+            # The header may still be inheriting the new font during this event.
+            QTimer.singleShot(0, self.fit_column_widths)
+
+    def fit_column_widths(self):
+        if self._fitting_columns:
+            return
+
+        header = self.horizontalHeader()
+        metrics = QFontMetrics(self.font())
+        header_metrics = header.fontMetrics()
+        date_sample = "2000-01-01 00:00:00"
+        cell_samples = {
+            Column.TASK: max(TASK_LABEL_TRANSLATIONS.values(), key=metrics.horizontalAdvance),
+            Column.STATUS: f'{_("Completed")} ({self.format_timedelta(timedelta(minutes=59, seconds=59))})',
+            Column.TIME_ENDED: date_sample,
+            Column.TIME_QUEUED: date_sample,
+        }
+        minimums = {}
+        widths = {}
+        flexible = []
+        for definition in column_definitions:
+            index = definition.column.value
+            if self.isColumnHidden(index):
+                continue
+            if definition.id in self._saved_column_widths:
+                widths[index] = self._saved_column_widths[definition.id]
+                minimums[index] = widths[index]
+                continue
+            sample = cell_samples.get(definition.column)
+            # Keep room for header padding and a sort indicator on any column.
+            minimums[index] = header_metrics.horizontalAdvance(definition.header) + 24
+            if definition.column == Column.NOTES:
+                # Notes should have room for a short line even in a narrow window.
+                minimums[index] = max(minimums[index], metrics.horizontalAdvance("M" * 9))
+            if sample is None:
+                flexible.append(definition)
+                widths[index] = minimums[index]
+            else:
+                widest_word = max(map(metrics.horizontalAdvance, sample.split()))
+                minimums[index] = max(minimums[index], widest_word + 12)
+                widths[index] = max(minimums[index], metrics.horizontalAdvance(sample) + 16)
+
+        preferred_total = sum(widths.values())
+        available = self.viewport().width()
+        if available < preferred_total:
+            # Let cell text wrap as space runs out, while keeping headers legible.
+            minimum_total = sum(minimums.values())
+            extra = max(0, available - minimum_total)
+            for index, minimum in minimums.items():
+                expansion = widths[index] - minimum
+                widths[index] = minimum + extra * expansion // max(1, preferred_total - minimum_total)
+        else:
+            total_weight = sum(definition.width for definition in flexible)
+            for definition in flexible:
+                share = (available - preferred_total) * definition.width // total_weight
+                widths[definition.column.value] += share
+
+        self._fitting_columns = True
+        try:
+            for index, width in widths.items():
+                self.setColumnWidth(index, width)
+        finally:
+            self._fitting_columns = False
 
     def contextMenuEvent(self, event):
         menu = QMenu(self)
@@ -344,7 +384,8 @@ class TranscriptionTasksTableWidget(QTableView):
 
     def on_column_resized(self, logical_index: int, old_size: int, new_size: int):
         """Handle column resize events"""
-        self.save_column_widths()
+        if not self._fitting_columns and old_size > 0 and new_size > 0:
+            self.save_column_widths(logical_index)
 
     def on_column_moved(self, logical_index: int, old_visual_index: int, new_visual_index: int):
         """Handle column move events"""
@@ -361,14 +402,17 @@ class TranscriptionTasksTableWidget(QTableView):
         if index.column() == Column.NOTES.value:
             self.on_notes_action()
 
-    def save_column_widths(self):
+    def save_column_widths(self, column_index=None):
         """Save current column widths to settings"""
         self.settings.begin_group(Settings.Key.TRANSCRIPTION_TASKS_TABLE_COLUMN_WIDTHS)
         for definition in column_definitions:
-            # Only save width if column is visible and has a meaningful width
-            if not self.isColumnHidden(definition.column.value):
-                width = self.columnWidth(definition.column.value)
-                if width > 0:  # Only save if there's a meaningful width
+            index = definition.column.value
+            if column_index is not None and index != column_index:
+                continue
+            if not self.isColumnHidden(index):
+                width = self.columnWidth(index)
+                if width > 0:
+                    self._saved_column_widths[definition.id] = width
                     self.settings.settings.setValue(definition.id, width)
         self.settings.end_group()
 
@@ -387,13 +431,17 @@ class TranscriptionTasksTableWidget(QTableView):
 
     def load_column_widths(self):
         """Load saved column widths from settings"""
+        self._saved_column_widths.clear()
         self.settings.begin_group(Settings.Key.TRANSCRIPTION_TASKS_TABLE_COLUMN_WIDTHS)
         for definition in column_definitions:
-            if definition.width is not None:  # Only load if column has a default width
-                saved_width = self.settings.settings.value(definition.id, definition.width)
-                if saved_width is not None:
-                    self.setColumnWidth(definition.column.value, int(saved_width))
+            width = self.settings.settings.value(definition.id)
+            if width is not None:
+                try:
+                    self._saved_column_widths[definition.id] = int(width)
+                except (TypeError, ValueError):
+                    pass
         self.settings.end_group()
+        self.fit_column_widths()
 
     def save_sort_state(self):
         """Save current sort state to settings"""
@@ -421,7 +469,7 @@ class TranscriptionTasksTableWidget(QTableView):
             visible = True
             if definition.hidden_toggleable:
                 value = self.settings.settings.value(definition.id, "true")
-                visible = value in {"true", "True", True}
+                visible = str(value).lower() in {"true", "1", "yes"}
             
             self.setColumnHidden(definition.column.value, not visible)
         self.settings.end_group()
@@ -444,34 +492,20 @@ class TranscriptionTasksTableWidget(QTableView):
         
         self.settings.end_group()
         
-        # Apply the saved order
-        if column_positions:
-            header = self.horizontalHeader()
-            for logical_index, visual_position in column_positions.items():
+        if not column_positions:
+            column_positions = {
+                definition.column.value: position
+                for position, definition in enumerate(column_definitions)
+            }
+
+        header = self.horizontalHeader()
+        with QSignalBlocker(header):
+            for logical_index, visual_position in sorted(column_positions.items(), key=lambda item: item[1]):
                 if 0 <= visual_position < header.count():
                     header.moveSection(header.visualIndex(logical_index), visual_position)
     
     def reset_column_order(self):
         """Reset column order to default"""
-
-        # Reset column widths to defaults
-        for definition in column_definitions:
-            if definition.width is not None:
-                self.setColumnWidth(definition.column.value, definition.width)
-
-        # Show all columns
-        for definition in column_definitions:
-            self.setColumnHidden(definition.column.value, False)
-
-        # Restore default column order
-        header = self.horizontalHeader()
-        # Move each section to its default position in order
-        # To avoid index shifting, move from left to right
-        for target_visual_index, definition in enumerate(column_definitions):
-            logical_index = definition.column.value
-            current_visual_index = header.visualIndex(logical_index)
-            if current_visual_index != target_visual_index:
-                header.moveSection(current_visual_index, target_visual_index)
 
         # Reset sort to default (TIME_QUEUED descending)
         self.sortByColumn(Column.TIME_QUEUED.value, Qt.SortOrder.DescendingOrder)
@@ -485,13 +519,15 @@ class TranscriptionTasksTableWidget(QTableView):
         self.settings.settings.remove("")
         self.settings.end_group()
 
+        self.settings.begin_group(Settings.Key.TRANSCRIPTION_TASKS_TABLE_COLUMN_VISIBILITY)
+        self.settings.settings.remove("")
+        self.settings.end_group()
+
         self.settings.begin_group(Settings.Key.TRANSCRIPTION_TASKS_TABLE_SORT_STATE)
         self.settings.settings.remove("")
         self.settings.end_group()
 
-        # Save the reset state for visibility, widths, and sort
-        self.save_column_visibility()
-        self.save_column_widths()
+        self.reload_column_order_from_settings()
         self.save_sort_state()
 
         # Force a refresh of the table layout
@@ -501,65 +537,9 @@ class TranscriptionTasksTableWidget(QTableView):
 
     def reload_column_order_from_settings(self):
         """Reload column order, width, and visibility from settings"""
-
-        # --- Load column visibility ---
-        self.settings.begin_group(Settings.Key.TRANSCRIPTION_TASKS_TABLE_COLUMN_VISIBILITY)
-        visibility_settings = {}
-        for definition in column_definitions:
-            vis = self.settings.settings.value(definition.id)
-            if vis is not None:
-                visibility_settings[definition.id] = str(vis).lower() not in ("0", "false", "no")
-        self.settings.end_group()
-
-        # --- Load column widths ---
-        self.settings.begin_group(Settings.Key.TRANSCRIPTION_TASKS_TABLE_COLUMN_WIDTHS)
-        width_settings = {}
-        for definition in column_definitions:
-            width = self.settings.settings.value(definition.id)
-            if width is not None:
-                try:
-                    width_settings[definition.id] = int(width)
-                except Exception:
-                    pass
-        self.settings.end_group()
-
-        # --- Load column order ---
-        self.settings.begin_group(Settings.Key.TRANSCRIPTION_TASKS_TABLE_COLUMN_ORDER)
-        order_settings = {}
-        for definition in column_definitions:
-            pos = self.settings.settings.value(definition.id)
-            if pos is not None:
-                try:
-                    order_settings[definition.column.value] = int(pos)
-                except Exception:
-                    pass
-        self.settings.end_group()
-
-        # --- Apply visibility, widths, and order ---
-        header = self.horizontalHeader()
-
-        # First, set visibility and width for each column
-        for definition in column_definitions:
-            is_visible = visibility_settings.get(definition.id, True)
-            width = width_settings.get(definition.id, definition.width)
-            self.setColumnHidden(definition.column.value, not is_visible)
-            if width is not None:
-                self.setColumnWidth(definition.column.value, max(width, 100))
-
-        # Then, apply column order
-        # Build a list of (logical_index, visual_position) for ALL columns (including hidden ones)
-        all_columns = [
-            (definition.column.value, order_settings.get(definition.column.value, idx))
-            for idx, definition in enumerate(column_definitions)
-        ]
-        # Sort by saved visual position
-        all_columns.sort(key=lambda x: x[1])
-
-        # Move sections to match the saved order
-        for target_visual, (logical_index, _) in enumerate(all_columns):
-            current_visual = header.visualIndex(logical_index)
-            if current_visual != target_visual:
-                header.moveSection(current_visual, target_visual)
+        self.load_column_order()
+        self.load_column_visibility()
+        self.load_column_widths()
 
     def copy_selected_fields(self):
         selected_text = ""
@@ -641,15 +621,15 @@ class TranscriptionTasksTableWidget(QTableView):
 
     @staticmethod
     def format_timedelta(delta: timedelta):
-        mm, ss = divmod(delta.seconds, 60)
-        result = f"{ss}s"
-        if mm == 0:
-            return result
-        hh, mm = divmod(mm, 60)
-        result = f"{mm}m {result}"
-        if hh == 0:
-            return result
-        return f"{hh}h {result}"
+        minutes, seconds = divmod(max(0, int(delta.total_seconds())), 60)
+        hours, minutes = divmod(minutes, 60)
+        if hours:
+            return _("{hours} hr {minutes} min {seconds} sec").format(
+                hours=hours, minutes=minutes, seconds=seconds
+            )
+        if minutes:
+            return _("{minutes} min {seconds} sec").format(minutes=minutes, seconds=seconds)
+        return _("{seconds} sec").format(seconds=seconds)
 
     def on_rename_action(self):
         selected_rows = self.selectionModel().selectedRows()

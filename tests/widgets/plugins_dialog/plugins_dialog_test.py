@@ -62,6 +62,19 @@ def manager():
 
 
 class TestRefresh:
+    def test_localizes_bundled_plugin_metadata(self, qtbot, monkeypatch):
+        monkeypatch.setattr(
+            "buzz.widgets.plugins_dialog.plugins_dialog._", lambda text: f"vi {text}"
+        )
+        manager = _FakeManager([
+            _FakePlugin("export_docx", "Export to DOCX", "Export a Word document"),
+            _FakePlugin("third_party", "Export to DOCX", "Export a Word document"),
+        ])
+        dialog = PluginsDialog(manager)
+        qtbot.add_widget(dialog)
+        assert dialog.list_widget.item(0).text() == "<b>vi Export to DOCX</b><br>vi Export a Word document"
+        assert dialog.list_widget.item(1).text() == "<b>Export to DOCX</b><br>Export a Word document"
+
     def test_populates_list_with_check_states(self, qtbot, manager):
         manager.enabled["b"] = False
         dialog = PluginsDialog(manager)

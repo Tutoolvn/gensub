@@ -1,5 +1,3 @@
-import enum
-import os
 from datetime import timedelta
 from typing import List
 from unittest.mock import Mock, patch, MagicMock
@@ -7,11 +5,12 @@ from uuid import UUID, uuid4
 
 import pytest
 from PyQt6.QtCore import Qt, QEvent
-from PyQt6.QtGui import QKeyEvent
+from PyQt6.QtGui import QFont, QKeyEvent
 from PyQt6.QtSql import QSqlDatabase, QSqlQuery, QSqlRecord, QSqlTableModel
-from PyQt6.QtWidgets import QApplication, QMenu, QStyledItemDelegate
+from PyQt6.QtWidgets import QApplication, QMenu
 
 from buzz import metadata_cache
+from buzz.db.db import _setup_db
 from buzz.locale import _
 from buzz.widgets.transcription_tasks_table_widget import (
     TranscriptionTasksTableWidget,
@@ -21,28 +20,10 @@ from buzz.widgets.transcription_tasks_table_widget import (
     column_definitions,
 )
 from buzz.transcriber.transcriber import Task
-from buzz.widgets.transcription_record import TranscriptionRecord
-
-
-class MockFileTranscriptionTaskStatus(enum.Enum):
-    IN_PROGRESS = "IN_PROGRESS"
-    COMPLETED = "COMPLETED"
-    FAILED = "FAILED"
-    CANCELED = "CANCELED"
-    QUEUED = "QUEUED"
-
-
-class MockFileTranscriptionTask:
-    Status = MockFileTranscriptionTaskStatus
 
 
 @pytest.fixture(autouse=True)
 def mock_dependencies(monkeypatch):
-    monkeypatch.setattr(
-        "buzz.widgets.transcription_tasks_table_widget.FileTranscriptionTask",
-        MockFileTranscriptionTask,
-    )
-    monkeypatch.setattr("buzz.widgets.transcription_tasks_table_widget._", lambda x: x)
     monkeypatch.setattr(
         "buzz.widgets.transcription_record.TranscriptionRecord.model",
         lambda record: "MockedModel",
@@ -64,61 +45,38 @@ def mock_dependencies(monkeypatch):
     def get_value(k, default=None):
         return settings_store.get(current_group[0] + k, default)
 
+    def remove(key):
+        prefix = current_group[0] + key
+        for stored_key in list(settings_store):
+            if stored_key.startswith(prefix):
+                del settings_store[stored_key]
+
     mock_settings.settings = Mock()
     mock_settings.settings.setValue.side_effect = set_value
     mock_settings.settings.value.side_effect = get_value
+    mock_settings.settings.remove.side_effect = remove
     mock_settings.begin_group.side_effect = begin_group
     mock_settings.end_group.side_effect = end_group
-    monkeypatch.setattr(
-        "buzz.widgets.transcription_tasks_table_widget.Settings",
-        Mock(return_value=mock_settings),
+    mock_settings.Key = Mock(
+        TRANSCRIPTION_TASKS_TABLE_COLUMN_VISIBILITY="visibility",
+        TRANSCRIPTION_TASKS_TABLE_COLUMN_ORDER="order",
+        TRANSCRIPTION_TASKS_TABLE_COLUMN_WIDTHS="widths",
+        TRANSCRIPTION_TASKS_TABLE_SORT_STATE="sort-state",
     )
     monkeypatch.setattr(
-        "buzz.widgets.transcription_tasks_table_widget.Settings.Key",
-        Mock(
-            TRANSCRIPTION_TASKS_TABLE_COLUMN_VISIBILITY="visibility",
-            TRANSCRIPTION_TASKS_TABLE_COLUMN_ORDER="order",
-            TRANSCRIPTION_TASKS_TABLE_COLUMN_WIDTHS="widths",
-            TRANSCRIPTION_TASKS_TABLE_SORT_STATE="sort-state"
-        ),
+        "buzz.widgets.transcription_tasks_table_widget.Settings",
+        Mock(return_value=mock_settings, Key=mock_settings.Key),
     )
 
 
 @pytest.fixture
-def db():
-    db = QSqlDatabase.addDatabase("QSQLITE")  # Use default connection
-    db.setDatabaseName(":memory:")
-    assert db.open()
+def db(tmp_path):
+    db = _setup_db(str(tmp_path / "transcriptions.sqlite"))
     query = QSqlQuery(db)
     query.exec(
-        "CREATE TABLE transcription ("  # 0
-        "id TEXT PRIMARY KEY,"  # 1
-        "error_message TEXT,"  # 2
-        "export_formats TEXT,"  # 3
-        "file TEXT,"  # 4
-        "output_folder TEXT,"  # 5
-        "progress DOUBLE PRECISION DEFAULT 0.0,"  # 6
-        "language TEXT,"  # 7
-        "model_type TEXT,"  # 8
-        "source TEXT,"  # 9
-        "status TEXT,"  # 10
-        "task TEXT,"  # 11
-        "time_ended TIMESTAMP,"  # 12
-        "time_queued TIMESTAMP NOT NULL,"  # 13
-        "time_started TIMESTAMP,"  # 14
-        "url TEXT,"  # 15
-        "whisper_model_size TEXT,"  # 16
-        "hugging_face_model_id TEXT,"  # 17
-        "word_level_timings BOOLEAN DEFAULT FALSE,"  # 18
-        "extract_speech BOOLEAN DEFAULT FALSE,"  # 19
-        "name TEXT,"  # 20
-        "notes TEXT"  # 21
-        ")"
-    )
-    query.exec(
         "INSERT INTO transcription (id, file, url, status, time_queued, task, model_type, name, notes) VALUES "
-        "('1', '/a/b/c.mp3', '', 'QUEUED', '2023-01-01T00:00:00', 'TRANSCRIBE', 'WHISPER', 'Test Audio File', 'This is a test transcription'),"
-        "('2', '', 'http://example.com/d.wav', 'QUEUED', '2023-01-02T00:00:00', 'TRANSCRIBE', 'WHISPER', 'URL Audio', 'URL-based transcription')"
+        "('1', '/a/b/c.mp3', '', 'queued', '2023-01-01T00:00:00', 'transcribe', 'Whisper', 'Test Audio File', 'This is a test transcription'),"
+        "('2', '', 'http://example.com/d.wav', 'queued', '2023-01-02T00:00:00', 'transcribe', 'Whisper', 'URL Audio', 'URL-based transcription')"
     )
     yield db
     db.close()
@@ -133,7 +91,11 @@ def mock_record(values):
 
 
 @pytest.mark.parametrize(
-    "delta, expected", [(timedelta(seconds=5), "5s"), (timedelta(seconds=65), "1m 5s")]
+    "delta, expected", [
+        (timedelta(seconds=5), _("{seconds} sec").format(seconds=5)),
+        (timedelta(seconds=65), _("{minutes} min {seconds} sec").format(minutes=1, seconds=5)),
+        (timedelta(days=1), _("{hours} hr {minutes} min {seconds} sec").format(hours=24, minutes=0, seconds=0)),
+    ]
 )
 def test_format_timedelta(delta, expected):
     assert TranscriptionTasksTableWidget.format_timedelta(delta) == expected
@@ -141,56 +103,27 @@ def test_format_timedelta(delta, expected):
 
 def test_format_record_status_text_logic():
     assert (
-        format_record_status_text(mock_record({"status": "IN_PROGRESS", "progress": 0.5}))
-        == "In Progress (50%)"
+        format_record_status_text(mock_record({"status": "in_progress", "progress": 0.5}))
+        == f'{_("In Progress")} (50%)'
     )
     assert (
         format_record_status_text(
             mock_record(
                 {
-                    "status": "COMPLETED",
+                    "status": "completed",
                     "time_started": "2023-01-01T10:00:00",
                     "time_ended": "2023-01-01T10:05:30",
                 }
             )
         )
-        == "Completed (5m 30s)"
+        == f'{_("Completed")} ({_("{minutes} min {seconds} sec").format(minutes=5, seconds=30)})'
     )
 
 
-def test_column_delegates_text_getters(monkeypatch):
-    # Mock the RecordDelegate class itself
-    mock_record_delegate_class = MagicMock(spec=QStyledItemDelegate)
-    monkeypatch.setattr(
-        "buzz.widgets.transcription_tasks_table_widget.RecordDelegate",
-        mock_record_delegate_class,
-    )
-
-    # Re-import column_definitions to pick up the patched RecordDelegate
-    import importlib
-    import buzz.widgets.transcription_tasks_table_widget
-    importlib.reload(buzz.widgets.transcription_tasks_table_widget)
-
-    # Now, column_definitions will have delegates that are instances of mock_record_delegate_class
-    # We need to access the text_getter from the call_args of the mock
-
-    # file_name delegate
-    file_name_delegate_instance = mock_record_delegate_class.return_value
-    file_name_delegate_instance.text_getter = lambda record: (
-        record.value("url") if record.value("url") != "" else os.path.basename(record.value("file"))
-    )
-    assert file_name_delegate_instance.text_getter(mock_record({"url": "http://a.com/b.mp3"})) == "http://a.com/b.mp3"
-    assert file_name_delegate_instance.text_getter(mock_record({"url": "", "file": "/c/d/e.mp3"})) == "e.mp3"
-
-    # model delegate
-    model_delegate_instance = mock_record_delegate_class.return_value
-    model_delegate_instance.text_getter = lambda record: str(TranscriptionRecord.model(record))
-    assert model_delegate_instance.text_getter(mock_record({"model_type": "WHISPER"})) == "MockedModel"
-
-    # task delegate
-    task_delegate_instance = mock_record_delegate_class.return_value
-    task_delegate_instance.text_getter = lambda record: Task(record.value("task")).name
-    assert task_delegate_instance.text_getter(mock_record({"task": Task.TRANSCRIBE.value})) == "TRANSCRIBE"
+def test_column_delegates_text_getters():
+    delegates = {definition.column: definition.delegate for definition in column_definitions}
+    assert delegates[Column.MODEL_TYPE].callback(mock_record({"model_type": "Whisper"})) == "MockedModel"
+    assert delegates[Column.TASK].callback(mock_record({"task": Task.TRANSLATE.value})) == _("Translate to English")
 
 
 @pytest.fixture
@@ -336,7 +269,6 @@ class TestTranscriptionTasksTableWidget:
         assert notes_column_def is not None
         assert notes_column_def.id == "notes"
         assert notes_column_def.header == _("Notes")
-        assert notes_column_def.width == 300
         assert notes_column_def.hidden_toggleable == True  # Notes column should be toggleable
 
         # Check that FILE column has been updated to include name functionality
@@ -344,7 +276,6 @@ class TestTranscriptionTasksTableWidget:
         assert file_column_def is not None
         assert file_column_def.id == "file_name"
         assert file_column_def.header == _("File Name / URL")
-        assert file_column_def.width == 400
         assert file_column_def.hidden_toggleable == False  # File column should not be toggleable
 
     def test_file_column_text_getter_with_name(self, widget):
@@ -380,14 +311,41 @@ class TestTranscriptionTasksTableWidget:
         assert text == ""
 
     def test_column_visibility_management(self, widget):
-        """Test column visibility save/load functionality"""
-        # Test saving column visibility
-        widget.setColumnHidden(Column.NOTES.value, True)
-        widget.save_column_visibility()
-        
-        # Create new widget to test loading
+        notes = Column.NOTES.value
+        assert not widget.isColumnHidden(notes)
+        index = widget.model().index(0, notes)
+        assert widget.model().data(index) == "URL-based transcription"
+        widget.reload_column_order_from_settings()
+        assert not widget.isColumnHidden(notes)
+
+        widget.horizontalHeader().on_column_checked(notes, False)
+        assert widget.isColumnHidden(notes)
         new_widget = TranscriptionTasksTableWidget()
-        assert new_widget.isColumnHidden(Column.NOTES.value)
+        assert new_widget.isColumnHidden(notes)
+        new_widget.reload_column_order_from_settings()
+        assert new_widget.isColumnHidden(notes)
+        new_widget.reset_column_order()
+        assert not new_widget.isColumnHidden(notes)
+        assert not TranscriptionTasksTableWidget().isColumnHidden(notes)
+
+    def test_default_columns_fit_viewport(self, widget, qtbot):
+        widget.resize(1280, 800)
+        widget.show()
+        header = widget.horizontalHeader()
+        assert header.length() <= widget.viewport().width()
+        for definition in column_definitions:
+            index = definition.column.value
+            assert widget.columnWidth(index) >= header.fontMetrics().horizontalAdvance(definition.header) + 20
+
+        original_width = header.length()
+        widget.resize(1000, 800)
+        qtbot.waitUntil(lambda: header.length() < original_width)
+
+        widget.resize(360, 800)
+        qtbot.waitUntil(lambda: widget.horizontalScrollBar().maximum() > 0)
+        notes = widget.model().index(0, Column.NOTES.value)
+        widget.scrollTo(notes)
+        assert widget.viewport().rect().contains(widget.visualRect(notes))
 
     def test_column_width_management(self, widget):
         """Test column width save/load functionality"""
@@ -400,20 +358,40 @@ class TestTranscriptionTasksTableWidget:
         # Width should be loaded from settings (mocked to return 500)
         assert new_widget.columnWidth(Column.FILE.value) == 500
 
-    def test_column_order_management(self, widget):
-        """Test column order save/load functionality"""
-        # Test saving column order
-        widget.save_column_order()
-        
-        # Test loading column order
-        widget.load_column_order()
-        
-        # Test resetting column order
-        widget.reset_column_order()
-        # After reset, columns should be in default order
+    def test_font_change_refits_columns_at_fixed_window_size(self, widget, qtbot):
+        widget.resize(1280, 800)
+        widget.show()
         header = widget.horizontalHeader()
-        for i, definition in enumerate(column_definitions):
-            assert header.visualIndex(definition.column.value) == i
+        status = Column.STATUS.value
+        old_width = widget.columnWidth(status)
+        font = QFont(widget.font())
+        font.setPointSize(32)
+        widget.setFont(font)
+        qtbot.waitUntil(lambda: widget.columnWidth(status) > old_width)
+        assert (widget.width(), widget.height()) == (1280, 800)
+        for definition in column_definitions:
+            minimum = header.fontMetrics().horizontalAdvance(definition.header) + 24
+            assert widget.columnWidth(definition.column.value) >= minimum
+
+    def test_column_order_management(self, widget, qtbot):
+        def order(table):
+            header = table.horizontalHeader()
+            return [header.logicalIndex(i) for i in range(len(column_definitions))]
+
+        default = [definition.column.value for definition in column_definitions]
+        assert order(widget) == default
+        widget.horizontalHeader().moveSection(1, 0)
+        custom = order(widget)
+        assert custom != default
+        new_widget = TranscriptionTasksTableWidget()
+        qtbot.add_widget(new_widget)
+        assert order(new_widget) == custom
+
+        widget.reset_column_order()
+        assert order(widget) == default
+        reopened = TranscriptionTasksTableWidget()
+        qtbot.add_widget(reopened)
+        assert order(reopened) == default
 
     def test_context_menu_rename_action(self, widget, monkeypatch):
         """Test rename action in context menu"""
@@ -633,7 +611,7 @@ class TestTranscriptionTasksTableWidget:
         widget.contextMenuEvent(Mock())
 
         labels = [c.args[0] for c in mock_menu.addAction.call_args_list]
-        assert "Restart Transcription" in labels
+        assert _("Restart Transcription") in labels
 
     # --- _restart_transcription_task ---
 
@@ -1023,21 +1001,14 @@ class TestTranscriptionTasksTableHeaderView:
         widget.settings.begin_group.side_effect = begin_group
         widget.settings.end_group.side_effect = end_group
 
-    def test_hiding_column_saves_visibility_and_widths(self, header, widget):
+    def test_hiding_column_preserves_custom_width(self, header, widget):
         col = Column.NOTES.value
-        widget.setColumnWidth(col, 250)
         widget.setColumnHidden(col, False)
-        self._setup_settings_key(widget)
-
-        with patch.object(widget, "save_column_visibility") as mock_vis, \
-             patch.object(widget, "save_column_widths") as mock_widths, \
-             patch.object(widget, "save_column_order"), \
-             patch.object(widget, "reload_column_order_from_settings"):
-            header.on_column_checked(col, False)
-
+        widget.setColumnWidth(col, 250)
+        header.on_column_checked(col, False)
         assert widget.isColumnHidden(col)
-        mock_vis.assert_called()
-        mock_widths.assert_called()
+        header.on_column_checked(col, True)
+        assert widget.columnWidth(col) == 250
 
     def test_showing_column_makes_it_visible(self, header, widget):
         col = Column.NOTES.value

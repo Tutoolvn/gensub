@@ -2,7 +2,9 @@ import copy
 from typing import Optional
 
 from PyQt6.QtCore import pyqtSignal
-from PyQt6.QtWidgets import QDialog, QWidget, QVBoxLayout, QTabWidget, QDialogButtonBox
+from PyQt6.QtWidgets import (
+    QDialog, QDialogButtonBox, QFrame, QScrollArea, QTabWidget, QVBoxLayout, QWidget,
+)
 
 from buzz.locale import _
 from buzz.settings.shortcuts import Shortcuts
@@ -47,20 +49,28 @@ class PreferencesDialog(QDialog):
 
         general_tab_widget = GeneralPreferencesWidget(parent=self)
         general_tab_widget.openai_api_key_changed.connect(self.openai_api_key_changed)
-        tab_widget.addTab(general_tab_widget, _("General"))
 
         models_tab_widget = ModelsPreferencesWidget(parent=self)
-        tab_widget.addTab(models_tab_widget, _("Models"))
 
         shortcuts_table_widget = ShortcutsEditorPreferencesWidget(shortcuts, self)
         shortcuts_table_widget.shortcuts_changed.connect(self.shortcuts_changed)
-        tab_widget.addTab(shortcuts_table_widget, _("Shortcuts"))
 
         folder_watch_widget = FolderWatchPreferencesWidget(
             config=self.updated_preferences.folder_watch, parent=self
         )
         folder_watch_widget.config_changed.connect(self.folder_watch_config_changed)
-        tab_widget.addTab(folder_watch_widget, _("Folder Watch"))
+
+        for page, title in (
+            (general_tab_widget, _("General")),
+            (models_tab_widget, _("Models")),
+            (shortcuts_table_widget, _("Shortcuts")),
+            (folder_watch_widget, _("Folder Watch")),
+        ):
+            scroll_area = QScrollArea(tab_widget)
+            scroll_area.setFrameShape(QFrame.Shape.NoFrame)
+            scroll_area.setWidgetResizable(True)
+            scroll_area.setWidget(page)
+            tab_widget.addTab(scroll_area, title)
 
         button_box = QDialogButtonBox(
             QDialogButtonBox.StandardButton.Ok | QDialogButtonBox.StandardButton.Cancel,

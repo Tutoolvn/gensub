@@ -327,7 +327,7 @@ class TranscriptionViewerWidget(QWidget):
         toolbar.addWidget(export_tool_button)
 
         translate_button = QToolButton()
-        translate_button.setText(_("Translate"))
+        translate_button.setText(_("Translate with AI"))
         translate_button.setIcon(TranslateIcon(self))
         translate_button.setToolButtonStyle(
             Qt.ToolButtonStyle.ToolButtonTextBesideIcon
@@ -529,7 +529,7 @@ class TranscriptionViewerWidget(QWidget):
         loop_layout.addWidget(separator1)
 
         # Speed controls
-        speed_label = QLabel("Speed:")
+        speed_label = QLabel(_("Speed:"))
         speed_label.setStyleSheet("font-weight: bold;")
         loop_layout.addWidget(speed_label)
 

@@ -1,7 +1,7 @@
 from unittest.mock import MagicMock
 
 import pytest
-from PyQt6.QtWidgets import QCheckBox, QPlainTextEdit
+from PyQt6.QtWidgets import QCheckBox, QLabel, QPlainTextEdit
 
 from buzz.plugins.base import ConfigField, ConfigFieldType, PluginMetadata
 from buzz.widgets.line_edit import LineEdit
@@ -55,6 +55,26 @@ class TestCoerceBool:
 
 
 class TestEditorFactory:
+    def test_localizes_bundled_plugin_settings(self, qtbot, monkeypatch):
+        monkeypatch.setattr(
+            "buzz.widgets.plugins_dialog.plugin_settings_dialog._",
+            lambda text: f"vi {text}",
+        )
+        field = ConfigField(
+            key="folder", label="Output folder", description="Optional",
+            placeholder="Pick a folder",
+        )
+        manager = _make_manager([field])
+        manager.plugins["export_docx"] = manager.plugins.pop("my_plugin")
+        dialog = PluginSettingsDialog(manager, "export_docx")
+        qtbot.add_widget(dialog)
+        assert dialog.windowTitle() == "vi My Plugin"
+        labels = {label.text() for label in dialog.findChildren(QLabel)}
+        assert labels == {"vi A demo plugin", "vi Output folder"}
+        editor = dialog.findChild(LineEdit)
+        assert editor.toolTip() == "vi Optional"
+        assert editor.placeholderText() == "vi Pick a folder"
+
     def test_bool_field_creates_checkbox(self, qtbot):
         fields = [ConfigField(key="flag", label="Flag", type=ConfigFieldType.BOOL)]
         manager = _make_manager(fields, {"flag": True})

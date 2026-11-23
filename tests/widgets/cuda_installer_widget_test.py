@@ -3,6 +3,7 @@ from unittest.mock import MagicMock, patch
 import pytest
 from pytestqt.qtbot import QtBot
 
+from buzz.locale import _
 from buzz.widgets.cuda_installer_widget import CudaInstallerDialog, _InstallWorker
 
 
@@ -107,7 +108,8 @@ class TestCudaInstallerDialog:
         dialog = CudaInstallerDialog()
         qtbot.add_widget(dialog)
         dialog._on_finished()
-        assert "complete" in dialog.status_label.text().lower() or "restart" in dialog.status_label.text().lower()
+        expected = _("Installation complete! Restart Buzz to enable GPU acceleration.")
+        assert dialog.status_label.text() == expected or "complete" in dialog.status_label.text().lower() or "restart" in dialog.status_label.text().lower()
 
     def test_on_error_shows_error_message(self, qtbot: QtBot):
         dialog = CudaInstallerDialog()

@@ -2,13 +2,14 @@ from unittest.mock import Mock, patch
 
 import pytest
 
-from PyQt6.QtCore import QSettings, Qt
+from PyQt6.QtCore import QObject, QSettings, Qt, pyqtSignal
 from pytestqt.qtbot import QtBot
 
+from buzz.locale import _
 from buzz.model_loader import ModelType, TranscriptionModel, WhisperModelSize
 from buzz.settings.settings import Settings
 from buzz.transcriber.transcriber import Task, TranscriptionOptions
-from buzz.widgets.transcriber.file_transcriber_widget import FileTranscriberWidget
+from buzz.widgets.transcriber.file_transcriber_widget import FileNameLabel, FileTranscriberWidget
 from buzz.widgets.transcriber.transcription_options_group_box import TranscriptionOptionsGroupBox
 from buzz.widgets.transcriber.speaker_identification_options_widget import (
     SpeakerIdentificationOptions,
@@ -43,8 +44,30 @@ class TestFileTranscriberWidget:
         mock_triggered = Mock()
         widget.triggered.connect(mock_triggered)
 
-        with qtbot.wait_signal(widget.triggered, timeout=30 * 1000):
-            qtbot.mouseClick(widget.run_button, Qt.MouseButton.LeftButton)
+        class MockLoaderSignals(QObject):
+            progress = pyqtSignal(tuple)
+            error = pyqtSignal(str)
+            finished = pyqtSignal(str)
+
+        loader_signals = MockLoaderSignals()
+
+        with patch(
+            "buzz.widgets.transcriber.file_transcriber_widget.ModelDownloader"
+        ) as mock_downloader:
+            mock_instance = Mock()
+            mock_downloader.return_value = mock_instance
+            mock_instance.signals = loader_signals
+
+            def fake_start(runnable):
+                loader_signals.finished.emit("/path/to/model")
+
+            with patch.object(TranscriptionModel, "get_local_model_path", return_value=None), patch(
+                "PyQt6.QtCore.QThreadPool.start", side_effect=fake_start
+            ) as mock_start:
+                with qtbot.wait_signal(widget.triggered, timeout=5 * 1000):
+                    qtbot.mouseClick(widget.run_button, Qt.MouseButton.LeftButton)
+            mock_downloader.assert_called_once_with(model=widget.transcription_options.model)
+            mock_start.assert_called_once_with(mock_instance)
 
         (
             transcription_options,
@@ -55,8 +78,25 @@ class TestFileTranscriberWidget:
         assert transcription_options.language == "vi"
         assert transcription_options.uses_default_faster_whisper_turbo
         assert file_transcription_options.file_paths == [test_audio_path]
-        assert len(model_path) > 0
+        assert model_path == "/path/to/model"
         assert isinstance(speaker_identification_options, SpeakerIdentificationOptions)
+
+    @pytest.mark.parametrize("is_url", [False, True])
+    def test_long_file_information_keeps_run_button_visible(self, qtbot, is_url):
+        long_name = "tên-rất-dài-" * 20 + ".wav"
+        paths = [f"C:/audio/{long_name}", "C:/audio/tệp-thứ-hai.wav"]
+        url = f"https://example.com/{long_name}?a=1&b=2"
+        widget = FileTranscriberWidget(url=url) if is_url else FileTranscriberWidget(file_paths=paths)
+        qtbot.addWidget(widget)
+        widget.show()
+        label = widget.findChild(FileNameLabel)
+        qtbot.waitUntil(lambda: "…" in label.text())
+        assert widget.width() <= 640
+        assert label.fontMetrics().horizontalAdvance(label.text()) <= label.contentsRect().width()
+        assert long_name in label.toolTip()
+        assert ("&amp;b=2" if is_url else paths[1]) in label.toolTip()
+        assert widget.run_button.isVisible()
+        assert widget.rect().contains(widget.run_button.geometry())
 
     def test_old_auto_detect_is_preserved(self, qtbot: QtBot):
         settings = FileTranscriberWidget.settings.settings
@@ -86,7 +126,10 @@ class TestFileTranscriberWidget:
             index = next(i for i in range(sizes.count()) if sizes.itemData(i) == (size, None))
             sizes.setCurrentIndex(index)
         controls.on_task_changed(Task.TRANSLATE)
-        with pytest.raises(ValueError, match="does not support translation"):
+        with pytest.raises(
+            ValueError,
+            match="does not support translation|không hỗ trợ dịch sang tiếng Anh",
+        ):
             widget.transcription_options.validate_model_for_task()
         assert widget.transcription_options.model.whisper_model_size == WhisperModelSize.LARGEV3TURBO
 
@@ -97,6 +140,47 @@ class TestFileTranscriberWidget:
         settings = FileTranscriberWidget.settings.settings
         assert not settings.contains("file_transcriber/language")
         assert not settings.contains("file_transcriber/model")
+
+    @pytest.mark.parametrize("model_type", [ModelType.FASTER_WHISPER, ModelType.HUGGING_FACE])
+    def test_reopened_dialog_explains_missing_model_id(self, qtbot, monkeypatch, model_type):
+        monkeypatch.setattr(
+            "buzz.widgets.transcriber.transcription_options_group_box.Settings",
+            Mock(return_value=FileTranscriberWidget.settings, Key=Settings.Key),
+        )
+        widget = FileTranscriberWidget(file_paths=[test_audio_path])
+        qtbot.add_widget(widget)
+        widget.show()
+        group = widget.form_widget.transcription_options_group_box
+        group.model_type_combo_box.setCurrentIndex(
+            group.model_type_combo_box.findText(model_type.value)
+        )
+        if model_type == ModelType.FASTER_WHISPER:
+            sizes = group.whisper_model_size_combo_box
+            index = next(
+                i for i in range(sizes.count())
+                if sizes.itemData(i) == (WhisperModelSize.CUSTOM, None)
+            )
+            assert sizes.itemText(index) == _("Custom")
+            sizes.setCurrentIndex(index)
+        widget.close()
+
+        reopened = FileTranscriberWidget(file_paths=[test_audio_path])
+        qtbot.add_widget(reopened)
+        reopened.show()
+        assert not reopened.form_widget.advanced_container.isVisible()
+        assert not reopened.run_button.isEnabled()
+        assert reopened.model_requirement.isVisible()
+
+        qtbot.mouseClick(reopened.edit_model_button, Qt.MouseButton.LeftButton)
+        group = reopened.form_widget.transcription_options_group_box
+        model_id = group.hugging_face_search_line_edit
+        assert reopened.form_widget.advanced_container.isVisible()
+        qtbot.waitUntil(model_id.hasFocus)
+        qtbot.keyClicks(model_id, " ")
+        assert not reopened.run_button.isEnabled()
+        qtbot.keyClicks(model_id, "author/model")
+        assert reopened.run_button.isEnabled()
+        assert not reopened.model_requirement.isVisible()
 
     @pytest.mark.skipif(
         not is_speaker_identification_available(),

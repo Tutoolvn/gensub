@@ -1,9 +1,17 @@
 from typing import Optional
 
 from PyQt6.QtCore import pyqtSignal, Qt
-from PyQt6.QtWidgets import QWidget, QVBoxLayout, QCheckBox, QFormLayout, QHBoxLayout
+from PyQt6.QtWidgets import (
+    QWidget,
+    QVBoxLayout,
+    QCheckBox,
+    QFormLayout,
+    QHBoxLayout,
+    QPushButton,
+)
 
 from buzz.locale import _
+from buzz.model_loader import ModelType
 from buzz.transcriber.transcriber import (
     TranscriptionOptions,
     FileTranscriptionOptions,
@@ -30,14 +38,61 @@ class FileTranscriptionFormWidget(QWidget):
         self.file_transcription_options = file_transcription_options
 
         layout = QVBoxLayout(self)
+        layout.setContentsMargins(0, 0, 0, 0)
+        layout.setSpacing(10)
 
-        transcription_options_group_box = TranscriptionOptionsGroupBox(
-            default_transcription_options=self.transcription_options, parent=self
+        # Primary options (Task, Language) in compact mode
+        self.transcription_options_group_box = TranscriptionOptionsGroupBox(
+            default_transcription_options=self.transcription_options,
+            compact_file_mode=True,
+            parent=self,
         )
-        transcription_options_group_box.transcription_options_changed.connect(
+        self.transcription_options_group_box.transcription_options_changed.connect(
             self.on_transcription_options_changed
         )
+        layout.addWidget(self.transcription_options_group_box)
 
+        # Toggle button for Advanced options
+        self.advanced_toggle_button = QPushButton("▶ " + _("Advanced options"), self)
+        self.advanced_toggle_button.setCheckable(True)
+        self.advanced_toggle_button.setCursor(Qt.CursorShape.PointingHandCursor)
+        self.advanced_toggle_button.setStyleSheet("""
+            QPushButton {
+                text-align: left;
+                padding: 6px 12px;
+                color: palette(button-text);
+                font-weight: 600;
+                border: 1px solid palette(mid);
+                border-radius: 6px;
+                background-color: palette(button);
+            }
+            QPushButton:hover {
+                background-color: palette(midlight);
+            }
+            QPushButton:pressed {
+                background-color: palette(mid);
+            }
+            QPushButton:focus {
+                border: 2px solid palette(window-text);
+                padding: 5px 11px;
+            }
+        """)
+        self.advanced_toggle_button.toggled.connect(self.on_toggle_advanced)
+        layout.addWidget(self.advanced_toggle_button)
+
+        # Collapsible advanced section
+        self.advanced_container = QWidget(self)
+        self.advanced_container_layout = QVBoxLayout(self.advanced_container)
+        self.advanced_container_layout.setContentsMargins(4, 4, 4, 4)
+        self.advanced_container_layout.setSpacing(10)
+
+        # 1. Add model options from group box
+        if self.transcription_options_group_box.advanced_container is not None:
+            self.advanced_container_layout.addWidget(
+                self.transcription_options_group_box.advanced_container
+            )
+
+        # 2. Add detailed audio and export options
         self.word_level_timings_checkbox = QCheckBox(_("Word-level timings"))
         self.word_level_timings_checkbox.setChecked(
             self.transcription_options.word_level_timings
@@ -45,9 +100,6 @@ class FileTranscriptionFormWidget(QWidget):
         self.word_level_timings_checkbox.stateChanged.connect(
             self.on_word_level_timings_changed
         )
-
-        file_transcription_layout = QFormLayout()
-        file_transcription_layout.addRow("", self.word_level_timings_checkbox)
 
         self.extract_speech_checkbox = QCheckBox(_("Extract speech"))
         self.extract_speech_checkbox.setChecked(
@@ -57,7 +109,7 @@ class FileTranscriptionFormWidget(QWidget):
             self.on_extract_speech_changed
         )
 
-        file_transcription_layout.addRow("", self.extract_speech_checkbox)
+        file_transcription_layout = QFormLayout()
 
         export_format_layout = QHBoxLayout()
         for output_format in OutputFormat:
@@ -73,10 +125,32 @@ class FileTranscriptionFormWidget(QWidget):
             export_format_layout.addWidget(export_format_checkbox)
 
         file_transcription_layout.addRow(_("Export:"), export_format_layout)
+        file_transcription_layout.addRow("", self.word_level_timings_checkbox)
+        file_transcription_layout.addRow("", self.extract_speech_checkbox)
 
-        layout.addWidget(transcription_options_group_box)
-        layout.addLayout(file_transcription_layout)
+        self.advanced_container_layout.addLayout(file_transcription_layout)
+
+        # Collapsed by default
+        self.advanced_container.setVisible(False)
+        layout.addWidget(self.advanced_container)
+
         self.setLayout(layout)
+
+        # An API model sends audio off the machine and needs a key: never hide it.
+        if self.transcription_options.model.model_type == ModelType.OPEN_AI_WHISPER_API:
+            self.advanced_toggle_button.setChecked(True)
+
+    def on_toggle_advanced(self, expanded: bool):
+        self.advanced_container.setVisible(expanded)
+        self.advanced_toggle_button.setText(
+            ("▼ " if expanded else "▶ ") + _("Advanced options")
+        )
+        if self.window():
+            self.window().adjustSize()
+
+    def focus_model_id(self):
+        self.advanced_toggle_button.setChecked(True)
+        self.transcription_options_group_box.hugging_face_search_line_edit.setFocus()
 
     def on_transcription_options_changed(
         self, transcription_options: TranscriptionOptions
