@@ -4,11 +4,13 @@ import os.path
 import platform
 import shutil
 import re
+import runpy
 import subprocess
 import sys
-from importlib.metadata import version
+from importlib.metadata import distributions, packages_distributions, version
 from pathlib import Path
 
+from packaging.utils import canonicalize_name
 from PyInstaller.utils.hooks import collect_data_files, collect_dynamic_libs, copy_metadata
 
 from buzz.__version__ import VERSION
@@ -28,7 +30,9 @@ subprocess.run(
     check=True,
 )
 
-datas = []
+license_root = Path(SPECPATH)
+datas = [(str(license_root / name), "licenses")
+         for name in ("LICENSE", "THIRD_PARTY_NOTICES.md")]
 if not CPU_INSTALLER:
     datas += collect_data_files("torch")
 datas += collect_data_files("demucs")
@@ -108,8 +112,19 @@ def find_dependency(name: str) -> str:
     return max(candidates, key=lambda f: os.path.getsize(f))
 
 if CPU_INSTALLER:
-    ffmpeg = Path(os.environ["BUZZ_CPU_FFMPEG_DIR"])
+    ffmpeg = Path(os.environ["BUZZ_CPU_FFMPEG_DIR"]).resolve()
+    source_tools = runpy.run_path(str(license_root / "scripts" / "collect_windows_cpu_ffmpeg_sources.py"))
+    receipt = source_tools["verified_lgpl_receipt"](ffmpeg)
     binaries = [(str(ffmpeg / name), ".") for name in ("ffmpeg.exe", "ffprobe.exe")]
+    datas += [(str(path), "licenses/ffmpeg")
+              for path in sorted(ffmpeg.glob("COPYING.*")) if path.is_file()]
+    if (ffmpeg / "LICENSE.md").is_file():
+        datas.append((str(ffmpeg / "LICENSE.md"), "licenses/ffmpeg"))
+    receipt_path = ffmpeg / source_tools["RECEIPT"]
+    licenses = source_tools["license_files"](ffmpeg, receipt["msys2_licenses"])
+    datas.append((str(receipt_path), "licenses/ffmpeg"))
+    datas += [(str(source), f"licenses/ffmpeg/{name.parent.as_posix()}")
+              for source, name in licenses]
 elif WINDOWS:
     binaries = [
         (find_dependency("ffmpeg.exe"), "."),
@@ -164,6 +179,13 @@ if platform.system() == "Windows":
             license_path = ct2_source / dependency / "LICENSE"
             datas.append((str(license_path), f"ctranslate2/licenses/{Path(dependency).name or 'ctranslate2'}"))
         datas += collect_data_files("editdistance", includes=["LICENSE"])
+        python_license = Path(sys.base_prefix) / "LICENSE.txt"
+        if python_license.is_file():
+            datas.append((str(python_license), "licenses/CPython"))
+        for project in ("whisper.cpp", "whisper_diarization", "deepmultilingualpunctuation"):
+            notice = license_root / project / "LICENSE"
+            if notice.is_file():
+                datas.append((str(notice), f"licenses/{project}"))
 
     binaries.append(("dll_backup/SDL2.dll", "dll_backup"))
 
@@ -235,6 +257,42 @@ if CPU_INSTALLER:
 
     a.binaries = [entry for entry in a.binaries if not is_cuda_payload(entry)]
     a.datas = [entry for entry in a.datas if not is_cuda_payload(entry)]
+
+    # The metadata identifies license files and also carries license text for
+    # wheels that embed it in METADATA. Match native-only packages by file.
+    module_distributions = packages_distributions()
+    packaged_distributions = {
+        canonicalize_name(package) for module, _, _ in a.pure
+        for package in module_distributions.get(module.partition(".")[0], ())
+    } | {"pyinstaller", "pyqt6", "pyqt6-qt6", "pyqt6-sip", "faster-whisper", "nemo-toolkit-asr"}
+    packaged_files = {os.path.normcase(os.path.abspath(source))
+                      for _, source, _ in a.binaries + a.datas}
+    packaged_names = {Path(source).name.lower() for source in packaged_files}
+    license_names = re.compile(r"^(licen[cs]es?|copying|notice|copyright|third.party.notices)([._-]|$)", re.I)
+    seen_distributions = set()
+    for distribution in distributions():
+        name = canonicalize_name(distribution.name)
+        if name in seen_distributions:
+            continue
+        seen_distributions.add(name)
+        files = distribution.files or ()
+        if name not in packaged_distributions and not any(
+            file.name.lower() in packaged_names
+            and os.path.normcase(os.path.abspath(distribution.locate_file(file))) in packaged_files
+            for file in files
+        ):
+            continue
+        for file in files:
+            if ".." in file.parts or not (
+                (file.name == "METADATA" and file.parent.suffix == ".dist-info")
+                or "licenses" in file.parts
+                or license_names.match(file.name)
+            ):
+                continue
+            source = distribution.locate_file(file)
+            if source.is_file():
+                destination = f"licenses/python/{name}/{file.as_posix()}"
+                a.datas.append((destination, str(source), "DATA"))
 
 pyz = PYZ(a.pure, a.zipped_data, cipher=block_cipher)
 
