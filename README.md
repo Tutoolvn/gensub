@@ -34,6 +34,8 @@ Bạn cần Windows 10 hoặc 11 64-bit (x64). Khuyến nghị RAM từ 8 GB và
 
 Buzz và các sửa đổi Gen✓Sub trong kho này dùng giấy phép MIT. Bản phân phối ứng dụng đi kèm PyQt6 chịu GPL v3. Xem [LICENSE](LICENSE), [thông báo giấy phép bên thứ ba](THIRD_PARTY_NOTICES.md) và [README gốc của Buzz](README.buzz.md).
 
+Tính năng **Nhận diện người nói** tải mô hình MMS của Meta theo CC-BY-NC 4.0, chỉ dùng cho mục đích phi thương mại.
+
 ## English
 
 Gen✓Sub turns speech into text and subtitles on your computer. It is free and works offline for local files and microphone recordings once the model is downloaded.
@@ -61,3 +63,5 @@ Use 64-bit Windows 10 or 11 (x64). We recommend at least 8 GB of RAM and several
 ### Licenses and credits
 
 Gen✓Sub is based on Buzz by Chidi Williams. Buzz and this repository's Gen✓Sub changes are MIT-licensed. The application distribution with PyQt6 is subject to GPL v3. See the [MIT license](LICENSE), the [third-party notices](THIRD_PARTY_NOTICES.md) and the [original Buzz README](README.buzz.md).
+
+**Speaker identification** downloads Meta's MMS model under CC-BY-NC 4.0 for non-commercial use only.

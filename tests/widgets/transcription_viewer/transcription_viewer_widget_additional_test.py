@@ -6,6 +6,7 @@ import pytest
 from pytestqt.qtbot import QtBot
 from PyQt6.QtCore import QItemSelectionModel, QObject, QSettings, Qt, QThread, pyqtSignal
 from PyQt6.QtMultimedia import QMediaPlayer
+from PyQt6.QtWidgets import QLabel
 from unittest.mock import MagicMock, patch
 
 from buzz.locale import _
@@ -1812,6 +1813,25 @@ class TestTranscriptionViewersSharingUpdatedSignal:
     def extend_endings(viewer: TranscriptionViewerWidget):
         viewer.on_resize_button_clicked()
         viewer.transcription_resizer_dialog.on_extend_button_clicked()
+
+    @requires_speaker_identification
+    def test_speaker_model_license_is_visible_before_identifying(self, open_viewer):
+        viewer = open_viewer()
+        viewer.speaker_identification_button.click()
+        dialog = viewer.speaker_identification_dialog
+
+        license_label = next(
+            label for label in dialog.findChildren(QLabel)
+            if "CC-BY-NC 4.0" in label.text()
+        )
+        assert license_label.isVisible()
+        assert license_label.wordWrap()
+        assert license_label.openExternalLinks()
+        model_url = "https://huggingface.co/MahmoudAshraf/mms-300m-1130-forced-aligner"
+        assert f'href="{model_url}"' in license_label.text()
+        assert dialog.step_1_button.isEnabled()
+        assert license_label.geometry().bottom() < dialog.step_1_button.geometry().top()
+        assert dialog.worker is None
 
     @requires_speaker_identification
     def test_saving_speakers_keeps_other_identifications_open(self, open_viewer):

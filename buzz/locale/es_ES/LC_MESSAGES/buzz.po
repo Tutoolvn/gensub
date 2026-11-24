@@ -1472,6 +1472,13 @@ msgid "Identify"
 msgstr "Identificar"
 
 #: buzz/widgets/transcription_viewer/speaker_identification_widget.py
+#, python-brace-format
+msgid ""
+"This feature downloads Meta's {model_link} model (CC-BY-NC 4.0), "
+"which may only be used for non-commercial purposes."
+msgstr "Esta función descarga el modelo {model_link} de Meta (licencia CC-BY-NC 4.0), que solo puede usarse con fines no comerciales."
+
+#: buzz/widgets/transcription_viewer/speaker_identification_widget.py
 msgid "Ready to identify speakers"
 msgstr "Listo para identificar hablantes"
 

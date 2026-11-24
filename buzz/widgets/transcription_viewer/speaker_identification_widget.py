@@ -687,6 +687,20 @@ class SpeakerIdentificationWidget(QWidget):
         step_1_group_box.setMinimumWidth(630)
         step_1_layout = QVBoxLayout(step_1_group_box)
 
+        model_link = (
+            '<a href="https://huggingface.co/MahmoudAshraf/mms-300m-1130-forced-aligner">'
+            "MMS</a>"
+        )
+        license_notice = _(
+            "This feature downloads Meta's {model_link} model (CC-BY-NC 4.0), "
+            "which may only be used for non-commercial purposes."
+        ).format(model_link=model_link)
+        license_label = QLabel(f"<small>{license_notice}</small>", step_1_group_box)
+        license_label.setWordWrap(True)
+        license_label.setTextInteractionFlags(Qt.TextInteractionFlag.TextBrowserInteraction)
+        license_label.setOpenExternalLinks(True)
+        step_1_layout.addWidget(license_label)
+
         self.step_1_row = QHBoxLayout()
 
         self.step_1_button = QPushButton(_("Identify"))
