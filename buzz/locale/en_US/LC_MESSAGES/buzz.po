@@ -2470,3 +2470,62 @@ msgstr "Audio will be sent to {server}."
 
 msgid "Audio will be sent to the configured API server."
 msgstr "Audio will be sent to the configured API server."
+
+
+msgid "Microphone"
+msgstr "Microphone"
+
+msgid "Default microphone"
+msgstr "Default microphone"
+
+msgid "Locked while recording"
+msgstr "Locked while recording"
+
+msgid "Setup"
+msgstr "Setup"
+
+msgid "No content yet"
+msgstr "No content yet"
+
+msgid "Recording"
+msgstr "Recording"
+
+msgid "Stopped"
+msgstr "Stopped"
+
+#, python-brace-format
+msgid "{count} segments · {words} words"
+msgstr "{count} segments · {words} words"
+
+msgid "Speech from your microphone will appear as text in real time here."
+msgstr "Speech from your microphone will appear as text in real time here."
+
+msgid "Processed directly on this device, no Internet required."
+msgstr "Processed directly on this device, no Internet required."
+
+msgid "All text finalized on this device."
+msgstr "All text finalized on this device."
+
+msgid "Open presentation"
+msgstr "Open presentation"
+
+msgid "Text Size"
+msgstr "Text Size"
+
+msgid "Unconfirmed"
+msgstr "Unconfirmed"
+
+msgid "AI Translation"
+msgstr "AI Translation"
+
+msgid "Waiting for data"
+msgstr "Waiting for data"
+
+msgid "Translating"
+msgstr "Translating"
+
+msgid "Recording duration:"
+msgstr "Recording duration:"
+
+msgid "Record again"
+msgstr "Record again"

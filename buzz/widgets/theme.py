@@ -43,6 +43,7 @@ COLORS = {
     "time_bg": "#F6F8F4",
     "time_border": "#E0E6DE",
     "orange": "#A74428",
+    "orange_hover": "#8E371F",
     "peach": "#F6E5D8",
     "video_tile_bg": "#F7E9DC",
     "danger": "#9B3C32",
@@ -58,6 +59,23 @@ COLORS = {
     "player_bg": "#EFF3EC",
     "player_border": "#DCE4DB",
     "table_header_bg": "#F3F5F0",
+    "config_strip_bg": "#F5F6F1",
+    "present_bar_bg": "#F7F8F4",
+    "control_border": "#CED9D0",
+    "meter_border": "#D5DFD7",
+    "meter_inactive": "#DCE5DD",
+    "meter_active": "#39745B",
+    "meter_peak": "#A74428",
+    "pending_bg": "#FAFBF8",
+    "pending_border": "#C8D4CB",
+    "pending_accent": "#C9886E",
+    "pending_time": "#7E8E87",
+    "pending_text": "#677A73",
+    "meta_dot": "#8CA196",
+    "stat_strong": "#364943",
+    "timer_border": "#E4CFC4",
+    "offline_pill_bg": "#F5F7F3",
+    "card_foot_bg": "#FBFCFA",
 }
 DIALOG_SCRIM_COLOR = (35, 57, 50, 121)
 DIALOG_SHADOW_COLOR = (20, 41, 33, 85)
@@ -77,7 +95,13 @@ _DURATION_CACHE: dict[tuple[str, float, int], Optional[int]] = {}
 
 
 def gensub_asset_path(name: str) -> str:
-    return get_path(os.path.join("assets", "gensub", name))
+    gensub_path = get_path(os.path.join("assets", "gensub", name))
+    if os.path.exists(gensub_path):
+        return gensub_path
+    icons_path = get_path(os.path.join("assets", "icons", name))
+    if os.path.exists(icons_path):
+        return icons_path
+    return gensub_path
 
 
 def _svg_bytes_tinted(path: str, color: Optional[str]) -> QByteArray:
@@ -148,8 +172,12 @@ def load_stylesheet() -> str:
         qss = fh.read()
     check_url = gensub_asset_path("checkbox-check.svg").replace("\\", "/")
     down_url = gensub_asset_path("combo-down.svg").replace("\\", "/")
+    spin_up_url = gensub_asset_path("spin-up.svg").replace("\\", "/")
+    spin_down_url = gensub_asset_path("spin-down.svg").replace("\\", "/")
     qss = qss.replace("__CHECK_ICON__", check_url)
     qss = qss.replace("__COMBO_DOWN_ICON__", down_url)
+    qss = qss.replace("__SPIN_UP_ICON__", spin_up_url)
+    qss = qss.replace("__SPIN_DOWN_ICON__", spin_down_url)
     return qss
 
 

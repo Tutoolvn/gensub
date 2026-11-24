@@ -2483,3 +2483,62 @@ msgstr "Audio akan dikirim ke {server}."
 
 msgid "Audio will be sent to the configured API server."
 msgstr "Audio akan dikirim ke server API yang dikonfigurasi."
+
+
+msgid "Microphone"
+msgstr "Mikrofon"
+
+msgid "Default microphone"
+msgstr "Mikrofon default"
+
+msgid "Locked while recording"
+msgstr "Dikunci saat merekam"
+
+msgid "Setup"
+msgstr "Pengaturan"
+
+msgid "No content yet"
+msgstr "Belum ada konten"
+
+msgid "Recording"
+msgstr "Merekam"
+
+msgid "Stopped"
+msgstr "Dihentikan"
+
+#, python-brace-format
+msgid "{count} segments · {words} words"
+msgstr "{count} segmen · {words} kata"
+
+msgid "Speech from your microphone will appear as text in real time here."
+msgstr "Suara dari mikrofon Anda akan muncul sebagai teks secara real time di sini."
+
+msgid "Processed directly on this device, no Internet required."
+msgstr "Diproses langsung di perangkat ini, tanpa perlu Internet."
+
+msgid "All text finalized on this device."
+msgstr "Seluruh teks telah diselesaikan di perangkat ini."
+
+msgid "Open presentation"
+msgstr "Buka presentasi"
+
+msgid "Text Size"
+msgstr "Ukuran teks"
+
+msgid "Unconfirmed"
+msgstr "Belum pasti"
+
+msgid "AI Translation"
+msgstr "Terjemahan AI"
+
+msgid "Waiting for data"
+msgstr "Menunggu data"
+
+msgid "Translating"
+msgstr "Menerjemahkan"
+
+msgid "Recording duration:"
+msgstr "Durasi rekaman:"
+
+msgid "Record again"
+msgstr "Rekam lagi"

@@ -483,9 +483,11 @@ class TestRecordingTranscriberWidgetPresentation:
 
             saved_theme = settings.value(Settings.Key.PRESENTATION_WINDOW_THEME, "")
             assert saved_theme == "light"
-            # Color buttons should be hidden for light theme
-            assert widget.text_color_button.isHidden()
-            assert widget.bg_color_button.isHidden()
+            # Color swatch buttons stay visible and reflect light theme presets
+            assert not widget.text_color_button.isHidden()
+            assert not widget.bg_color_button.isHidden()
+            assert widget.text_color_button.swatch_color().lower() == "#152e2a"
+            assert widget.bg_color_button.swatch_color().lower() == "#fbfaf7"
 
             time.sleep(0.5)
             widget.close()
@@ -508,9 +510,11 @@ class TestRecordingTranscriberWidgetPresentation:
 
             saved_theme = settings.value(Settings.Key.PRESENTATION_WINDOW_THEME, "")
             assert saved_theme == "dark"
-            # Color buttons should be hidden for dark theme
-            assert widget.text_color_button.isHidden()
-            assert widget.bg_color_button.isHidden()
+            # Color swatch buttons stay visible and reflect dark theme presets
+            assert not widget.text_color_button.isHidden()
+            assert not widget.bg_color_button.isHidden()
+            assert widget.text_color_button.swatch_color().lower() == "#fbfaf7"
+            assert widget.bg_color_button.swatch_color().lower() == "#152e2a"
 
             time.sleep(0.5)
             widget.close()
@@ -1755,3 +1759,121 @@ class TestCopyButtonReset:
 
             # qtbot fails the test if the timer fires on the deleted button
             qtbot.wait(2500)
+
+
+class TestLiveRecordingTimestampsAndRedesign:
+    @pytest.mark.timeout(60)
+    def test_segments_record_elapsed_timestamps(self, qtbot: QtBot):
+        from buzz.widgets.theme import format_timestamp_hms
+
+        with _widget_ctx(qtbot) as widget:
+            widget.transcriber_mode = RecordingTranscriberMode.APPEND_BELOW
+            with patch("buzz.widgets.recording_transcriber_widget.time.monotonic", side_effect=[104.2, 121.4]):
+                widget._recording_started_monotonic = 100.0
+                widget.on_next_transcription("First live sentence.")
+                widget.on_next_transcription("Second live sentence.")
+
+            model = widget.live_transcript_view.transcript_model
+            segments = model.segments()
+            assert len(segments) == 2
+            assert format_timestamp_hms(segments[0].timestamp_ms) == "00:00:04"
+            assert segments[0].text == "First live sentence."
+            assert format_timestamp_hms(segments[1].timestamp_ms) == "00:00:21"
+            assert segments[1].text == "Second live sentence."
+
+            # Plain text buffer has no timestamps mixed in
+            plain = widget.transcription_text_box.toPlainText()
+            assert "00:00:04" not in plain
+            assert "00:00:21" not in plain
+            assert "First live sentence." in plain
+            assert "Second live sentence." in plain
+
+    @pytest.mark.timeout(60)
+    def test_copy_excludes_timestamps_and_pending_badge(self, qtbot: QtBot):
+        with _widget_ctx(qtbot) as widget:
+            widget.transcriber_mode = RecordingTranscriberMode.APPEND_AND_CORRECT
+            widget.hide_unconfirmed = False
+            widget.current_status = widget.RecordingStatus.RECORDING
+            widget._recording_started_monotonic = 100.0
+            with patch("buzz.widgets.recording_transcriber_widget.time.monotonic", return_value=104.0):
+                widget.on_next_transcription("Hello world from Buzz.")
+            with patch("buzz.widgets.recording_transcriber_widget.time.monotonic", return_value=121.0):
+                widget.on_next_transcription("from Buzz. Second phrase here.")
+
+            segments = widget.live_transcript_view.transcript_model.segments()
+            assert len(segments) == 2
+            assert segments[0].is_pending is False
+            assert segments[1].is_pending is True
+
+            mock_clipboard = MagicMock()
+            mock_app = MagicMock()
+            mock_app.clipboard.return_value = mock_clipboard
+            with patch(
+                "buzz.widgets.recording_transcriber_widget.QApplication.instance",
+                return_value=mock_app,
+            ):
+                widget.on_copy_transcript_clicked()
+
+            copied_text = mock_clipboard.setText.call_args[0][0]
+            assert copied_text == "Hello world from Buzz. Second phrase here."
+            assert "00:00:04" not in copied_text
+            assert "00:00:21" not in copied_text
+            assert _("Unconfirmed") not in copied_text
+
+    @pytest.mark.timeout(60)
+    def test_presentation_and_export_exclude_timestamps(self, qtbot: QtBot, tmp_path):
+        export_path = str(tmp_path / "live.txt")
+        with _widget_ctx(qtbot) as widget:
+            widget.transcriber_mode = RecordingTranscriberMode.APPEND_BELOW
+            widget.export_enabled = True
+            widget.transcript_export_file = export_path
+            widget.on_show_presentation_clicked()
+
+            with patch("buzz.widgets.recording_transcriber_widget.time.monotonic", return_value=112.0):
+                widget._recording_started_monotonic = 100.0
+                widget.on_next_transcription("Clean subtitle text")
+
+            assert widget.presentation_window._current_transcript == "Clean subtitle text"
+            assert "00:00:12" not in widget.presentation_window._current_transcript
+            exported = open(export_path, encoding="utf-8").read().strip()
+            assert exported == "Clean subtitle text"
+            assert "00:00:12" not in exported
+
+    @pytest.mark.timeout(60)
+    def test_stop_finalizes_pending_segment_and_toggles_setup_strip(self, qtbot: QtBot):
+        with _widget_ctx(qtbot) as widget:
+            # Initial state: setup card visible, config strip hidden
+            assert not widget.setup_card.isHidden()
+            assert widget.config_strip.isHidden()
+
+            # Start recording -> config strip visible with lock note, setup card hidden
+            with patch.object(widget, "start_recording"):
+                widget.on_record_button_clicked()
+
+            assert widget.setup_card.isHidden()
+            assert not widget.config_strip.isHidden()
+            assert not widget.lock_note_widget.isHidden()
+            assert widget.setup_toggle_button.isHidden()
+            assert not widget.timer_pill.isHidden()
+
+            widget.transcriber_mode = RecordingTranscriberMode.APPEND_AND_CORRECT
+            widget.hide_unconfirmed = False
+            widget.on_next_transcription("Pending text while recording")
+            assert widget.live_transcript_view.transcript_model.segments()[-1].is_pending is True
+
+            # Stop recording -> pending finalized, Setup button shown and toggles setup card
+            with patch.object(widget, "stop_recording"):
+                widget.on_record_button_clicked()
+
+            assert widget.live_transcript_view.transcript_model.segments()[-1].is_pending is False
+            assert not widget.config_strip.isHidden()
+            assert widget.lock_note_widget.isHidden()
+            assert not widget.setup_toggle_button.isHidden()
+            assert widget.setup_card.isHidden()
+            assert widget.timer_pill.isHidden()
+            assert not widget.copy_actions_bar.isHidden()
+
+            widget.setup_toggle_button.click()
+            assert not widget.setup_card.isHidden()
+            widget.setup_toggle_button.click()
+            assert widget.setup_card.isHidden()

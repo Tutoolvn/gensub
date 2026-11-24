@@ -2469,3 +2469,61 @@ msgstr "Âm thanh sẽ được gửi đến máy chủ API đã cấu hình."
 
 msgid "Based on Buzz by Chidi Williams"
 msgstr "Dựa trên Buzz của Chidi Williams"
+
+msgid "Microphone"
+msgstr "Micro"
+
+msgid "Default microphone"
+msgstr "Micro mặc định"
+
+msgid "Locked while recording"
+msgstr "Khóa khi ghi"
+
+msgid "Setup"
+msgstr "Thiết lập"
+
+msgid "No content yet"
+msgstr "Chưa có nội dung"
+
+msgid "Recording"
+msgstr "Đang thu"
+
+msgid "Stopped"
+msgstr "Đã dừng"
+
+#, python-brace-format
+msgid "{count} segments · {words} words"
+msgstr "{count} đoạn · {words} từ"
+
+msgid "Speech from your microphone will appear as text in real time here."
+msgstr "Lời nói từ micro sẽ hiện thành văn bản theo thời gian thực ngay tại đây."
+
+msgid "Processed directly on this device, no Internet required."
+msgstr "Xử lý trực tiếp trên máy này, không cần Internet."
+
+msgid "All text finalized on this device."
+msgstr "Đã chốt toàn bộ văn bản trên máy này."
+
+msgid "Open presentation"
+msgstr "Mở trình chiếu"
+
+msgid "Text Size"
+msgstr "Cỡ chữ"
+
+msgid "Unconfirmed"
+msgstr "Chưa chốt"
+
+msgid "AI Translation"
+msgstr "Bản dịch AI"
+
+msgid "Waiting for data"
+msgstr "Chờ dữ liệu"
+
+msgid "Translating"
+msgstr "Đang dịch"
+
+msgid "Recording duration:"
+msgstr "Thời lượng ghi:"
+
+msgid "Record again"
+msgstr "Ghi âm lại"

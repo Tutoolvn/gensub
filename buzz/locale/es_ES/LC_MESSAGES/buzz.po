@@ -2562,3 +2562,62 @@ msgstr "El audio se enviará a {server}."
 
 msgid "Audio will be sent to the configured API server."
 msgstr "El audio se enviará al servidor de API configurado."
+
+
+msgid "Microphone"
+msgstr "Micrófono"
+
+msgid "Default microphone"
+msgstr "Micrófono predeterminado"
+
+msgid "Locked while recording"
+msgstr "Bloqueado al grabar"
+
+msgid "Setup"
+msgstr "Configuración"
+
+msgid "No content yet"
+msgstr "Aún no hay contenido"
+
+msgid "Recording"
+msgstr "Grabando"
+
+msgid "Stopped"
+msgstr "Detenido"
+
+#, python-brace-format
+msgid "{count} segments · {words} words"
+msgstr "{count} segmentos · {words} palabras"
+
+msgid "Speech from your microphone will appear as text in real time here."
+msgstr "Lo que hables por el micrófono aparecerá aquí como texto en tiempo real."
+
+msgid "Processed directly on this device, no Internet required."
+msgstr "Procesado directamente en este dispositivo, sin necesidad de Internet."
+
+msgid "All text finalized on this device."
+msgstr "Todo el texto se finalizó en este dispositivo."
+
+msgid "Open presentation"
+msgstr "Abrir presentación"
+
+msgid "Text Size"
+msgstr "Tamaño de texto"
+
+msgid "Unconfirmed"
+msgstr "Sin confirmar"
+
+msgid "AI Translation"
+msgstr "Traducción por IA"
+
+msgid "Waiting for data"
+msgstr "Esperando datos"
+
+msgid "Translating"
+msgstr "Traduciendo"
+
+msgid "Recording duration:"
+msgstr "Duración de grabación:"
+
+msgid "Record again"
+msgstr "Grabar de nuevo"

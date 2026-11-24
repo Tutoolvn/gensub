@@ -2477,3 +2477,62 @@ msgstr "ऑडियो {server} को भेजा जाएगा।"
 
 msgid "Audio will be sent to the configured API server."
 msgstr "ऑडियो कॉन्फ़िगर किए गए API सर्वर को भेजा जाएगा।"
+
+
+msgid "Microphone"
+msgstr "माइक्रोफ़ोन"
+
+msgid "Default microphone"
+msgstr "डिफ़ॉल्ट माइक्रोफ़ोन"
+
+msgid "Locked while recording"
+msgstr "रिकॉर्डिंग के दौरान लॉक"
+
+msgid "Setup"
+msgstr "सेटअप"
+
+msgid "No content yet"
+msgstr "अभी कोई सामग्री नहीं"
+
+msgid "Recording"
+msgstr "रिकॉर्ड हो रहा है"
+
+msgid "Stopped"
+msgstr "रुका हुआ"
+
+#, python-brace-format
+msgid "{count} segments · {words} words"
+msgstr "{count} खंड · {words} शब्द"
+
+msgid "Speech from your microphone will appear as text in real time here."
+msgstr "आपके माइक्रोफ़ोन से बोली गई बात यहाँ वास्तविक समय में टेक्स्ट के रूप में दिखाई देगी।"
+
+msgid "Processed directly on this device, no Internet required."
+msgstr "सीधे इसी डिवाइस पर प्रोसेस होता है, इंटरनेट की आवश्यकता नहीं।"
+
+msgid "All text finalized on this device."
+msgstr "सारा टेक्स्ट इसी डिवाइस पर अंतिम रूप से सहेजा गया।"
+
+msgid "Open presentation"
+msgstr "प्रस्तुति खोलें"
+
+msgid "Text Size"
+msgstr "टेक्स्ट का आकार"
+
+msgid "Unconfirmed"
+msgstr "अपुष्ट"
+
+msgid "AI Translation"
+msgstr "AI अनुवाद"
+
+msgid "Waiting for data"
+msgstr "डेटा की प्रतीक्षा है"
+
+msgid "Translating"
+msgstr "अनुवाद हो रहा है"
+
+msgid "Recording duration:"
+msgstr "रिकॉर्डिंग अवधि:"
+
+msgid "Record again"
+msgstr "फिर से रिकॉर्ड करें"
