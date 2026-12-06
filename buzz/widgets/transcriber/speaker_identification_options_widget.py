@@ -7,7 +7,7 @@ import platform
 from dataclasses import dataclass, replace
 from typing import Optional
 
-from PyQt6.QtCore import QSettings, pyqtSignal
+from PyQt6.QtCore import QSettings, Qt, pyqtSignal
 from PyQt6.QtWidgets import (
     QCheckBox,
     QComboBox,
@@ -144,11 +144,28 @@ class SpeakerIdentificationOptionsWidget(QWidget):
         model_row.addWidget(self.speaker_count_combo_box)
         model_row.addStretch()
 
+        model_link = (
+            '<a href="https://huggingface.co/MahmoudAshraf/mms-300m-1130-forced-aligner">'
+            "MMS</a>"
+        )
+        license_notice = _(
+            "This feature downloads Meta's {model_link} model (CC-BY-NC 4.0), "
+            "which may only be used for non-commercial purposes."
+        ).format(model_link=model_link)
+        self.license_notice_label = QLabel(f"<small>{license_notice}</small>", self)
+        self.license_notice_label.setObjectName("SpeakerIdentificationLicenseLabel")
+        self.license_notice_label.setWordWrap(True)
+        self.license_notice_label.setTextInteractionFlags(
+            Qt.TextInteractionFlag.TextBrowserInteraction
+        )
+        self.license_notice_label.setOpenExternalLinks(True)
+
         layout = QFormLayout(self)
         layout.setContentsMargins(0, 0, 0, 0)
         layout.addRow("", self.identify_speakers_checkbox)
         layout.addRow(_("Model"), model_row)
         layout.addRow("", self.merge_speaker_sentences_checkbox)
+        layout.addRow(self.license_notice_label)
 
         self._update_enabled()
 

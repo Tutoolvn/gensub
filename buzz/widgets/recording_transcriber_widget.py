@@ -1411,6 +1411,31 @@ class RecordingTranscriberWidget(QWidget):
         self.record_button.set_recording()
         self._refresh_header_and_footer()
 
+    def _begin_recording_session(self) -> None:
+        self._has_recorded_session = True
+        self._elapsed_seconds = 0
+        self._recording_started_monotonic = time.monotonic()
+        self._recording_timer.start()
+        self.current_status = self.RecordingStatus.RECORDING
+        self._apply_recording_ui_state()
+
+    def _cancel_model_loader(self) -> None:
+        loader = self.model_loader
+        self.model_loader = None
+        if loader is not None:
+            signals = getattr(loader, "signals", None)
+            if signals is not None:
+                for signal, slot in (
+                    (signals.progress, self.on_download_model_progress),
+                    (signals.error, self.on_download_model_error),
+                    (signals.finished, self.on_model_loaded),
+                ):
+                    try:
+                        signal.disconnect(slot)
+                    except (TypeError, RuntimeError):
+                        pass
+            loader.cancel()
+
     def on_record_button_clicked(self):
         if self.current_status == self.RecordingStatus.STOPPED:
             try:
@@ -1430,19 +1455,24 @@ class RecordingTranscriberWidget(QWidget):
                 self.recording_amplitude_listener = None
             self.audio_meter_widget.reset_amplitude()
 
-            self._has_recorded_session = True
+            self._recording_timer.stop()
+            self._recording_started_monotonic = None
             self._elapsed_seconds = 0
-            self._recording_started_monotonic = time.monotonic()
-            self._recording_timer.start()
+            self._has_recorded_session = False
+            self.copy_actions_bar.hide()
+            self.transcription_options_group_box.setEnabled(False)
+            self.audio_devices_combo_box.setEnabled(False)
+            self.microphone_label.setEnabled(False)
+            self.setup_toggle_button.setEnabled(False)
 
             self.start_recording()
-            self.current_status = self.RecordingStatus.RECORDING
-            self._apply_recording_ui_state()
 
         else:  # RecordingStatus.RECORDING
             self.stop_recording()
             self.set_recording_status_stopped()
             self.presentation_options_bar.hide()
+            if self.transcriber is not None:
+                self.record_button.setDisabled(True)
 
     def start_recording(self):
         self.record_button.setDisabled(True)
@@ -1481,6 +1511,10 @@ class RecordingTranscriberWidget(QWidget):
         QThreadPool().globalInstance().start(self.model_loader)
 
     def on_model_loaded(self, model_path: str):
+        if self._closing:
+            self.reset_model_download()
+            self.model_loader = None
+            return
         self.reset_recording_controls()
         self.model_loader = None
 
@@ -1537,6 +1571,7 @@ class RecordingTranscriberWidget(QWidget):
         self.transcriber.error.connect(self.on_transcriber_error)
         self.transcriber.error.connect(self.transcription_thread.quit)
         self.transcriber.error.connect(self.transcriber.deleteLater)
+        self.transcriber.error.connect(lambda: setattr(self, "transcriber", None))
 
         if self.transcription_options.enable_llm_translation:
             self.translation_thread = QThread()
@@ -1565,6 +1600,7 @@ class RecordingTranscriberWidget(QWidget):
             self.translation_thread.start()
 
         self.transcription_thread.start()
+        self._begin_recording_session()
 
     def on_download_model_progress(self, progress: Tuple[float, float]):
         (current_size, total_size) = progress
@@ -1604,9 +1640,10 @@ class RecordingTranscriberWidget(QWidget):
         self.transcription_options_group_box.setEnabled(True)
         self.audio_devices_combo_box.setEnabled(True)
         self.microphone_label.setEnabled(True)
+        self.setup_toggle_button.setEnabled(True)
         self.presentation_options_bar.hide()
         self.timer_pill.hide()
-        self.copy_actions_bar.show()
+        self.copy_actions_bar.setVisible(has_session)
 
         if has_session:
             self._refresh_config_summary()
@@ -1701,9 +1738,11 @@ class RecordingTranscriberWidget(QWidget):
             self.set_recording_status_stopped()
 
     def on_download_model_error(self, error: str):
+        self._cancel_model_loader()
         self.reset_model_download()
         show_model_download_error_dialog(self, error)
         self.stop_recording()
+        self._has_recorded_session = False
         self.set_recording_status_stopped()
         self.reset_recording_amplitude_listener()
         self.record_button.setDisabled(False)
@@ -2193,6 +2232,8 @@ class RecordingTranscriberWidget(QWidget):
 
     def on_transcriber_error(self, error: str):
         self.reset_record_button()
+        if self.live_transcript_view.transcript_model.segment_count() == 0:
+            self._has_recorded_session = False
         self.set_recording_status_stopped()
         self.reset_recording_amplitude_listener()
         self.transcription_stopped.emit()
@@ -2208,9 +2249,9 @@ class RecordingTranscriberWidget(QWidget):
         )
 
     def on_cancel_model_progress_dialog(self):
-        if self.model_loader is not None:
-            self.model_loader.cancel()
+        self._cancel_model_loader()
         self.reset_model_download()
+        self._has_recorded_session = False
         self.set_recording_status_stopped()
         self.reset_recording_amplitude_listener()
         self.record_button.setDisabled(False)
@@ -2248,8 +2289,7 @@ class RecordingTranscriberWidget(QWidget):
             event.ignore()
             self._closing = True
 
-            if self.model_loader is not None:
-                self.model_loader.cancel()
+            self._cancel_model_loader()
 
             self.stop_recording()
 
@@ -2303,6 +2343,8 @@ class RecordingTranscriberWidget(QWidget):
     def _do_close(self):
         self._recording_timer.stop()
         self._text_size_save_timer.stop()
+        self._cancel_model_loader()
+        self.reset_model_download()
 
         if self.presentation_window:
             self.presentation_window.close()

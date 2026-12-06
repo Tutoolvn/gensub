@@ -1847,7 +1847,9 @@ class TestLiveRecordingTimestampsAndRedesign:
             assert widget.config_strip.isHidden()
 
             # Start recording -> config strip visible with lock note, setup card hidden
-            with patch.object(widget, "start_recording"):
+            with patch.object(
+                widget, "start_recording", side_effect=widget._begin_recording_session
+            ):
                 widget.on_record_button_clicked()
 
             assert widget.setup_card.isHidden()
@@ -1877,3 +1879,114 @@ class TestLiveRecordingTimestampsAndRedesign:
             assert not widget.setup_card.isHidden()
             widget.setup_toggle_button.click()
             assert widget.setup_card.isHidden()
+
+    @pytest.mark.timeout(60)
+    def test_model_download_cancel_returns_to_idle_state(self, qtbot: QtBot):
+        with _widget_ctx(qtbot) as widget:
+            with (
+                patch.object(TranscriptionModel, "get_local_model_path", return_value=None),
+                patch("buzz.widgets.recording_transcriber_widget.QThreadPool"),
+            ):
+                widget.on_record_button_clicked()
+
+            assert not widget._recording_timer.isActive()
+            assert not widget._has_recorded_session
+            assert widget.current_status == widget.RecordingStatus.STOPPED
+            assert not widget.setup_card.isHidden()
+            assert widget.config_strip.isHidden()
+            assert widget.timer_pill.isHidden()
+            assert widget.copy_actions_bar.isHidden()
+            assert not widget.record_button.isEnabled()
+
+            widget.on_cancel_model_progress_dialog()
+
+            assert not widget.setup_card.isHidden()
+            assert widget.config_strip.isHidden()
+            assert widget.copy_actions_bar.isHidden()
+            assert widget.status_pill.isHidden()
+            assert widget.record_button.isEnabled()
+            assert widget.record_button.text() == _("Record")
+
+    @pytest.mark.timeout(60)
+    def test_model_download_error_returns_to_idle_state(self, qtbot: QtBot):
+        with _widget_ctx(qtbot) as widget:
+            with (
+                patch.object(TranscriptionModel, "get_local_model_path", return_value=None),
+                patch("buzz.widgets.recording_transcriber_widget.QThreadPool"),
+            ):
+                widget.on_record_button_clicked()
+
+            with patch(
+                "buzz.widgets.recording_transcriber_widget.show_model_download_error_dialog"
+            ):
+                widget.on_download_model_error("boom")
+
+            assert not widget.setup_card.isHidden()
+            assert widget.config_strip.isHidden()
+            assert widget.copy_actions_bar.isHidden()
+            assert widget.status_pill.isHidden()
+            assert widget.record_button.isEnabled()
+            assert widget.record_button.text() == _("Record")
+
+    @pytest.mark.timeout(60)
+    def test_empty_model_path_error_returns_to_idle_state(self, qtbot: QtBot):
+        with _widget_ctx(qtbot) as widget:
+            widget.transcription_options.model = TranscriptionModel(
+                model_type=ModelType.FASTER_WHISPER,
+                whisper_model_size=WhisperModelSize.TINY,
+            )
+            with (
+                patch.object(TranscriptionModel, "get_local_model_path", return_value=""),
+                patch("buzz.widgets.recording_transcriber_widget.QMessageBox.critical"),
+            ):
+                widget.on_record_button_clicked()
+
+            assert widget.current_status == widget.RecordingStatus.STOPPED
+            assert not widget.setup_card.isHidden()
+            assert widget.config_strip.isHidden()
+            assert widget.copy_actions_bar.isHidden()
+            assert not widget._recording_timer.isActive()
+            assert widget.record_button.isEnabled()
+
+    @pytest.mark.timeout(60)
+    def test_model_loaded_begins_recording_session_and_starts_timer(self, qtbot: QtBot):
+        with _widget_ctx(qtbot) as widget:
+            widget.transcription_options.enable_llm_translation = False
+            mock_thread = MagicMock()
+            mock_thread.isRunning.return_value = False
+            with (
+                patch("buzz.widgets.recording_transcriber_widget.RecordingTranscriber"),
+                patch(
+                    "buzz.widgets.recording_transcriber_widget.QThread",
+                    return_value=mock_thread,
+                ),
+            ):
+                widget.on_model_loaded("/fake/model")
+
+            assert widget.current_status == widget.RecordingStatus.RECORDING
+            assert widget._has_recorded_session is True
+            assert widget._recording_timer.isActive()
+            assert widget.setup_card.isHidden()
+            assert not widget.config_strip.isHidden()
+            assert not widget.timer_pill.isHidden()
+            assert widget.record_button.isEnabled()
+
+    @pytest.mark.timeout(60)
+    def test_transcriber_error_keeps_stopped_summary_when_segments_exist(
+        self, qtbot: QtBot
+    ):
+        with _widget_ctx(qtbot) as widget:
+            with patch.object(
+                widget, "start_recording", side_effect=widget._begin_recording_session
+            ):
+                widget.on_record_button_clicked()
+
+            widget.on_next_transcription("Captured sentence.")
+
+            with patch("buzz.widgets.recording_transcriber_widget.QMessageBox.critical"):
+                widget.on_transcriber_error("mic unplugged")
+
+            assert not widget.config_strip.isHidden()
+            assert widget.setup_card.isHidden()
+            assert not widget.copy_actions_bar.isHidden()
+            assert widget.record_button.text() == _("Record again")

@@ -2,6 +2,7 @@ from unittest.mock import Mock
 
 from PyQt6.QtCore import QSettings
 
+from buzz.locale import _, get_active_ui_locale, load_ui_translation
 from buzz.widgets.transcriber.speaker_identification_options_widget import (
     SpeakerIdentificationOptions,
     SpeakerIdentificationOptionsWidget,
@@ -117,3 +118,33 @@ class TestSpeakerIdentificationOptionsWidget:
         widget.set_options_enabled(True)
         assert widget.identify_speakers_checkbox.isEnabled()
         assert widget.diarizer_combo_box.isEnabled()
+
+    def test_shows_cc_by_nc_license_notice_and_vietnamese_translation(self, qtbot):
+        original_locale = get_active_ui_locale()
+        try:
+            load_ui_translation("en_US")
+            widget = SpeakerIdentificationOptionsWidget(SpeakerIdentificationOptions())
+            qtbot.add_widget(widget)
+            widget.show()
+
+            notice = widget.license_notice_label
+            assert notice.isVisible()
+            assert notice.isEnabled()
+            assert notice.wordWrap()
+            assert notice.openExternalLinks()
+            assert "CC-BY-NC 4.0" in notice.text()
+            assert (
+                'href="https://huggingface.co/MahmoudAshraf/mms-300m-1130-forced-aligner"'
+                in notice.text()
+            )
+
+            load_ui_translation("vi_VN")
+            vi_widget = SpeakerIdentificationOptionsWidget(
+                SpeakerIdentificationOptions()
+            )
+            qtbot.add_widget(vi_widget)
+            vi_widget.show()
+            assert "CC-BY-NC 4.0" in vi_widget.license_notice_label.text()
+            assert "phi thương mại" in vi_widget.license_notice_label.text()
+        finally:
+            load_ui_translation(original_locale)

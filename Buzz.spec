@@ -216,10 +216,11 @@ a = Analysis(
     hooksconfig={},
     runtime_hooks=["scripts/pyinstaller_windows_site.py"] if CPU_INSTALLER else [],
     excludes=[
+        "posthog",
         "av", "cuda", "nvidia", "nvtx", "vulkan", "numba.cuda", "numba_cuda",
         "nemo.collections.asr.parts.numba",
         "nemo.collections.asr.parts.submodules.cuda_graph_rnnt_greedy_decoding",
-    ] if CPU_INSTALLER else [],
+    ] if CPU_INSTALLER else ["posthog"],
     # Numba needs source locations for librosa functions that enable its cache.
     module_collection_mode={"librosa": "py"} if CPU_INSTALLER else {},
     win_no_prefer_redirects=False,
