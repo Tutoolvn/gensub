@@ -15,7 +15,7 @@ Gen✓Sub chạy trên máy tính của bạn. Sau khi tải mô hình, bạn c�
 
 Bạn cần Windows 10 hoặc 11 64-bit (x64). Khuyến nghị RAM từ 8 GB và vài GB dung lượng trống. Bản cài chỉ cần CPU.
 
-1. Mở trang GitHub của Gen✓Sub và chọn **Releases**. Mở bản phát hành mới nhất, kéo xuống **Assets** và tải tệp cài đặt có đuôi `.exe`.
+1. Mở trang [Releases của Gen✓Sub trên GitHub](https://github.com/Tutoolvn/gensub/releases). Mở bản phát hành mới nhất, kéo xuống **Assets** và tải tệp cài đặt có đuôi `.exe`.
 2. Mở tệp vừa tải. Nếu Windows SmartScreen hiện cảnh báo, hãy kiểm tra bạn đã tải từ mục **Releases** chính thức của Gen✓Sub, rồi bấm **Thêm thông tin** (*More info*) → **Vẫn chạy** (*Run anyway*).
 3. Làm theo hướng dẫn trên màn hình. Mở ứng dụng từ menu **Bắt đầu** (*Start*) và chọn ngôn ngữ giao diện.
 4. Thêm một tệp hoặc mở chức năng ghi âm để bắt đầu. Lần đầu chép lời, giữ kết nối Internet để tải mô hình mặc định, khoảng **1,62 GB**. Khi tải xong, bạn có thể dùng lại mô hình khi ngoại tuyến. Bạn có thể chọn mô hình nhỏ hơn để giảm dung lượng tải.
@@ -49,7 +49,7 @@ Gen✓Sub turns speech into text and subtitles on your computer. It is free and 
 
 Use 64-bit Windows 10 or 11 (x64). We recommend at least 8 GB of RAM and several GB of free storage. The app runs on the CPU.
 
-1. On the Gen✓Sub GitHub page, open **Releases**, select the latest release and download the `.exe` installer under **Assets**.
+1. Open the [Gen✓Sub GitHub Releases page](https://github.com/Tutoolvn/gensub/releases), select the latest release and download the `.exe` installer under **Assets**.
 2. Open the installer. If Windows SmartScreen displays a warning, confirm you downloaded the file from the official Gen✓Sub release, then choose **More info** → **Run anyway**.
 3. Follow the setup prompts. Open the app from the **Start** menu and choose your interface language.
 4. Add a file or start a recording. Keep your Internet connection on while the default transcription model downloads on first use, about **1.62 GB**. You can then reuse it offline or choose a smaller model to reduce the download size.

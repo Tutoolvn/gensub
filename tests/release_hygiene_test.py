@@ -29,3 +29,11 @@ def test_pyinstaller_windows_site_uses_gensub_numba_cache(monkeypatch):
     assert os.environ["NUMBA_CACHE_DIR"] == os.path.join(
         user_cache_dir("GenSub"), "numba"
     )
+
+
+def test_branding_repository_url_points_to_gensub_repo():
+    import buzz.branding as branding
+
+    assert branding.REPOSITORY_URL == "https://github.com/Tutoolvn/gensub"
+    assert not branding.REPOSITORY_URL.endswith("/")
+    assert not branding.REPOSITORY_URL.endswith(".git")
