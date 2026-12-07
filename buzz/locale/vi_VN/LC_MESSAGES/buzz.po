@@ -177,11 +177,11 @@ msgstr "Đóng vào khay hệ thống"
 
 #: buzz/widgets/preferences_dialog/general_preferences_widget.py
 msgid ""
-"Keep {app_name} running when the main window is closed. Use Quit in the tray menu "
-"to exit."
+"Keep {app_name} running when the main window is closed. Use Quit in the tray"
+" menu to exit."
 msgstr ""
-"Giữ {app_name} chạy nền khi đóng cửa sổ chính. Chọn Thoát ở menu khay để đóng hoàn"
-" toàn."
+"Giữ {app_name} chạy nền khi đóng cửa sổ chính. Chọn Thoát ở menu khay để "
+"đóng hoàn toàn."
 
 #: buzz/widgets/preferences_dialog/general_preferences_widget.py
 msgid "Test"
@@ -251,9 +251,11 @@ msgid "Use only CPU and disable GPU acceleration"
 msgstr "Chỉ dùng CPU và tắt tăng tốc GPU"
 
 #: buzz/widgets/preferences_dialog/general_preferences_widget.py
-msgid "Set this if larger models do not fit your GPU memory and {app_name} crashes"
+msgid ""
+"Set this if larger models do not fit your GPU memory and {app_name} crashes"
 msgstr ""
-"Bật tùy chọn này nếu mô hình lớn không vừa bộ nhớ GPU và làm {app_name} bị văng"
+"Bật tùy chọn này nếu mô hình lớn không vừa bộ nhớ GPU và làm {app_name} bị "
+"văng"
 
 #: buzz/widgets/preferences_dialog/general_preferences_widget.py
 msgid "Disable GPU"
@@ -272,8 +274,8 @@ msgid ""
 "Your API key is valid. {app_name} will use this key to perform Whisper API "
 "transcriptions and AI translations."
 msgstr ""
-"Khóa API hợp lệ. {app_name} sẽ dùng khóa này để chép lời qua Whisper API và dịch "
-"bằng AI."
+"Khóa API hợp lệ. {app_name} sẽ dùng khóa này để chép lời qua Whisper API và "
+"dịch bằng AI."
 
 #: buzz/widgets/preferences_dialog/general_preferences_widget.py
 msgid "Invalid API key"
@@ -1407,9 +1409,11 @@ msgstr "Nhận diện"
 #: buzz/widgets/transcription_viewer/speaker_identification_widget.py
 #, python-brace-format
 msgid ""
-"This feature downloads Meta's {model_link} model (CC-BY-NC 4.0), "
-"which may only be used for non-commercial purposes."
-msgstr "Tính năng này tải mô hình {model_link} của Meta (giấy phép CC-BY-NC 4.0), chỉ được dùng cho mục đích phi thương mại."
+"This feature downloads Meta's {model_link} model (CC-BY-NC 4.0), which may "
+"only be used for non-commercial purposes."
+msgstr ""
+"Tính năng này tải mô hình {model_link} của Meta (giấy phép CC-BY-NC 4.0), "
+"chỉ được dùng cho mục đích phi thương mại."
 
 #: buzz/widgets/transcription_viewer/speaker_identification_widget.py
 msgid "Ready to identify speakers"
@@ -2496,7 +2500,8 @@ msgid "{count} segments · {words} words"
 msgstr "{count} đoạn · {words} từ"
 
 msgid "Speech from your microphone will appear as text in real time here."
-msgstr "Lời nói từ micro sẽ hiện thành văn bản theo thời gian thực ngay tại đây."
+msgstr ""
+"Lời nói từ micro sẽ hiện thành văn bản theo thời gian thực ngay tại đây."
 
 msgid "Processed directly on this device, no Internet required."
 msgstr "Xử lý trực tiếp trên máy này, không cần Internet."
@@ -2527,3 +2532,22 @@ msgstr "Thời lượng ghi:"
 
 msgid "Record again"
 msgstr "Ghi âm lại"
+
+msgid "Support"
+msgstr "Ủng hộ"
+
+msgid "Support the author"
+msgstr "Ủng hộ tác giả"
+
+msgid "Support the author..."
+msgstr "Ủng hộ tác giả..."
+
+msgid ""
+"Gen✓Sub is completely free and open source. If you find it useful, you can "
+"buy the author a coffee via VietQR below."
+msgstr ""
+"Gen✓Sub hoàn toàn miễn phí và mã nguồn mở. Nếu thấy hữu ích, bạn có thể mời "
+"tác giả ly cà phê qua mã VietQR bên dưới."
+
+msgid "Scan with any Vietnamese banking app or e-wallet (VietQR / Napas 247)."
+msgstr "Quét bằng ứng dụng ngân hàng hoặc ví điện tử (VietQR / Napas 247)."

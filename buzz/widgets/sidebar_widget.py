@@ -147,6 +147,7 @@ class SidebarWidget(QFrame):
     plugins_requested = pyqtSignal()
     about_requested = pyqtSignal()
     help_requested = pyqtSignal()
+    support_requested = pyqtSignal()
 
     def __init__(self, parent: Optional[QWidget] = None) -> None:
         super().__init__(parent)
@@ -196,6 +197,40 @@ class SidebarWidget(QFrame):
 
         layout.addLayout(nav_layout)
         layout.addStretch(1)
+
+        # Support CTA above privacy footer
+        self.support_button = QPushButton(self)
+        self.support_button.setObjectName("sidebarSupportButton")
+        self.support_button.setCursor(Qt.CursorShape.PointingHandCursor)
+        self.support_button.setFocusPolicy(Qt.FocusPolicy.TabFocus)
+        self.support_button.setFlat(True)
+        self.support_button.setFixedHeight(38)
+        self.support_button.setAccessibleName(_("Support the author"))
+
+        support_layout = QHBoxLayout(self.support_button)
+        support_layout.setContentsMargins(10, 0, 10, 0)
+        support_layout.setSpacing(9)
+
+        support_icon = QLabel(self.support_button)
+        support_icon.setFixedSize(16, 16)
+        support_icon.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        support_icon.setPixmap(svg_pixmap("heart", COLORS["orange"], 16))
+        support_icon.setAttribute(Qt.WidgetAttribute.WA_TransparentForMouseEvents)
+        support_layout.addWidget(support_icon)
+
+        support_label = QLabel(_("Support the author"), self.support_button)
+        support_label.setAttribute(Qt.WidgetAttribute.WA_TransparentForMouseEvents)
+        support_font = QFont(support_label.font())
+        support_font.setPixelSize(13)
+        support_font.setWeight(QFont.Weight.DemiBold)
+        support_label.setFont(support_font)
+        support_label.setStyleSheet(f"color: {COLORS['ink']}; background: transparent;")
+        support_layout.addWidget(support_label)
+        support_layout.addStretch(1)
+
+        self.support_button.clicked.connect(self.support_requested)
+        layout.addWidget(self.support_button)
+        layout.addSpacing(10)
 
         # Privacy footer
         privacy_frame = QFrame(self)
@@ -252,5 +287,6 @@ class SidebarWidget(QFrame):
         if branding.REPOSITORY_URL:
             menu.addAction(_("Help"), self.help_requested.emit)
         menu.addAction(self.update_action)
+        menu.addAction(_("Support the author..."), self.support_requested.emit)
         menu.addAction(_("About"), self.about_requested.emit)
         menu.exec(event.globalPos())

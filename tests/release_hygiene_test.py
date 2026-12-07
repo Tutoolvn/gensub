@@ -37,3 +37,11 @@ def test_branding_repository_url_points_to_gensub_repo():
     assert branding.REPOSITORY_URL == "https://github.com/Tutoolvn/gensub"
     assert not branding.REPOSITORY_URL.endswith("/")
     assert not branding.REPOSITORY_URL.endswith(".git")
+
+
+def test_support_qr_asset_exists_and_is_valid_png():
+    qr_path = ROOT / "buzz" / "assets" / "gensub" / "support-qr.png"
+    assert qr_path.is_file()
+    assert qr_path.read_bytes().startswith(b"\x89PNG\r\n\x1a\n")
+    heart_path = ROOT / "buzz" / "assets" / "gensub" / "heart.svg"
+    assert heart_path.is_file()

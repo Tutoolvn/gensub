@@ -12,6 +12,7 @@ from buzz.settings.shortcut import Shortcut
 from buzz.settings.shortcuts import Shortcuts
 from buzz.widgets.about_dialog import AboutDialog
 from buzz.widgets.preferences_dialog.models.preferences import Preferences
+from buzz.widgets.support_dialog import SupportDialog
 
 if TYPE_CHECKING:
     from buzz.widgets.preferences_dialog.preferences_dialog import PreferencesDialog
@@ -59,6 +60,9 @@ class MenuBar(QMenuBar):
         about_action.triggered.connect(self.on_about_action_triggered)
         about_action.setMenuRole(QAction.MenuRole.AboutRole)
 
+        self.support_action = QAction(_("Support the author..."), self)
+        self.support_action.triggered.connect(self.on_support_action_triggered)
+
         self.preferences_action = QAction(_("Preferences..."), self)
         self.preferences_action.triggered.connect(self.on_preferences_action_triggered)
         self.preferences_action.setMenuRole(QAction.MenuRole.PreferencesRole)
@@ -83,6 +87,7 @@ class MenuBar(QMenuBar):
         help_menu_title = _("Help") + ("\u200B" if platform.system() == "Darwin" else "")
         help_menu = self.addMenu(help_menu_title)
         help_menu.addAction(about_action)
+        help_menu.addAction(self.support_action)
         help_menu.addAction(help_action)
         help_menu.addAction(self.plugins_action)
         help_menu.addAction(self.preferences_action)
@@ -90,6 +95,10 @@ class MenuBar(QMenuBar):
     def on_about_action_triggered(self):
         about_dialog = AboutDialog(parent=self)
         about_dialog.open()
+
+    def on_support_action_triggered(self):
+        support_dialog = SupportDialog(parent=self)
+        support_dialog.open()
 
     def on_preferences_action_triggered(self):
         # Imported on demand: the dialog pulls in openai, which slows app startup.

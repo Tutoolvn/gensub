@@ -179,11 +179,11 @@ msgstr "Cerrar a la bandeja del sistema"
 
 #: buzz/widgets/preferences_dialog/general_preferences_widget.py
 msgid ""
-"Keep {app_name} running when the main window is closed. Use Quit in the tray menu "
-"to exit."
+"Keep {app_name} running when the main window is closed. Use Quit in the tray"
+" menu to exit."
 msgstr ""
-"Mantener {app_name} en ejecución cuando se cierra la ventana principal. Use Salir "
-"en el menú de la bandeja para salir."
+"Mantener {app_name} en ejecución cuando se cierra la ventana principal. Use "
+"Salir en el menú de la bandeja para salir."
 
 #: buzz/widgets/preferences_dialog/general_preferences_widget.py
 msgid "Test"
@@ -256,11 +256,12 @@ msgid "Use only CPU and disable GPU acceleration"
 msgstr "Usa solo CPU y desactiva la aceleración de GPU"
 
 #: buzz/widgets/preferences_dialog/general_preferences_widget.py
-msgid "Set this if larger models do not fit your GPU memory and {app_name} crashes"
+msgid ""
+"Set this if larger models do not fit your GPU memory and {app_name} crashes"
 msgstr ""
-"Actívalo si los modelos más grandes no caben en la memoria de tu GPU y {app_name} "
-"fallaConfigure esto si los modelos más grandes no se ajustan a la memoria de "
-"su GPU y {app_name} se bloquea"
+"Actívalo si los modelos más grandes no caben en la memoria de tu GPU y "
+"{app_name} fallaConfigure esto si los modelos más grandes no se ajustan a la"
+" memoria de su GPU y {app_name} se bloquea"
 
 #: buzz/widgets/preferences_dialog/general_preferences_widget.py
 msgid "Disable GPU"
@@ -281,8 +282,8 @@ msgid ""
 "Your API key is valid. {app_name} will use this key to perform Whisper API "
 "transcriptions and AI translations."
 msgstr ""
-"Tu clave API es válida. {app_name} usará esta clave para realizar transcripciones "
-"de la API de Whisper y traducciones de IA."
+"Tu clave API es válida. {app_name} usará esta clave para realizar "
+"transcripciones de la API de Whisper y traducciones de IA."
 
 #: buzz/widgets/preferences_dialog/general_preferences_widget.py
 msgid "Invalid API key"
@@ -304,8 +305,8 @@ msgstr "Seleccione Exportar carpeta"
 #: buzz/widgets/preferences_dialog/general_preferences_widget.py
 msgid ""
 "OpenAI API returned invalid response. Please check the API url or your key. "
-"Transcription and translation may still work if the API does not support key "
-"validation."
+"Transcription and translation may still work if the API does not support key"
+" validation."
 msgstr ""
 "La API de OpenAI devolvió una respuesta no válida. Compruebe la URL de la "
 "API o su clave. Es posible que la transcripción y la traducción sigan "
@@ -360,8 +361,8 @@ msgid ""
 "would cause transcriptions to be processed repeatedly. Please choose a "
 "different output folder."
 msgstr ""
-"La carpeta de salida no puede ser la carpeta de entrada ni una subcarpeta de "
-"esta. Esto provocaría que las transcripciones se procesaran repetidamente. "
+"La carpeta de salida no puede ser la carpeta de entrada ni una subcarpeta de"
+" esta. Esto provocaría que las transcripciones se procesaran repetidamente. "
 "Elija una carpeta de salida diferente."
 
 # automatic translation
@@ -660,8 +661,8 @@ msgstr "Identificar hablantes"
 
 #: buzz/widgets/transcriber/speaker_identification_options_widget.py
 msgid ""
-"Identify speakers after transcription and add speaker labels to the exported "
-"transcripts. Transcription will take longer."
+"Identify speakers after transcription and add speaker labels to the exported"
+" transcripts. Transcription will take longer."
 msgstr ""
 "Identifica los hablantes después de la transcripción y añade etiquetas de "
 "hablante a las transcripciones exportadas. La transcripción tardará más."
@@ -684,7 +685,8 @@ msgstr "Auto"
 #: buzz/widgets/transcriber/speaker_identification_options_widget.py
 #: buzz/widgets/transcription_viewer/speaker_identification_widget.py
 msgid "Set the known number of speakers, or use Auto to detect it."
-msgstr "Establezca el número conocido de hablantes o use Auto para detectarlo."
+msgstr ""
+"Establezca el número conocido de hablantes o use Auto para detectarlo."
 
 #: buzz/widgets/transcriber/speaker_identification_options_widget.py
 #: buzz/widgets/transcription_viewer/speaker_identification_widget.py
@@ -826,7 +828,8 @@ msgstr "No se puede reiniciar"
 #: buzz/widgets/transcription_tasks_table_widget.py
 msgid "Only failed, canceled, or skipped transcriptions can be restarted."
 msgstr ""
-"Solo se pueden reiniciar las transcripciones fallidas, canceladas u omitidas."
+"Solo se pueden reiniciar las transcripciones fallidas, canceladas u "
+"omitidas."
 
 #: buzz/widgets/transcription_tasks_table_widget.py
 msgid "Failed to restart transcription: {}"
@@ -857,20 +860,13 @@ msgstr "¿Instalar la aceleración para GPU Nvidia?"
 
 #: buzz/widgets/cuda_installer_widget.py
 msgid ""
-"Installing GPU acceleration for Nvidia GPUS allows {app_name} to transcribe audio "
-"significantly faster using CUDA. For other GPU brands this acceleration will "
-"have no effect. CUDA is not needed to run whisper.cpp.\n"
+"Installing GPU acceleration for Nvidia GPUS allows {app_name} to transcribe audio significantly faster using CUDA. For other GPU brands this acceleration will have no effect. CUDA is not needed to run whisper.cpp.\n"
 "\n"
-"This will download and install PyTorch with CUDA support (~8 GB). {app_name} must "
-"be restarted after installation."
+"This will download and install PyTorch with CUDA support (~8 GB). {app_name} must be restarted after installation."
 msgstr ""
-"Instalar la aceleración GPU para GPUs Nvidia permite a {app_name} transcribir "
-"audio significativamente más rápido usando CUDA. Para otras marcas de GPU "
-"esta aceleración no tendrá efecto. CUDA no es necesario para ejecutar "
-"whisper.cpp.\n"
+"Instalar la aceleración GPU para GPUs Nvidia permite a {app_name} transcribir audio significativamente más rápido usando CUDA. Para otras marcas de GPU esta aceleración no tendrá efecto. CUDA no es necesario para ejecutar whisper.cpp.\n"
 "\n"
-"Esto descargará e instalará PyTorch con soporte CUDA (~8 GB). {app_name} debe "
-"reiniciarse después de la instalación."
+"Esto descargará e instalará PyTorch con soporte CUDA (~8 GB). {app_name} debe reiniciarse después de la instalación."
 
 #: buzz/widgets/cuda_installer_widget.py
 msgid "Install GPU Support"
@@ -882,7 +878,8 @@ msgstr "Ahora no"
 
 #: buzz/widgets/cuda_installer_widget.py
 msgid "Installation complete! Restart {app_name} to enable GPU acceleration."
-msgstr "¡Instalación completa! Reinicia {app_name} para activar la aceleración GPU."
+msgstr ""
+"¡Instalación completa! Reinicia {app_name} para activar la aceleración GPU."
 
 #: buzz/widgets/cuda_installer_widget.py buzz/widgets/about_dialog.py
 msgid "Close"
@@ -1372,7 +1369,8 @@ msgid "Desired subtitle length"
 msgstr "Longitud deseada de los subtítulos"
 
 #: buzz/widgets/transcription_viewer/transcription_resizer_widget.py
-msgid "Available only if word level timings were disabled during transcription"
+msgid ""
+"Available only if word level timings were disabled during transcription"
 msgstr ""
 "Solo disponible si los tiempos por palabra estaban desactivados durante la "
 "transcripciónDisponible solo si los tiempos a nivel de palabra estaban "
@@ -1432,8 +1430,8 @@ msgstr "0/0 Error al identificar hablantes"
 msgid ""
 "Speaker identification is not available: failed to load required libraries."
 msgstr ""
-"La identificación de hablantes no está disponible: no se pudieron cargar las "
-"bibliotecas requeridas."
+"La identificación de hablantes no está disponible: no se pudieron cargar las"
+" bibliotecas requeridas."
 
 #: buzz/widgets/transcription_viewer/speaker_identification_widget.py
 msgid "1/8 Collecting transcripts"
@@ -1474,9 +1472,11 @@ msgstr "Identificar"
 #: buzz/widgets/transcription_viewer/speaker_identification_widget.py
 #, python-brace-format
 msgid ""
-"This feature downloads Meta's {model_link} model (CC-BY-NC 4.0), "
-"which may only be used for non-commercial purposes."
-msgstr "Esta función descarga el modelo {model_link} de Meta (licencia CC-BY-NC 4.0), que solo puede usarse con fines no comerciales."
+"This feature downloads Meta's {model_link} model (CC-BY-NC 4.0), which may "
+"only be used for non-commercial purposes."
+msgstr ""
+"Esta función descarga el modelo {model_link} de Meta (licencia CC-BY-NC "
+"4.0), que solo puede usarse con fines no comerciales."
 
 #: buzz/widgets/transcription_viewer/speaker_identification_widget.py
 msgid "Ready to identify speakers"
@@ -1589,8 +1589,8 @@ msgid ""
 "Are you sure you want to delete the selected transcription(s)? This action "
 "cannot be undone."
 msgstr ""
-"¿Confirma que quiere eliminar las transcripciones seleccionadas? Esta acción "
-"no se puede deshacer."
+"¿Confirma que quiere eliminar las transcripciones seleccionadas? Esta acción"
+" no se puede deshacer."
 
 # automatic translation
 #: buzz/widgets/main_window.py
@@ -1611,8 +1611,8 @@ msgstr "No se puede guardar la clave de la API de OpenAI en el llavero"
 msgid "Whisper server failed to start. Check logs for details."
 msgstr ""
 "El servidor Whisper no pudo iniciarse. Consulte los registros para obtener "
-"detalles.El servidor Whisper no se pudo iniciar. Consulta los registros para "
-"obtener más detalles."
+"detalles.El servidor Whisper no se pudo iniciar. Consulta los registros para"
+" obtener más detalles."
 
 #: buzz/transcriber/local_whisper_cpp_server_transcriber.py
 #: buzz/transcriber/recording_transcriber.py
@@ -2104,8 +2104,8 @@ msgstr "Detección de idioma mejorada"
 msgid ""
 "Detect the spoken language with whisper.cpp before transcription (using the "
 "largest downloaded model, or the tiny model otherwise) and use it for the "
-"transcription and exported file names. Only runs when the language is set to "
-"auto-detect."
+"transcription and exported file names. Only runs when the language is set to"
+" auto-detect."
 msgstr ""
 "Detecta el idioma hablado con whisper.cpp antes de la transcripción "
 "(utilizando el modelo más grande descargado o, en su defecto, el modelo "
@@ -2151,13 +2151,13 @@ msgstr "Redimensionador automático de transcripciones"
 
 #: buzz/plugins/transcript_resizer/plugin.py
 msgid ""
-"When a transcription has word-level timings, automatically regroup the words "
-"into properly sized subtitles and replace the result. Mirrors the Merge "
+"When a transcription has word-level timings, automatically regroup the words"
+" into properly sized subtitles and replace the result. Mirrors the Merge "
 "options of the transcript resizer."
 msgstr ""
 "Cuando una transcripción tiene marcas de tiempo por palabra, reagrupa "
-"automáticamente las palabras en subtítulos de tamaño adecuado y reemplaza el "
-"resultado. Reproduce las opciones de fusión del redimensionador de "
+"automáticamente las palabras en subtítulos de tamaño adecuado y reemplaza el"
+" resultado. Reproduce las opciones de fusión del redimensionador de "
 "transcripciones."
 
 #: buzz/plugins/transcript_resizer/plugin.py
@@ -2188,8 +2188,8 @@ msgstr "Buscar archivos de resultado existentes"
 
 #: buzz/plugins/skip_already_transcribed/plugin.py
 msgid ""
-"Skip if a .txt, .srt, or .vtt file matching the audio filename is found next "
-"to it"
+"Skip if a .txt, .srt, or .vtt file matching the audio filename is found next"
+" to it"
 msgstr ""
 "Omitir si junto al audio se encuentra un archivo .txt, .srt o .vtt con el "
 "mismo nombre"
@@ -2215,7 +2215,10 @@ msgid ""
 "When a transcript is changed in the transcript viewer, export it again in "
 "the formats chosen when it was transcribed, once the viewer is closed. "
 "Transcripts that were not exported are skipped."
-msgstr "Cuando se modifica una transcripción en el visor de transcripciones, se vuelve a exportar en los formatos elegidos al transcribirla, una vez cerrado el visor. Las transcripciones que no se exportaron se omiten."
+msgstr ""
+"Cuando se modifica una transcripción en el visor de transcripciones, se "
+"vuelve a exportar en los formatos elegidos al transcribirla, una vez cerrado"
+" el visor. Las transcripciones que no se exportaron se omiten."
 
 #: buzz/plugins/reexport_after_editing/plugin.py
 msgid "File name"
@@ -2223,10 +2226,14 @@ msgstr "Nombre de archivo"
 
 #: buzz/plugins/reexport_after_editing/plugin.py
 msgid ""
-"Name of the exported files, without extension. Available variables: "
-"{{ input_file_name }}, {{ task }}, {{ language }}, {{ model_type }}, "
-"{{ model_size }}, {{ date_time }}. A file with the same name is overwritten."
-msgstr "Nombre de los archivos exportados, sin extensión. Variables disponibles: {{ input_file_name }}, {{ task }}, {{ language }}, {{ model_type }}, {{ model_size }}, {{ date_time }}. Un archivo con el mismo nombre se sobrescribe."
+"Name of the exported files, without extension. Available variables: {{ "
+"input_file_name }}, {{ task }}, {{ language }}, {{ model_type }}, {{ "
+"model_size }}, {{ date_time }}. A file with the same name is overwritten."
+msgstr ""
+"Nombre de los archivos exportados, sin extensión. Variables disponibles: {{ "
+"input_file_name }}, {{ task }}, {{ language }}, {{ model_type }}, {{ "
+"model_size }}, {{ date_time }}. Un archivo con el mismo nombre se "
+"sobrescribe."
 
 #: buzz/plugins/ai_summary/plugin.py
 msgid "AI Summary"
@@ -2237,8 +2244,8 @@ msgid ""
 "Generate an AI summary of the transcript via an OpenAI-compatible API and "
 "save it to the Notes field and/or a file."
 msgstr ""
-"Genera un resumen con IA de la transcripción mediante una API compatible con "
-"OpenAI y lo guarda en el campo de notas o en un archivo."
+"Genera un resumen con IA de la transcripción mediante una API compatible con"
+" OpenAI y lo guarda en el campo de notas o en un archivo."
 
 #: buzz/plugins/ai_summary/plugin.py
 msgid "API base URL"
@@ -2563,7 +2570,6 @@ msgstr "El audio se enviará a {server}."
 msgid "Audio will be sent to the configured API server."
 msgstr "El audio se enviará al servidor de API configurado."
 
-
 msgid "Microphone"
 msgstr "Micrófono"
 
@@ -2590,10 +2596,12 @@ msgid "{count} segments · {words} words"
 msgstr "{count} segmentos · {words} palabras"
 
 msgid "Speech from your microphone will appear as text in real time here."
-msgstr "Lo que hables por el micrófono aparecerá aquí como texto en tiempo real."
+msgstr ""
+"Lo que hables por el micrófono aparecerá aquí como texto en tiempo real."
 
 msgid "Processed directly on this device, no Internet required."
-msgstr "Procesado directamente en este dispositivo, sin necesidad de Internet."
+msgstr ""
+"Procesado directamente en este dispositivo, sin necesidad de Internet."
 
 msgid "All text finalized on this device."
 msgstr "Todo el texto se finalizó en este dispositivo."
@@ -2621,3 +2629,24 @@ msgstr "Duración de grabación:"
 
 msgid "Record again"
 msgstr "Grabar de nuevo"
+
+msgid "Support"
+msgstr "Apoyar"
+
+msgid "Support the author"
+msgstr "Apoyar al autor"
+
+msgid "Support the author..."
+msgstr "Apoyar al autor..."
+
+msgid ""
+"Gen✓Sub is completely free and open source. If you find it useful, you can "
+"buy the author a coffee via VietQR below."
+msgstr ""
+"Gen✓Sub es completamente gratuito y de código abierto. Si te resulta útil, "
+"puedes invitarle un café al autor mediante el código VietQR de abajo."
+
+msgid "Scan with any Vietnamese banking app or e-wallet (VietQR / Napas 247)."
+msgstr ""
+"Escanea con cualquier aplicación bancaria o billetera electrónica de Vietnam"
+" (VietQR / Napas 247)."

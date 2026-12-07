@@ -169,11 +169,11 @@ msgstr "Tetap di baki sistem saat ditutup"
 
 #: buzz/widgets/preferences_dialog/general_preferences_widget.py
 msgid ""
-"Keep {app_name} running when the main window is closed. Use Quit in the tray menu "
-"to exit."
+"Keep {app_name} running when the main window is closed. Use Quit in the tray"
+" menu to exit."
 msgstr ""
-"Biarkan {app_name} tetap berjalan saat jendela utama ditutup. Pilih Keluar di menu"
-" baki untuk keluar."
+"Biarkan {app_name} tetap berjalan saat jendela utama ditutup. Pilih Keluar "
+"di menu baki untuk keluar."
 
 #: buzz/widgets/preferences_dialog/general_preferences_widget.py
 msgid "Test"
@@ -243,10 +243,11 @@ msgid "Use only CPU and disable GPU acceleration"
 msgstr "Gunakan hanya CPU dan nonaktifkan akselerasi GPU"
 
 #: buzz/widgets/preferences_dialog/general_preferences_widget.py
-msgid "Set this if larger models do not fit your GPU memory and {app_name} crashes"
+msgid ""
+"Set this if larger models do not fit your GPU memory and {app_name} crashes"
 msgstr ""
-"Aktifkan jika model yang lebih besar tidak muat di memori GPU sehingga {app_name} "
-"berhenti mendadak."
+"Aktifkan jika model yang lebih besar tidak muat di memori GPU sehingga "
+"{app_name} berhenti mendadak."
 
 #: buzz/widgets/preferences_dialog/general_preferences_widget.py
 msgid "Disable GPU"
@@ -1423,9 +1424,11 @@ msgstr "Identifikasi"
 #: buzz/widgets/transcription_viewer/speaker_identification_widget.py
 #, python-brace-format
 msgid ""
-"This feature downloads Meta's {model_link} model (CC-BY-NC 4.0), "
-"which may only be used for non-commercial purposes."
-msgstr "Fitur ini mengunduh model {model_link} dari Meta (lisensi CC-BY-NC 4.0), yang hanya boleh digunakan untuk tujuan nonkomersial."
+"This feature downloads Meta's {model_link} model (CC-BY-NC 4.0), which may "
+"only be used for non-commercial purposes."
+msgstr ""
+"Fitur ini mengunduh model {model_link} dari Meta (lisensi CC-BY-NC 4.0), "
+"yang hanya boleh digunakan untuk tujuan nonkomersial."
 
 #: buzz/widgets/transcription_viewer/speaker_identification_widget.py
 msgid "Ready to identify speakers"
@@ -2484,7 +2487,6 @@ msgstr "Audio akan dikirim ke {server}."
 msgid "Audio will be sent to the configured API server."
 msgstr "Audio akan dikirim ke server API yang dikonfigurasi."
 
-
 msgid "Microphone"
 msgstr "Mikrofon"
 
@@ -2511,7 +2513,8 @@ msgid "{count} segments · {words} words"
 msgstr "{count} segmen · {words} kata"
 
 msgid "Speech from your microphone will appear as text in real time here."
-msgstr "Suara dari mikrofon Anda akan muncul sebagai teks secara real time di sini."
+msgstr ""
+"Suara dari mikrofon Anda akan muncul sebagai teks secara real time di sini."
 
 msgid "Processed directly on this device, no Internet required."
 msgstr "Diproses langsung di perangkat ini, tanpa perlu Internet."
@@ -2542,3 +2545,24 @@ msgstr "Durasi rekaman:"
 
 msgid "Record again"
 msgstr "Rekam lagi"
+
+msgid "Support"
+msgstr "Dukung"
+
+msgid "Support the author"
+msgstr "Dukung pembuat"
+
+msgid "Support the author..."
+msgstr "Dukung pembuat..."
+
+msgid ""
+"Gen✓Sub is completely free and open source. If you find it useful, you can "
+"buy the author a coffee via VietQR below."
+msgstr ""
+"Gen✓Sub sepenuhnya gratis dan sumber terbuka. Jika bermanfaat, Anda dapat "
+"mentraktir pembuat secangkir kopi melalui kode VietQR di bawah ini."
+
+msgid "Scan with any Vietnamese banking app or e-wallet (VietQR / Napas 247)."
+msgstr ""
+"Pindai dengan aplikasi perbankan atau dompet digital Vietnam (VietQR / Napas"
+" 247)."

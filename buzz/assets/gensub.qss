@@ -1513,3 +1513,55 @@ QPushButton#liveCopyButton:focus {
     border: 2px solid #A74428;
     padding: 0 15px;
 }
+
+/* Support CTA & VietQR Dialog */
+QPushButton#sidebarSupportButton {
+    background-color: #F6ECE4;
+    border: 1px solid #E7D5C8;
+    border-radius: 9px;
+    min-height: 38px;
+    max-height: 38px;
+    text-align: left;
+}
+
+QPushButton#sidebarSupportButton:hover {
+    background-color: #F0E1D4;
+    border-color: #DDC4B3;
+}
+
+QPushButton#sidebarSupportButton:pressed {
+    background-color: #E9D4C3;
+}
+
+QPushButton#sidebarSupportButton:focus {
+    border: 2px solid #A74428;
+}
+
+QDialog#supportDialog {
+    background-color: #FBFAF7;
+}
+
+QFrame#supportQrCard {
+    background-color: #FFFFFF;
+    border: 1px solid #DDE2DA;
+    border-radius: 14px;
+}
+
+QLabel#supportDialogTitle {
+    color: #152E2A;
+    font-size: 18px;
+    font-weight: 700;
+    background: transparent;
+}
+
+QLabel#supportDialogSubtitle {
+    color: #52645D;
+    font-size: 13px;
+    background: transparent;
+}
+
+QLabel#supportDialogCaption {
+    color: #52645D;
+    font-size: 12px;
+    background: transparent;
+}

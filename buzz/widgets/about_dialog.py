@@ -21,6 +21,7 @@ from buzz.__version__ import VERSION
 from buzz import branding
 from buzz.locale import _
 from buzz.widgets.cuda_installer_widget import CudaInstallerDialog
+from buzz.widgets.support_dialog import SupportDialog
 from buzz.widgets.theme import app_icon, svg_pixmap
 
 
@@ -86,6 +87,9 @@ class AboutDialog(QDialog):
         self.cuda_installer_button = QPushButton(_("Install CUDA Acceleration"), self)
         self.cuda_installer_button.clicked.connect(self.on_click_cuda_installer)
 
+        self.support_button = QPushButton(_("Support the author"), self)
+        self.support_button.clicked.connect(self.on_click_support)
+
         button_box = QDialogButtonBox(
             QDialogButtonBox.StandardButton(QDialogButtonBox.StandardButton.Close), self
         )
@@ -105,6 +109,7 @@ class AboutDialog(QDialog):
         layout.addWidget(self.check_updates_button)
         layout.addWidget(self.show_logs_button)
         layout.addWidget(self.cuda_installer_button)
+        layout.addWidget(self.support_button)
         layout.addWidget(button_box)
 
         self.setLayout(layout)
@@ -127,6 +132,10 @@ class AboutDialog(QDialog):
         dialog.show()
         dialog.raise_()
         dialog.activateWindow()
+
+    def on_click_support(self):
+        dialog = SupportDialog(parent=self)
+        dialog.open()
 
     def on_latest_release_reply(self, reply: QNetworkReply):
         if reply.error() == QNetworkReply.NetworkError.NoError:

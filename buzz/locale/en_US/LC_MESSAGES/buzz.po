@@ -169,11 +169,11 @@ msgstr "Close to system tray"
 
 #: buzz/widgets/preferences_dialog/general_preferences_widget.py
 msgid ""
-"Keep {app_name} running when the main window is closed. Use Quit in the tray menu "
-"to exit."
+"Keep {app_name} running when the main window is closed. Use Quit in the tray"
+" menu to exit."
 msgstr ""
-"Keep {app_name} running when the main window is closed. Use Quit in the tray menu "
-"to exit."
+"Keep {app_name} running when the main window is closed. Use Quit in the tray"
+" menu to exit."
 
 #: buzz/widgets/preferences_dialog/general_preferences_widget.py
 msgid "Test"
@@ -243,8 +243,10 @@ msgid "Use only CPU and disable GPU acceleration"
 msgstr "Use only CPU and disable GPU acceleration"
 
 #: buzz/widgets/preferences_dialog/general_preferences_widget.py
-msgid "Set this if larger models do not fit your GPU memory and {app_name} crashes"
-msgstr "Set this if larger models do not fit your GPU memory and {app_name} crashes"
+msgid ""
+"Set this if larger models do not fit your GPU memory and {app_name} crashes"
+msgstr ""
+"Set this if larger models do not fit your GPU memory and {app_name} crashes"
 
 #: buzz/widgets/preferences_dialog/general_preferences_widget.py
 msgid "Disable GPU"
@@ -1407,11 +1409,11 @@ msgstr "Identify"
 #: buzz/widgets/transcription_viewer/speaker_identification_widget.py
 #, python-brace-format
 msgid ""
-"This feature downloads Meta's {model_link} model (CC-BY-NC 4.0), "
-"which may only be used for non-commercial purposes."
+"This feature downloads Meta's {model_link} model (CC-BY-NC 4.0), which may "
+"only be used for non-commercial purposes."
 msgstr ""
-"This feature downloads Meta's {model_link} model (CC-BY-NC 4.0), "
-"which may only be used for non-commercial purposes."
+"This feature downloads Meta's {model_link} model (CC-BY-NC 4.0), which may "
+"only be used for non-commercial purposes."
 
 #: buzz/widgets/transcription_viewer/speaker_identification_widget.py
 msgid "Ready to identify speakers"
@@ -2471,7 +2473,6 @@ msgstr "Audio will be sent to {server}."
 msgid "Audio will be sent to the configured API server."
 msgstr "Audio will be sent to the configured API server."
 
-
 msgid "Microphone"
 msgstr "Microphone"
 
@@ -2529,3 +2530,23 @@ msgstr "Recording duration:"
 
 msgid "Record again"
 msgstr "Record again"
+
+msgid "Support"
+msgstr "Support"
+
+msgid "Support the author"
+msgstr "Support the author"
+
+msgid "Support the author..."
+msgstr "Support the author..."
+
+msgid ""
+"Gen✓Sub is completely free and open source. If you find it useful, you can "
+"buy the author a coffee via VietQR below."
+msgstr ""
+"Gen✓Sub is completely free and open source. If you find it useful, you can "
+"buy the author a coffee via VietQR below."
+
+msgid "Scan with any Vietnamese banking app or e-wallet (VietQR / Napas 247)."
+msgstr ""
+"Scan with any Vietnamese banking app or e-wallet (VietQR / Napas 247)."

@@ -169,11 +169,11 @@ msgstr "बंद करने पर सिस्टम ट्रे में 
 
 #: buzz/widgets/preferences_dialog/general_preferences_widget.py
 msgid ""
-"Keep {app_name} running when the main window is closed. Use Quit in the tray menu "
-"to exit."
+"Keep {app_name} running when the main window is closed. Use Quit in the tray"
+" menu to exit."
 msgstr ""
-"मुख्य विंडो बंद होने पर भी {app_name} चलता रहे। ऐप बंद करने के लिए ट्रे मेनू में "
-"«बाहर निकलें» चुनें।"
+"मुख्य विंडो बंद होने पर भी {app_name} चलता रहे। ऐप बंद करने के लिए ट्रे मेनू"
+" में «बाहर निकलें» चुनें।"
 
 #: buzz/widgets/preferences_dialog/general_preferences_widget.py
 msgid "Test"
@@ -243,10 +243,11 @@ msgid "Use only CPU and disable GPU acceleration"
 msgstr "केवल सीपीयू का उपयोग करें और जीपीयू त्वरण अक्षम करें"
 
 #: buzz/widgets/preferences_dialog/general_preferences_widget.py
-msgid "Set this if larger models do not fit your GPU memory and {app_name} crashes"
+msgid ""
+"Set this if larger models do not fit your GPU memory and {app_name} crashes"
 msgstr ""
-"अगर बड़े मॉडल GPU मेमोरी में नहीं समाते और {app_name} बंद हो जाता है, तो यह विकल्प"
-" चालू करें।"
+"अगर बड़े मॉडल GPU मेमोरी में नहीं समाते और {app_name} बंद हो जाता है, तो यह "
+"विकल्प चालू करें।"
 
 #: buzz/widgets/preferences_dialog/general_preferences_widget.py
 msgid "Disable GPU"
@@ -844,7 +845,8 @@ msgstr "अभी नहीं"
 
 #: buzz/widgets/cuda_installer_widget.py
 msgid "Installation complete! Restart {app_name} to enable GPU acceleration."
-msgstr "स्थापना पूर्ण! GPU त्वरण को सक्षम करने के लिए {app_name} को पुनरारंभ करें।"
+msgstr ""
+"स्थापना पूर्ण! GPU त्वरण को सक्षम करने के लिए {app_name} को पुनरारंभ करें।"
 
 #: buzz/widgets/cuda_installer_widget.py buzz/widgets/about_dialog.py
 msgid "Close"
@@ -1414,9 +1416,11 @@ msgstr "पहचानें"
 #: buzz/widgets/transcription_viewer/speaker_identification_widget.py
 #, python-brace-format
 msgid ""
-"This feature downloads Meta's {model_link} model (CC-BY-NC 4.0), "
-"which may only be used for non-commercial purposes."
-msgstr "यह सुविधा Meta का {model_link} मॉडल (CC-BY-NC 4.0 लाइसेंस) डाउनलोड करती है। इसका उपयोग केवल गैर-व्यावसायिक उद्देश्यों के लिए किया जा सकता है।"
+"This feature downloads Meta's {model_link} model (CC-BY-NC 4.0), which may "
+"only be used for non-commercial purposes."
+msgstr ""
+"यह सुविधा Meta का {model_link} मॉडल (CC-BY-NC 4.0 लाइसेंस) डाउनलोड करती है। "
+"इसका उपयोग केवल गैर-व्यावसायिक उद्देश्यों के लिए किया जा सकता है।"
 
 #: buzz/widgets/transcription_viewer/speaker_identification_widget.py
 msgid "Ready to identify speakers"
@@ -2478,7 +2482,6 @@ msgstr "ऑडियो {server} को भेजा जाएगा।"
 msgid "Audio will be sent to the configured API server."
 msgstr "ऑडियो कॉन्फ़िगर किए गए API सर्वर को भेजा जाएगा।"
 
-
 msgid "Microphone"
 msgstr "माइक्रोफ़ोन"
 
@@ -2505,7 +2508,9 @@ msgid "{count} segments · {words} words"
 msgstr "{count} खंड · {words} शब्द"
 
 msgid "Speech from your microphone will appear as text in real time here."
-msgstr "आपके माइक्रोफ़ोन से बोली गई बात यहाँ वास्तविक समय में टेक्स्ट के रूप में दिखाई देगी।"
+msgstr ""
+"आपके माइक्रोफ़ोन से बोली गई बात यहाँ वास्तविक समय में टेक्स्ट के रूप में "
+"दिखाई देगी।"
 
 msgid "Processed directly on this device, no Internet required."
 msgstr "सीधे इसी डिवाइस पर प्रोसेस होता है, इंटरनेट की आवश्यकता नहीं।"
@@ -2536,3 +2541,23 @@ msgstr "रिकॉर्डिंग अवधि:"
 
 msgid "Record again"
 msgstr "फिर से रिकॉर्ड करें"
+
+msgid "Support"
+msgstr "समर्थन करें"
+
+msgid "Support the author"
+msgstr "लेखक का समर्थन करें"
+
+msgid "Support the author..."
+msgstr "लेखक का समर्थन करें..."
+
+msgid ""
+"Gen✓Sub is completely free and open source. If you find it useful, you can "
+"buy the author a coffee via VietQR below."
+msgstr ""
+"Gen✓Sub पूरी तरह मुफ़्त और ओपन सोर्स है। अगर यह आपके काम आता है, तो आप नीचे "
+"दिए गए VietQR के ज़रिए लेखक को एक कॉफ़ी भेंट कर सकते हैं।"
+
+msgid "Scan with any Vietnamese banking app or e-wallet (VietQR / Napas 247)."
+msgstr ""
+"किसी भी वियतनामी बैंकिंग ऐप या ई-वॉलेट (VietQR / Napas 247) से स्कैन करें।"

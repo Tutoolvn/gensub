@@ -282,6 +282,7 @@ class MainWindow(QMainWindow):
         )
         self.sidebar.about_requested.connect(self.menu_bar.on_about_action_triggered)
         self.sidebar.help_requested.connect(self.menu_bar.on_help_action_triggered)
+        self.sidebar.support_requested.connect(self.menu_bar.on_support_action_triggered)
         self.sidebar.update_action.triggered.connect(self.on_update_action_triggered)
         workspace_layout.addWidget(self.sidebar)
 
